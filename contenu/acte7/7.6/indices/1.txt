@@ -1,0 +1,4 @@
+Une librairie est un ensemble de fichiers objets prêts à être liés à
+d'autres programmes. Statique (.a) : son code est recopié dans chaque
+programme. Dynamique (.so) : le programme la charge au moment où il
+démarre, et il faut alors que le système sache où la trouver.

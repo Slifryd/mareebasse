@@ -1,0 +1,48 @@
+REMETTRE LE SERVICE — cahier d'astreinte
+
+DÉMONS ET SERVICES
+  Un démon (ou service) est un processus lancé au démarrage de la machine,
+  qui attend en arrière-plan : serveur web, cron, serveur SSH...
+      ps x                                    processus sans terminal
+      sudo service <nom> status               tourne-t-il ?
+      sudo service <nom> start | stop | restart | reload
+  Ces commandes appellent le script /etc/init.d/<nom> avec le même mot.
+  Lis-en un : c'est un script shell, avec un grand case.
+
+NIVEAUX DE DÉMARRAGE
+  Le système démarre dans un « niveau » (runlevel), en général le 2.
+      runlevel                  affiche le niveau courant
+      ls /etc/rc2.d             liens vers /etc/init.d : S<nn><nom> est lancé
+                                (start) à l'entrée dans le niveau, K<nn><nom>
+                                arrêté (stop)
+      sudo update-rc.d <nom> defaults | disable | enable     gère ces liens
+      (defaults crée les liens s'ils n'existent pas ; enable réactive un
+      service désactivé, disable le désactive : le lien S devient K)
+  (telinit change de niveau, reboot et halt redémarrent ou arrêtent la
+  machine : réservés à root, et sans objet sur cette copie figée.)
+
+APACHE, LE SERVEUR WEB
+  Tout est dans /etc/apache2. Un site virtuel se prépare dans
+  sites-available/<site>.conf et s'active par un lien dans sites-enabled :
+      sudo a2ensite <site>      sudo a2dissite <site>      puis reload
+  Dans un fichier de site :
+      DocumentRoot /chemin            répertoire servi à la racine du site
+      Alias /adresse "/chemin"        une adresse servie depuis un autre répertoire
+      <Directory /chemin> ... </Directory>     droits sur un répertoire
+      ErrorLog, CustomLog             fichiers journaux
+  Journaux : /var/log/apache2/error.log et access.log.
+      tail -f fichier           suit un journal en direct (Ctrl+C pour arrêter)
+      > fichier                 le vide sans le supprimer (le serveur continue d'y écrire)
+  Pour interroger le serveur depuis le terminal :  curl http://localhost/
+
+TON EXERCICE — la balise s'écrit MB-7.3-xxxyyy
+  Le site s'appelle  previsions . Son fichier de configuration t'est
+  ouvert en écriture ; il contient DEUX fautes de chemin.
+  1. Regarde l'état du service, les sites disponibles et activés.
+  2. Active le site previsions, démarre apache, et suis son journal
+     d'erreurs dans un second terminal (ou en arrière-plan avec &).
+  3. Corrige la configuration jusqu'à ce que :
+       curl http://localhost/                      affiche la page (xxx)
+       curl http://localhost/archives/scelle.txt   affiche le scellé (yyy)
+  4. Apache est désactivé au démarrage : regarde son lien dans /etc/rc2.d,
+     réactive-le avec update-rc.d, et regarde de nouveau.

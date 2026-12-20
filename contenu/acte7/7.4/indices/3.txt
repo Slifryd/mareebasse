@@ -1,0 +1,8 @@
+Exemple de script de sauvegarde d'un dossier « notes » :
+    #! /bin/bash
+    cible="$HOME/copies/notes-$(date +%F).tar.gz"
+    mkdir -p "$HOME/copies"
+    tar -czf "$cible" -C "$HOME" notes || exit 1
+    echo "sauvegarde faite : $cible"
+et la ligne de crontab qui le lance tous les jours à 6 h 15 :
+    15 6 * * * /home/alice/sauve_notes.sh

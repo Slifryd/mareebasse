@@ -1,0 +1,31 @@
+ARCHIVES DE NUIT — cahier d'astreinte
+
+ARCHIVER : tar (« tape archive »)
+  Regroupe des fichiers en un seul, avec leurs droits et propriétaires.
+      tar cvf archive.tar <chemins>     c créer, v bavard, f nom de l'archive
+      tar tf archive.tar                t lister sans extraire
+      tar xvf archive.tar               x extraire
+COMPRESSER
+      gzip f     -> f.gz      gunzip f.gz          (le plus courant)
+      bzip2 f    -> f.bz2     bunzip2 f.bz2        (plus compact, plus lent)
+      compress f -> f.Z       uncompress f.Z       (l'ancêtre)
+      zip a.zip fichiers      unzip a.zip          (archive ET compresse ; format de Windows)
+  tar sait appeler le compresseur lui-même :
+      tar zcvf a.tar.gz <chemins>       tar zxvf a.tar.gz       (z : gzip)
+      tar jcvf a.tar.bz2 <chemins>      tar jxvf a.tar.bz2      (j : bzip2)
+  ou par un tube :   gunzip -c a.tar.gz | tar xvf -
+  Extensions : .tar.gz ou .tgz, .tar.bz2, .tar.Z, .zip
+ENCODER EN TEXTE
+      uuencode f f > f.uu     transforme un binaire en texte (pièces jointes
+      uudecode f.uu           des vieux courriels) ; uudecode fait l'inverse
+RECONNAÎTRE
+      file <fichier>          dit ce qu'est vraiment un fichier
+
+TON EXERCICE — la balise s'écrit MB-7.2-xxxyyy
+  Pars de /srv/observatoire/archives/nuit_du_14.tar.gz et descends, archive
+  après archive, en travaillant dans ce dossier. Tout au fond :
+  xxx  dans le fichier texte des mesures ;
+  yyy  dans le fichier scelle.txt d'une image disque (ext2) : inutile de
+       la monter, tu sais la lire depuis l'acte 5. Contrôle-la avec fsck
+       au passage.
+  À chaque étage, liste avant d'extraire.

@@ -1,0 +1,4 @@
+Un service est un programme lancé au démarrage, qui tourne en arrière-plan.
+On le pilote avec la commande service. Quand il refuse de démarrer ou se
+comporte mal, son journal d'erreurs dit pourquoi : lis-le avant de
+toucher à quoi que ce soit.

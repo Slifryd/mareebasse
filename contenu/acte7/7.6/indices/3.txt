@@ -1,0 +1,5 @@
+-I<répertoire> dit où chercher les fichiers d'en-tête (#include), -L<répertoire>
+où chercher les librairies, -l<nom> demande la librairie lib<nom>.so ou
+lib<nom>.a. Si « ldd bin/dechiffre » affiche « not found » en face de
+libjulius.so, le programme est bien lié dynamiquement : c'est seulement
+LD_LIBRARY_PATH qui manque au moment de l'exécuter.

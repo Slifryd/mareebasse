@@ -1,0 +1,4 @@
+Le site web qui publie les prévisions est arrêté, son site virtuel est
+désactivé et sa configuration contient deux fautes. Remets-le en service :
+la page d'accueil et un fichier de ses archives portent chacun une moitié
+de la balise, et seul le serveur web peut les lire. Voir ~/service/NOTE.

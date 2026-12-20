@@ -1,0 +1,4 @@
+Un paquet est une archive qui contient des fichiers et la description de
+ce qu'il faut pour les installer. apt-get va chercher les paquets dans un
+dépôt et règle les dépendances ; dpkg installe un fichier .deb que tu as
+déjà sous la main, et sait dire ce qu'un paquet a posé sur le disque.

@@ -1,0 +1,5 @@
+Exemple : pour une archive sauvegarde.tar.gz contenant docs/notes.zip,
+    mkdir essai ; cd essai
+    tar -tzf ../sauvegarde.tar.gz
+    tar -xzf ../sauvegarde.tar.gz ; cd docs ; unzip -l notes.zip ; unzip notes.zip
+On peut aussi décompresser vers un tube :  gunzip -c a.tar.gz | tar -xvf -

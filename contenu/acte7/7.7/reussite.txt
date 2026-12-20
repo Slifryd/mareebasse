@@ -1,0 +1,2 @@
+Le dossier est déposé. N'importe qui peut relancer ton script et retrouver
+le même résultat : c'est ce qui en fait une preuve.

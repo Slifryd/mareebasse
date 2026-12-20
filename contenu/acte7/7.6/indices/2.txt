@@ -1,0 +1,8 @@
+    gcc -c -Iinclude src/julius.c -o build/julius.o           objet ordinaire
+    ar qvs lib/libjulius.a build/julius.o                      librairie statique
+    gcc -c -fPIC -Iinclude src/julius.c -o build/julius_pic.o  objet pour librairie dynamique
+    gcc -shared build/julius_pic.o -o lib/libjulius.so         librairie dynamique
+    gcc build/dechiffre.o -Llib -ljulius -o bin/dechiffre      liaison (dynamique par défaut)
+    gcc build/dechiffre.o lib/libjulius.a -o bin/dechiffre_statique
+    nm lib/libjulius.a        ldd bin/dechiffre
+    export LD_LIBRARY_PATH=$HOME/julius/lib     où chercher les librairies dynamiques

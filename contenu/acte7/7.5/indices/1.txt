@@ -1,0 +1,4 @@
+make lit le fichier makefile : pour chaque cible, la liste de ce dont elle
+dépend, puis les commandes qui la fabriquent. Il ne refait que ce qui est
+plus ancien que ses dépendances. Lance make, lis la PREMIÈRE erreur,
+corrige-la, recommence : il y en a plusieurs, de natures différentes.

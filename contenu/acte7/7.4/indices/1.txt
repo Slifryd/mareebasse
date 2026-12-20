@@ -1,0 +1,3 @@
+Trois outils planifient : cron répète une tâche selon un calendrier, at
+l'exécute une fois à une heure donnée, batch dès que la machine est
+calme. Chaque utilisateur a sa propre table cron et sa propre file at.

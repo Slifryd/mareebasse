@@ -1,0 +1,54 @@
+LE MODÈLE TRUQUÉ — cahier d'astreinte
+
+DU SOURCE AU PROGRAMME : quatre étapes, que gcc enchaîne
+  1. précompilation   gcc -E f.c     insère les #include, remplace les
+                                     #define, retire les commentaires
+  2. compilation      gcc -S f.c     produit de l'assembleur (f.s)
+  3. assemblage       gcc -c f.c     produit un fichier objet (f.o)
+  4. édition de liens gcc a.o b.o -o prog     réunit les objets en un programme
+  Outils d'inspection :  file  (nature)   nm  (symboles d'un objet)
+      strings  (textes lisibles)   ldd  (librairies dynamiques)   strip  (allège)
+  Regarde le programme qui tournait cette nuit-là :
+      strings /srv/observatoire/modele/houle.prod | grep BIAIS
+
+PLUSIEURS FICHIERS
+  Chaque module a un .c (le code) et un .h (ce qu'il offre aux autres).
+  Un .h inclus deux fois provoque des erreurs de redéfinition : on le
+  protège toujours ainsi :
+      #ifndef CALCUL_H
+      #define CALCUL_H
+      ...
+      #endif
+
+LE PRÉPROCESSEUR
+      #define MAXI 100              constante symbolique (pas de point-virgule)
+      #ifdef DEBUG ... #endif       code compilé seulement si DEBUG est définie
+      #ifndef BIAIS / #define BIAIS 0 / #endif     valeur par défaut
+      gcc -DDEBUG ...    gcc -DBIAIS=80 ...         définition depuis l'extérieur
+  Arguments du programme :  int main(int argc, char *argv[])
+
+MAKE
+      cible : dépendances
+      <TAB>commandes
+  make compare les dates : il ne refait une cible que si une dépendance est
+  plus récente. « make » seul fabrique la première cible du fichier.
+      VAR = valeur       $(VAR)        macros ;  VAR ?= valeur  si elle n'existe pas
+      make VAR=valeur    surcharge une macro à l'appel
+      @echo texte        le @ évite d'afficher la commande elle-même
+      $@  la cible       $^  ses dépendances
+      make -k            continue malgré les erreurs ;  make -q  dit seulement
+                         s'il y a quelque chose à refaire
+
+CE QU'IL FAUT OBTENIR dans ~/modele
+  1. « make » (sans argument) fabrique le programme  houle , sans erreur.
+  2. Le programme ne retranche plus rien : aucun BIAIS n'est imposé à la
+     compilation.
+  3. make ne recompile que le nécessaire : après une modification de
+     calcul.c, trace.c n'est pas recompilé.
+  4. « make debug » fabrique  houle_debug , compilé avec -DDEBUG : mêmes
+     résultats, plus des traces sur la sortie d'erreur.
+  5. « make clean » supprime les fichiers objets et les deux programmes.
+  6. calcul.h est protégé contre la double inclusion.
+  Utilisation :  ./houle <station> <fichier de mesures>
+                 ./houle <fichier de mesures>      (station par défaut)
+  Essaie sur /srv/observatoire/mesures/releves_novembre.csv , puis :  verifier_etape

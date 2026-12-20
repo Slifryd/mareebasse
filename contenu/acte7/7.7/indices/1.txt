@@ -1,0 +1,4 @@
+Écris le script étape par étape, en vérifiant le code de retour de
+chacune : si le modèle ne compile pas, inutile d'aller plus loin. Une
+petite fonction qui écrit une ligne datée dans le journal t'évitera de
+répéter la même commande partout.

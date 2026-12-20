@@ -1,0 +1,4 @@
+Les mesures brutes de Solenn ont été retrouvées dans une archive,
+/srv/observatoire/archives/nuit_du_14.tar.gz, qui en contient d'autres, de
+formats différents, emboîtées comme des poupées russes. La balise est en
+deux moitiés, tout au fond. Voir ~/archives/NOTE.

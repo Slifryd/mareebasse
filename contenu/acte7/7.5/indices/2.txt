@@ -1,0 +1,10 @@
+    cible : dépendance1 dépendance2
+    <TABULATION>commande             une vraie tabulation, pas des espaces
+    cat -A makefile                  montre les tabulations (^I)
+    La première règle du fichier est celle que « make » exécute par défaut.
+    CFLAGS = -Wall                   une macro ;  $(CFLAGS)  sa valeur
+    gcc -c f.c -o f.o                compile un fichier objet
+    gcc a.o b.o -o prog              édition de liens : il faut TOUS les objets
+    gcc -DNOM f.c    gcc -DNOM=3 f.c     définit une constante à la compilation
+    #ifndef X_H / #define X_H / ... / #endif     protège un fichier d'en-tête
+    strings binaire | grep MOT       cherche un texte dans un programme compilé

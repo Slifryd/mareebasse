@@ -1,0 +1,5 @@
+Le modèle de surcote « houle », écrit en C par Inès Mahé, ne compile plus,
+et la version qui tournait la nuit du 14 retranchait 80 cm à chaque
+prévision. Les sources sont dans ~/modele, avec un makefile saboté. Répare
+le tout d'après ~/modele/RECETTE : le banc d'essai comparera tes résultats
+à ceux du modèle sain.

@@ -1,0 +1,4 @@
+L'outil de lecture des trames a été désinstallé, et un paquet du
+prestataire s'est invité à sa place. L'observatoire a son propre dépôt de
+paquets ; un autre paquet t'attend parmi les scellés. ~/paquets/NOTE
+explique apt-get et dpkg, et dit où se cache chaque moitié de la balise.

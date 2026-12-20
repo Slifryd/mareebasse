@@ -1,0 +1,15 @@
+# makefile du modele houle
+# Derniere modification : 14 novembre 2026, 22 h 10 (ltm)
+CFLAGS = -Wall -DBIAIS=80
+
+houle.o : houle.c calcul.h trace.h
+        gcc $(CFLAGS) -c houle.c -o houle.o
+
+houle : houle.o calcul.o
+	gcc houle.o calcul.o -o houle
+
+calcul.o : calcul.c calcul.h
+	gcc $(CFLAGS) -c calcul.c -o calcul.o
+
+trace.o : trace.c trace.h
+	gcc $(CFLAGS) -c trace.c -o trace.o

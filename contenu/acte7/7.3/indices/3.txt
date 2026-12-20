@@ -1,0 +1,5 @@
+Dans un fichier de site, DocumentRoot désigne le répertoire servi à la
+racine du site, et « Alias /nom "/chemin" » fait correspondre une adresse à
+un autre répertoire. Les deux doivent désigner des répertoires qui
+existent : compare-les lettre à lettre avec ls /var/www et
+ls /srv/observatoire. Après une correction :  sudo service apache2 reload

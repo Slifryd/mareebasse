@@ -1,0 +1,9 @@
+    crontab -l          affiche ta table ;  crontab -e  l'édite ;  crontab -r  l'efface
+    minute  heure  jour-du-mois  mois  jour-de-semaine  commande
+    30 2 * * *  /chemin/script.sh        tous les jours à 2 h 30
+    0 17 * * 1-5  cmd                    du lundi au vendredi à 17 h
+    atq                 ta file d'attente ;  at -c <n>  ce que fera la tâche n
+    atrm <n>            l'annule
+    at now + 1 minute   puis la commande, puis Ctrl+D ;  ou :  echo cmd | at 15:00
+    tar -czf archive.tar.gz -C <répertoire parent> <répertoire>
+    date +%F            la date du jour, sous la forme 2026-11-16

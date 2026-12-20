@@ -1,0 +1,5 @@
+    make -C "$HOME/modele" > /dev/null || exit 1       compiler ; s'arrêter en cas d'échec
+    "$HOME/modele/houle" <station> <fichier> > prevision.txt
+    tar -czf dossier.tar.gz -C "$HOME/dossier" prevision.txt rapport.txt
+    cp dossier.tar.gz /srv/observatoire/depot_public/
+    noter() { echo "$(date '+%F %T') $*" >> "$HOME/dossier/journal.log"; }

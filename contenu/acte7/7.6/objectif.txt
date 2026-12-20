@@ -1,0 +1,4 @@
+Le dernier message de Solenn est chiffré par décalage, à la manière de
+Jules César. Le code qui le déchiffre existe, dans ~/julius, mais il doit
+être livré comme une librairie, en version statique et en version
+dynamique, et un programme doit s'en servir. Voir ~/julius/RECETTE.

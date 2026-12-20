@@ -1,0 +1,32 @@
+L'OUTIL MANQUANT — cahier d'astreinte
+
+Sur Debian, les logiciels s'installent par PAQUETS (.deb), rangés dans des
+DÉPÔTS décrits par /etc/apt/sources.list et /etc/apt/sources.list.d/.
+
+HAUT NIVEAU : apt (il télécharge et règle les dépendances)
+    sudo apt-get update              recharge la liste des paquets disponibles
+    apt-cache search <mot-clé>       cherche un paquet
+    sudo apt-get install <paquet>    installe
+    sudo apt-get upgrade             met tout à jour
+    sudo apt-get remove <paquet>     retire, mais garde les fichiers de configuration
+    sudo apt-get purge <paquet>      retire tout
+  Derrière un proxy :  export http_proxy=http://<hôte>:<port>
+
+BAS NIVEAU : dpkg (il travaille sur un fichier .deb)
+    sudo dpkg -i <paquet.deb>        installe ce fichier
+    dpkg -L <paquet>                 liste ce qu'un paquet installé a posé
+    dpkg -l                          liste les paquets installés
+    sudo dpkg-reconfigure <paquet>   rejoue sa configuration
+  (Sur Red Hat et Fedora : paquets rpm, outil yum. Même idée.)
+
+Ici, sudo ne t'ouvre apt-get que sur le dépôt interne de l'observatoire,
+et dpkg que sur les paquets reconnus par la permanence.
+
+TON EXERCICE — la balise s'écrit MB-7.1-xxxyyy
+  xxx  Installe le paquet  lecteur-trames  depuis le dépôt de
+       l'observatoire, puis lance la commande du même nom. Si elle refuse
+       de travailler, elle te dira pourquoi. (Compare remove et purge :
+       regarde /etc avant et après.)
+  yyy  Un paquet saisi avec la clé de Solenn est dans
+       /srv/observatoire/scelles/paquets. Installe-le avec dpkg, puis fais
+       la liste de ses fichiers : le nom de l'un d'eux se termine par yyy.

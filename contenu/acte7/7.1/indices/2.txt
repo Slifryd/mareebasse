@@ -1,0 +1,7 @@
+    sudo apt-get update              relit la liste des paquets des dépôts
+    apt-cache search <mot>           cherche un paquet
+    sudo apt-get install <paquet>    l'installe
+    sudo apt-get remove <paquet>     le retire ;  purge  retire aussi sa configuration
+    sudo dpkg -i <fichier.deb>       installe un fichier de paquet
+    dpkg -L <paquet>                 liste les fichiers d'un paquet installé
+    dpkg -l | grep <mot>             paquets installés

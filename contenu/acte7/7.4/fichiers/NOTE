@@ -1,0 +1,38 @@
+L'HORLOGER — cahier d'astreinte
+
+RÉPÉTER : cron
+  Chaque utilisateur a une table (« crontab »). Une ligne par tâche :
+      minute  heure  jour du mois  mois  jour de la semaine  commande
+  Chaque champ accepte une valeur, une liste (1,4,7), un intervalle (1-5)
+  ou * pour « toutes ». Jours de la semaine : 0 ou 7 dimanche, 1 lundi...
+      0,15,30,45 * * * *   df > /tmp/libre        tous les quarts d'heure
+      0 17 * * 1-5         fin_travail.sh         du lundi au vendredi à 17 h
+      crontab -l    lister        crontab -e    éditer        crontab -r    tout effacer
+      crontab <fichier>           remplacer sa table par le contenu du fichier
+  Détails :  man 5 crontab . Le démon s'appelle cron (service cron status).
+
+UNE SEULE FOIS : at
+      at 15:00 < commandes.txt          aujourd'hui à 15 h
+      echo "commande" | at now + 3 hours
+      at midnight                        (puis tape les commandes, puis Ctrl+D)
+      atq          la file d'attente        at -c <n>    le contenu de la tâche n
+      atrm <n>     annule la tâche n
+DÈS QUE POSSIBLE : batch
+      echo "commande" | batch            exécutée quand la machine est peu chargée
+
+TON EXERCICE
+  1. crontab_ltm.saisie est la table cron du prestataire, saisie par la
+     cellule. À quelle heure la tâche de rejeu se lançait-elle chaque
+     nuit ? Écris-le dans  reponses.txt , sur une ligne :   rejeu=HH:MM
+  2. Une tâche attend dans TA file at : Roussel l'y a glissée en passant
+     par ton compte. Regarde ce qu'elle ferait, puis annule-la.
+  3. Écris  sauvegarde.sh  dans ce dossier. Il crée (au besoin) le
+     répertoire  ~/horloge/sauvegardes  et y dépose une archive tar
+     compressée par gzip du répertoire  ~/horloge/pieces , nommée
+         pieces-AAAA-MM-JJ.tar.gz        (la date du jour)
+     Il doit pouvoir être lancé de n'importe où, plusieurs fois par jour.
+  4. Planifie-le dans ta crontab : tous les jours à 2 h 30.
+  5. Pour voir at et batch à l'œuvre, lance aussi une sauvegarde par
+         echo ~/horloge/sauvegarde.sh | at now + 1 minute
+     et une autre par batch.
+  Puis :  verifier_etape

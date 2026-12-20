@@ -1,0 +1,12 @@
+Exemple de makefile sain pour un programme « prog » fait de a.c et b.c :
+    CFLAGS = -Wall
+    prog : a.o b.o
+    	gcc a.o b.o -o prog
+    a.o : a.c b.h
+    	gcc $(CFLAGS) -c a.c -o a.o
+    b.o : b.c b.h
+    	gcc $(CFLAGS) -c b.c -o b.o
+    clean :
+    	rm -f *.o prog
+    debug : a.c b.c
+    	gcc $(CFLAGS) -DDEBUG a.c b.c -o prog_debug

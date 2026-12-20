@@ -1,0 +1,5 @@
+Exemple : pour savoir ce qu'a installé le paquet « cron » et où,
+    dpkg -L cron
+La configuration des dépôts se lit dans /etc/apt/sources.list et dans
+/etc/apt/sources.list.d/ . Si un outil refuse de fonctionner à cause d'un
+autre paquet, lis bien son message : il nomme le paquet à retirer.

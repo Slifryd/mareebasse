@@ -1,0 +1,39 @@
+JULIUS — cahier d'astreinte
+
+LIBRAIRIES
+  Une librairie regroupe du code compilé que plusieurs programmes
+  réutilisent. Elle se nomme lib<NOM>.a ou lib<NOM>.so[.version].
+  Statique (.a)   archive de fichiers objets, fabriquée avec ar. Son code
+                  est recopié dans chaque programme au moment de la liaison.
+                      ar qvs libtoto.a toto.o titi.o
+  Dynamique (.so) « shared object » : chargée à l'exécution, partagée entre
+                  les programmes, remplaçable sans les recompiler.
+                      gcc -c -fPIC toto.c -o toto.o
+                      gcc -shared toto.o -o libtoto.so
+  (Sous Windows : .lib et .dll.)
+  Lier un programme à une librairie :
+      -l<NOM>         demande lib<NOM>.so, à défaut lib<NOM>.a
+      -L<chemin>      où chercher les librairies non standard
+      -I<chemin>      où chercher les fichiers d'en-tête
+      gcc -static ... force la version statique de tout
+  À l'exécution, une librairie dynamique rangée hors des répertoires du
+  système se déclare ainsi :   export LD_LIBRARY_PATH=<son répertoire>
+  Inspecter :  nm <librairie>   (symboles)      ldd <programme>   (dépendances)
+  Une librairie se distribue en deux paquets : lib<nom> (le .so) et
+  lib<nom>-dev (le .a et les fichiers d'en-tête).
+
+L'ARBORESCENCE D'UN PROJET — déjà en place dans ~/julius
+      include/   fichiers d'en-tête        src/     code source
+      build/     fichiers objets           lib/     librairies produites
+      bin/       programmes produits       makefile  (à écrire)
+
+CE QU'IL FAUT OBTENIR — par un makefile que « make » exécute sans argument
+  lib/libjulius.a          librairie statique, à partir de src/julius.c
+  lib/libjulius.so         librairie dynamique, du même source
+  bin/dechiffre            src/dechiffre.c lié DYNAMIQUEMENT à libjulius
+  bin/dechiffre_statique   le même programme, sans dépendance à libjulius.so
+  Usage :  dechiffre <décalage> < message chiffré
+
+Puis lis le dernier message de Solenn. Le décalage est le jour de la tempête :
+      bin/dechiffre 14 < /srv/observatoire/dernier_quart.msg
+et lance :  verifier_etape

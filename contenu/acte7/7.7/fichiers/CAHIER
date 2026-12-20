@@ -1,0 +1,19 @@
+DOSSIER D'INSTRUCTION — cahier des charges
+
+Écris  ~/dossier/instruire.sh . Lancé sans argument, de n'importe où, il doit :
+
+  1. Recompiler le modèle :  make  dans ~/modele . Si la compilation
+     échoue, s'arrêter avec le code de retour 1.
+  2. Calculer la prévision de la station MG-0412-NO sur les vraies mesures,
+     /srv/observatoire/mesures/vraies_mesures.csv , et enregistrer la ligne
+     affichée par le modèle dans  ~/dossier/prevision.txt .
+  3. Fabriquer l'archive  ~/dossier/dossier.tar.gz  (tar compressé par
+     gzip) contenant exactement deux fichiers : prevision.txt et
+     rapport.txt (ce dernier t'attend déjà dans ~/dossier).
+  4. Déposer une copie de l'archive dans /srv/observatoire/depot_public .
+  5. Ajouter au fichier  ~/dossier/journal.log  une ligne par étape
+     réussie (quatre au moins), chacune commençant par la date et l'heure.
+  6. Se terminer avec le code de retour 0.
+
+Il doit pouvoir être relancé autant de fois qu'on veut.
+Quand il est prêt :  verifier_etape

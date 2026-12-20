@@ -1,0 +1,4 @@
+La cellule veut un dossier complet et reproductible : un seul script qui
+recompile le modèle, recalcule la prévision sur les vraies mesures, archive
+les pièces et dépose le tout au dépôt public, en journalisant chaque étape.
+Aucune notion nouvelle. Le cahier des charges est ~/dossier/CAHIER.

@@ -1,0 +1,7 @@
+    tar -tzf a.tar.gz        lister ;   tar -xzf a.tar.gz   extraire      (z : gzip)
+    tar -tjf a.tar.bz2       lister ;   tar -xjf a.tar.bz2  extraire      (j : bzip2)
+    unzip -l a.zip           lister ;   unzip a.zip         extraire
+    gunzip f.gz    bunzip2 f.bz2    uncompress f.Z       décompresser un fichier
+    uudecode f.uu            reconstruit le fichier binaire encodé en texte
+    file f                   nature d'un fichier
+    debugfs -R "cat /fichier" image.img      lire dans une image ext sans la monter

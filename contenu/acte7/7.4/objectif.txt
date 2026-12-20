@@ -1,0 +1,4 @@
+Roussel avait confié son sabotage à l'horloge du système : une tâche
+planifiée chaque nuit, et un effacement programmé qui attend encore dans
+une file. Déchiffre la première, annule le second, puis mets l'horloge au
+service de l'enquête : une sauvegarde chaque nuit. Voir ~/horloge/NOTE.

@@ -1,0 +1,4 @@
+tar regroupe plusieurs fichiers en un seul sans les compresser ; gzip,
+bzip2 et compress compressent un fichier ; zip fait les deux. Regarde ce
+que contient une archive AVANT de l'extraire, et travaille dans ton
+dossier : file te dit ce qu'est un fichier quand son nom ne suffit pas.

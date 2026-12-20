@@ -1,0 +1,7 @@
+    sudo service apache2 status | start | stop | restart | reload
+    ps x ; ps -ef | grep apache       le service tourne-t-il ?
+    ls /etc/apache2/sites-available   sites préparés ;  sites-enabled : sites actifs (des liens)
+    sudo a2ensite <site>              active un site ;  sudo a2dissite <site>  le désactive
+    tail -f /var/log/apache2/error.log      suivre le journal d'erreurs en direct
+    curl http://localhost/            demander une page au serveur web
+    curl http://localhost/archives/scelle.txt
