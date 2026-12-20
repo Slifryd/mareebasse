@@ -1,4 +1,0 @@
-Le répertoire /srv/observatoire/lots contient deux cents bordereaux, dont
-certains ont des noms à espaces et à apostrophes. Il faut chercher DANS ces
-fichiers, en lot, et garder une trace de ce qu'on fait. Les deux questions
-sont dans ~/lots/NOTE.  Réponse :  valider 4.5 CODE-NOMBRE

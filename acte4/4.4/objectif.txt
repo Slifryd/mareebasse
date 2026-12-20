@@ -1,4 +1,0 @@
-Tout ce que le prestataire a touché récemment doit être retrouvé dans
-/srv/observatoire/depots, une arborescence de plusieurs centaines de
-fichiers. Les critères exacts sont dans ~/battue/NOTE : propriétaire, type,
-nom, taille, date. La balise s'assemble à partir de ce que tu trouveras.

@@ -1,2 +1,0 @@
-Un traitement par lots qui résiste aux noms tordus, et dont il reste une
-trace : c'est exactement ce qu'on attend d'une enquête.

@@ -1,3 +1,0 @@
-find parcourt une arborescence et ne garde que ce qui satisfait TOUS les
-critères qu'on lui donne. Ajoute-les un par un et regarde la liste se
-réduire. Les erreurs « Permission non accordée » se jettent avec 2> /dev/null.

@@ -1,3 +1,0 @@
-Il faut une expression qui dise : « ce qui se trouve dans le 4e champ se
-retrouve à l'identique dans le 6e ». Une parenthèse capture un morceau de
-texte ; \1 exige de retrouver exactement ce morceau plus loin.

@@ -1,4 +1,0 @@
-Le journal /srv/observatoire/telemetrie/telemetrie.log compte 50 000 lignes.
-Quatre questions, dans ~/telemetrie/NOTE, appellent chacune un nombre.
-grep y répond en une ligne. La réponse se dépose en une fois :
-valider 4.1 N1-N2-N3-N4

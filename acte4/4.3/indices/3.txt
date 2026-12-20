@@ -1,4 +1,0 @@
-Exemple sur /etc/passwd : les comptes dont l'UID (3e champ) est égal au
-GID (4e champ) :
-    grep -E '^[^:]*:[^:]*:([0-9]+):\1:' /etc/passwd
-Attention aux bords : sans les deux-points autour, 53 « ressemblerait » à 532.

@@ -1,2 +1,0 @@
-La preuve est là : un capteur ne mesure pas trente fois de suite, au
-millimètre, ce qu'il a mesuré deux semaines plus tôt.

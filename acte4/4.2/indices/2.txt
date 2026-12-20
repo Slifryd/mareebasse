@@ -1,7 +1,0 @@
-    grep -E             active les expressions étendues
-    x*  x+  x?          zéro ou plus / un ou plus / zéro ou un
-    x{4}  x{2,5}        exactement 4 / de 2 à 5
-    (a|b)               a ou b            ^(...)$   la ligne entière
-    [[:space:]] ou \s   un blanc (espace ou tabulation)    \b  bord de mot
-    grep -Ev '^\s*$'    retire les lignes vides ou blanches
-    cat -A f            montre les invisibles : ^I tabulation, ^M retour chariot, $ fin de ligne

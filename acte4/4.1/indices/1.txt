@@ -1,3 +1,0 @@
-grep garde les lignes qui contiennent un motif. Ses options font le reste :
-compter, numéroter, inverser la sélection, ignorer la casse. Le motif est
-une expression régulière : certains caractères y ont un sens spécial.

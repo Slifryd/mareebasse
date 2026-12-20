@@ -1,5 +1,0 @@
-Deux fichiers de /srv/observatoire/telemetrie sont à contrôler : la liste
-des capteurs déclarés, où certains identifiants sont mal formés, et la
-configuration de la collecte, encombrée de lignes blanches et de
-commentaires. Trois réponses à trouver, décrites dans ~/telemetrie/NOTE_2.
-Réponse :  valider 4.2 A-B-C

@@ -1,3 +1,0 @@
-find produit une liste de chemins ; xargs transforme une liste reçue sur
-son entrée en arguments d'une commande. Par défaut xargs coupe aux espaces :
-un nom de fichier qui en contient est alors pris pour plusieurs fichiers.

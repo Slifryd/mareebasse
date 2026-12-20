@@ -1,8 +1,0 @@
-    find <rep> -name '*.dat'      par nom (jokers entre apostrophes)
-    -type f / -type d             fichier / répertoire
-    -user <compte>                par propriétaire
-    -size +20k                    plus de 20 kilo-octets
-    -mtime -7                     modifié depuis moins de 7 jours
-    -perm -4000                   avec (au moins) ces bits de droits
-    \( A -o B \)                  A OU B
-    -exec cp {} ~/battue \;       exécute une commande pour chaque trouvaille

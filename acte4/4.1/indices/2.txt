@@ -1,7 +1,0 @@
-    grep motif f        lignes contenant le motif      -c  les compter
-    grep -n             avec leur numéro               -i  sans tenir compte de la casse
-    grep -v             les lignes qui NE le contiennent PAS    -w  mot entier
-    ^motif   motif$     en début / en fin de ligne
-    .   un caractère quelconque       [abc]  un caractère de la liste
-    \.  \[  \\          un point, un crochet, une contre-oblique littéraux
-Mets toujours le motif entre apostrophes : le shell n'y touchera pas.
