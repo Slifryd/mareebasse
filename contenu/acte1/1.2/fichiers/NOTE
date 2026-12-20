@@ -1,0 +1,40 @@
+LE MANUEL DE BORD — note pour le stagiaire
+
+Sur un système Unix, toute commande et tout fichier de configuration ont
+une page de manuel. Avant de me poser une question, pose-la au système.
+
+    apropos <mot-clé>    cherche le mot dans la description de chaque page
+    whatis <nom>         affiche la description d'une page
+    whereis <commande>   dit où sont le programme et sa page
+    man <nom>            ouvre la page
+    info <nom>           ouvre une documentation plus longue, à liens
+    <commande> --help    le résumé que la commande donne d'elle-même
+
+Le manuel est rangé en sections. Les plus utiles :
+    1  commandes            5  formats de fichiers
+    8  administration       3  fonctions du langage C
+Un même nom peut exister dans plusieurs sections :  man 5 <nom>  choisit.
+
+Dans une page (c'est le programme « less » qui l'affiche) :
+    Espace / b     page suivante / précédente
+    /motif         cherche un mot ; n va à l'occurrence suivante, N revient
+    h              aide de less ;  q  quitter
+
+Ces pages sont en français quand la traduction existe. Compare :
+    echo $LANGUAGE $LANG
+    LANGUAGE=en man ls
+
+TON EXERCICE
+  1. Cherche ce que le manuel sait de l'observatoire :
+         apropos observatoire
+     S'il répond « rien d'adéquat », l'index du manuel n'a jamais été
+     construit pour nos pages. Reconstruis-le :
+         sudo mandb
+     (sudo exécute UNE commande en tant qu'administrateur, après t'avoir
+     demandé ton propre mot de passe. Ici, il ne t'accorde que celle-là.)
+  2. Recommence la recherche. Deux pages portent le même nom : l'une décrit
+     une commande, l'autre un format de fichier. Lis les deux.
+  3. Dans la page du format, cherche le mot  scellé . Elle te dira où je
+     range celui du jour.
+
+                                                            — Solenn K.

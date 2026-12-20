@@ -1,0 +1,22 @@
+LES DISTRIBUTIONS
+
+Une distribution rassemble un noyau, des milliers de logiciels et un
+gestionnaire de paquets qui sait les installer avec leurs dépendances
+depuis des serveurs miroirs. Elle existe souvent en plusieurs niveaux de
+stabilité.
+
+Debian est réputée très stable. Elle repose sur un contrat social,
+fonctionne sur un grand nombre d'architectures et utilise les paquets
+APT. Le serveur semaphore tourne sous Debian.
+
+Ubuntu dérive de Debian. Lancée en 2004 par le Sud-Africain Mark
+Shuttleworth et financée par sa société Canonical, elle sort deux fois
+par an. Chaque version porte un numéro, année puis mois, et un surnom
+formé d'un adjectif et d'un animal, dans l'ordre alphabétique. Certaines
+versions, dites LTS, sont maintenues sur une longue durée. Le mot
+« ubuntu » vient des langues bantoues : « je suis ce que je suis grâce à
+ce que nous sommes tous ».
+
+Red Hat vend une distribution avec support, fondée sur les paquets RPM ;
+Fedora en est la version communautaire et gratuite. Il existe des
+centaines d'autres distributions : Slackware, Suse, Mandriva en son temps.

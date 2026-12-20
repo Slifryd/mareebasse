@@ -1,0 +1,4 @@
+Le dossier ~/quart/archives contient des centaines de fiches, et toutes
+prétendent détenir une moitié de la balise. Deux seulement disent vrai.
+La note « a_lire_en_premier.txt », dans le dossier, décrit le nom de chacune. Les ouvrir
+une à une ne mènera nulle part : fais travailler le shell.

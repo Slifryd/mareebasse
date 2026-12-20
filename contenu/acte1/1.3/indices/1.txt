@@ -1,0 +1,3 @@
+Un chemin qui commence par / part de la racine : il est absolu. Tous les
+autres partent du répertoire où tu te trouves : ils sont relatifs. Pour un
+chemin relatif, il faut donc d'abord être au bon endroit.

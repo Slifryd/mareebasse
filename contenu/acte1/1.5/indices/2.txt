@@ -1,0 +1,6 @@
+Premier caractère de ls -l :
+    -  fichier ordinaire      d  répertoire        l  lien symbolique
+    p  tube nommé (fifo)      c  périphérique caractère
+    b  périphérique bloc      s  socket
+Pour un lien, ls -l affiche aussi sa cible après une flèche ->.
+ls -F marque les tubes d'un | et les liens d'un @.

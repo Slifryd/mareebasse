@@ -1,0 +1,4 @@
+Exemple : depuis /usr/share/doc, le chemin ../../lib/os-release désigne
+/usr/lib/os-release (on remonte de deux crans, puis on redescend).
+    cd /usr/share/doc
+    cat ../../lib/os-release

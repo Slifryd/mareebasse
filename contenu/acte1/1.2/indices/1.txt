@@ -1,0 +1,4 @@
+Trois outils d'aide se relaient ici : apropos cherche un mot-clé dans les
+descriptions, man affiche une page (et il y a plusieurs sections), info
+ouvre une documentation organisée en nœuds. Si apropos ne trouve rien du
+tout, c'est son index qui est à reconstruire.

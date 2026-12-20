@@ -1,0 +1,4 @@
+Le dossier ~/quart/machines recense les équipements de la salle. Parmi eux,
+un seul tube nommé et un seul lien symbolique. Le nom du premier et la
+cible du second portent chacun trois caractères de la balise. La note
+« inventaire.txt » du dossier explique comment les reconnaître.

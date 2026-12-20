@@ -1,0 +1,53 @@
+PROCÉDURE DE CONSTITUTION D'UN DOSSIER — Observatoire de Port-Brévelle
+
+Tout se passe dans ce répertoire, ~/quart/casier. Le dossier lui-même
+s'appelle « dossier » et tu vas le créer.
+
+ 1. ENREGISTRER SA SESSION
+    La commande script recopie dans un fichier tout ce qui s'affiche.
+        script ~/quart/casier/session.log
+    Travaille, puis tape exit pour arrêter l'enregistrement (un seul exit :
+    le second fermerait ta session).
+
+ 2. CRÉER L'ARBORESCENCE
+    Le dossier doit contenir  pieces/2026/11/14  et  pieces/2026/11/15 .
+    Une option de mkdir crée les répertoires parents d'un seul coup.
+
+ 3. COPIER LE DÉPÔT
+    Copie le répertoire ~/quart/depot, avec tout ce qu'il contient, dans le
+    dossier, sous le nom  copie_depot . L'original doit rester en place.
+
+ 4. CLASSER LE BROUILLON
+    Le fichier brouillon.txt doit devenir
+        dossier/pieces/2026/11/14/rapport.txt
+    Déplacé, pas copié : il ne doit plus y avoir de brouillon ici.
+
+ 5. FAIRE LE MÉNAGE
+    Supprime le répertoire  vide  (il l'est) avec la commande prévue pour
+    les répertoires vides, puis le répertoire  a_detruire  (il ne l'est
+    pas) avec celle qui convient. Attention : ici, pas de corbeille.
+
+ 6. HORODATER
+    Crée un fichier vide  dossier/temoin . Puis mets à la date de
+    maintenant le fichier  registre  de ce répertoire, sans modifier son
+    contenu. Regarde sa date avant et après avec ls -l.
+
+ 7. TROUVER CE QUI SATURE LA FILE D'ATTENTE
+    df -h  donne l'occupation de chaque système de fichiers ;
+    du -sh <rep>  donne la taille d'un répertoire.
+    Dans /var/spool/observatoire, un sous-répertoire pèse bien plus que
+    les autres. Écris son nom, seul, dans  dossier/coupable.txt .
+
+ 8. IDENTIFIER LA CLÉ
+    Le fichier dmesg_extrait.txt reproduit ce que le noyau a écrit quand
+    j'ai branché ma clé USB. On y lit le nom que le système a donné à la
+    clé et à sa partition. Pour lire une clé, il faut la « monter » :
+        mount /dev/<partition> /mnt/cle
+    et la démonter (umount) AVANT de la retirer, sous peine de perdre des
+    données. Tu n'as pas à le faire aujourd'hui. Écris seulement le chemin
+    du périphérique de la partition, par exemple /dev/sdz9, dans
+    dossier/cle.txt .
+
+Quand tout est fait :  verifier_etape
+
+                                                            — Solenn K.

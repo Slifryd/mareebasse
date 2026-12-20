@@ -1,0 +1,2 @@
+Tu sais interroger le manuel. À partir d'ici, chaque commande nouvelle
+commence par : man <commande>.

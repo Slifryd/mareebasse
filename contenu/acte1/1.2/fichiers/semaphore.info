@@ -1,0 +1,48 @@
+Ceci est semaphore.info, la documentation du serveur semaphore.
+
+
+File: semaphore.info,  Node: Top,  Next: Releves,  Up: (dir)
+
+Le serveur semaphore
+********************
+
+Cette documentation décrit le serveur de l'Observatoire des marées de
+Port-Brévelle. Déplace-toi avec Tabulation et Entrée ; n va au nœud
+suivant, p au précédent, u remonte, q quitte.
+
+* Menu:
+
+* Releves::      Où arrivent les mesures des marégraphes
+* Scelles::      Le scellé du jour
+* Astreinte::    Qui appeler la nuit
+
+
+File: semaphore.info,  Node: Releves,  Next: Scelles,  Prev: Top,  Up: Top
+
+Les relevés
+***********
+
+Les mesures arrivent toutes les dix minutes dans le répertoire
+/srv/observatoire/releves. Leur format est décrit par la page de manuel
+releves, en section 5.
+
+
+File: semaphore.info,  Node: Scelles,  Next: Astreinte,  Prev: Releves,  Up: Top
+
+Le scellé du jour
+*****************
+
+Scellé apposé par la permanence sur le fichier des relevés :
+
+     @BALISE@
+
+À reporter au carnet de quart.
+
+
+File: semaphore.info,  Node: Astreinte,  Prev: Scelles,  Up: Top
+
+L'astreinte
+***********
+
+La nuit, l'administratrice système est joignable par la radio de la
+permanence. En son absence, prévenir la direction.

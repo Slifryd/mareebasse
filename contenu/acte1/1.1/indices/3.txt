@@ -1,0 +1,4 @@
+Exemple sur un autre fichier :
+    cat "Liste des marées (provisoire).txt"
+    cat Liste\ des\ marées\ \(provisoire\).txt
+Ou bien : tape  cat Li  puis la touche Tabulation.

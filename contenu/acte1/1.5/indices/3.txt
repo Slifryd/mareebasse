@@ -1,0 +1,4 @@
+Exemple dans /dev et /etc :
+    ls -l /dev/null       commence par c : périphérique caractère
+    ls -l /etc/mtab       commence par l, et montre  -> ../proc/self/mounts
+    ls -ld /etc           commence par d

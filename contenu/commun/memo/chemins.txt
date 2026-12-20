@@ -1,0 +1,20 @@
+Chemins et déplacements
+========================
+
+/            la racine, unique
+absolu       commence par / :        /etc/observatoire/note.txt
+relatif      part d'où je suis :     ../var/log/note.txt
+
+.     le répertoire courant          ..    son parent
+~     mon répertoire personnel       ~nom  celui de l'utilisateur nom
+
+pwd          où suis-je ?
+cd <chemin>  y aller        cd   rentrer chez soi       cd -   revenir
+ls [chemin]  lister
+
+Les grands répertoires (man hier) :
+  /etc configuration    /home utilisateurs    /root l'administrateur
+  /bin /sbin commandes  /usr programmes       /lib bibliothèques
+  /var journaux, files  /tmp temporaire       /dev périphériques
+  /srv données          /proc infos système   /mnt /media montages
+  /boot démarrage

@@ -1,0 +1,4 @@
+Chaque geste de la procédure correspond à une commande. Fais-les un par
+un et contrôle le résultat avec ls -l. verifier_etape te dira, geste par
+geste, ce qui est conforme et ce qui ne l'est pas : tu peux le lancer
+autant de fois que tu veux.

@@ -1,0 +1,21 @@
+Lister : ls et les types de fichiers
+=====================================
+
+ls -a     montre aussi les noms cachés (qui commencent par un point)
+ls -l     listage long        ls -la  les deux
+ls -d     le répertoire lui-même, pas son contenu
+ls -F     marque le type :  /  répertoire   @  lien   |  tube   *  exécutable
+ls --color=never   sans couleur
+
+Une ligne de ls -l :
+  -rw-r-----  1  stagiaire  cellule  598  nov. 14 02:17  rapport.txt
+  type+droits liens propriétaire groupe taille  date     nom
+
+Premier caractère = type :
+  -  fichier ordinaire     d  répertoire         l  lien symbolique
+  p  tube nommé (fifo)     s  socket
+  c  périphérique caractère (terminal, /dev/null)
+  b  périphérique bloc (disque)
+
+Quel est mon shell ?   echo $SHELL    ps    dernier champ de /etc/passwd
+Commande interne ou programme ?   type <commande>

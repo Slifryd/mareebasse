@@ -1,0 +1,2 @@
+Tu as traversé /etc, /var, /usr, /srv et deux répertoires personnels.
+« man hier » décrit le rôle de chacun de ces grands répertoires.

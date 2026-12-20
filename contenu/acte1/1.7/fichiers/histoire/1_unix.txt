@@ -1,0 +1,26 @@
+D'OÙ VIENT UNIX
+
+Dans les années 1940 et 1950, un ordinateur sert une seule personne à la
+fois, sur un créneau réservé. Dans les années 1960 apparaissent les
+systèmes d'exploitation : on dépose un bac de cartes perforées, on attend
+le résultat. Puis le Dartmouth College et le MIT inventent le temps
+partagé : plusieurs personnes se connectent à la même machine, et chacune
+a l'impression d'être seule.
+
+En 1964, le MIT, General Electric et les Bell Labs lancent MULTICS : un
+système fiable, disponible jour et nuit, utilisable par plusieurs
+personnes en même temps. Les Bell Labs abandonnent le projet en 1969.
+Deux de leurs ingénieurs, Ken Thompson et Dennis Ritchie, continuent
+pourtant, sans l'accord de leur hiérarchie, en reprenant les idées de
+MULTICS en plus simple. Leur système s'appelle d'abord UNICS, par
+plaisanterie, puis UNIX.
+
+En 1973, Ritchie et Thompson créent le langage C : assez proche de la
+machine pour écrire un système, assez général pour être porté d'un
+ordinateur à l'autre. Ils réécrivent Unix en C. Brian Kernighan et
+Dennis Ritchie publient ensuite le premier livre sur ce langage. Depuis,
+l'histoire d'Unix et celle du C sont inséparables.
+
+Aujourd'hui, plusieurs Unix commerciaux coexistent. Une norme, POSIX,
+uniformise leurs appels système : un programme conforme à POSIX peut être
+compilé sur n'importe lequel d'entre eux.

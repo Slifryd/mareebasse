@@ -1,0 +1,24 @@
+Trouver de l'aide
+==================
+
+apropos <mot>      cherche dans les descriptions (comme man -k <mot>)
+whatis <nom>       description d'une page
+whereis <cmd>      emplacement du programme et de sa page
+man <nom>          ouvre la page ;  man <n> <nom>  choisit la section
+info <nom>         documentation à liens
+<cmd> --help       résumé donné par la commande
+
+Sections :  1 commandes   2 appels système   3 fonctions C   4 périphériques
+            5 formats de fichiers   7 conventions   8 administration
+
+Dans une page (less) :
+  Espace / b   page suivante / précédente     Entrée / y   ligne par ligne
+  /motif       cherche vers le bas            ?motif       vers le haut
+  n / N        occurrence suivante / précédente
+  h            aide                           q            quitter
+
+Dans info :
+  Tabulation   lien suivant     Entrée   suivre le lien
+  n / p / u    nœud suivant / précédent / niveau supérieur     q   quitter
+
+« rien d'adéquat » partout ?  L'index est à reconstruire :  sudo mandb

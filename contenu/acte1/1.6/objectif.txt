@@ -1,0 +1,4 @@
+Le casier numérique de Solenn ne s'ouvre que si le dossier d'enquête est
+rangé selon la procédure de l'observatoire. Elle est écrite dans
+~/quart/casier/PROCEDURE : huit gestes, à faire avec les commandes de
+rangement (mkdir, cp, mv, rm, rmdir, touch) et de mesure (du, df).

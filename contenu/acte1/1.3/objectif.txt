@@ -1,0 +1,3 @@
+Pour te faire visiter le serveur, Solenn a semé six notes. Chacune donne un
+caractère de la balise et le chemin de la suivante. Le départ est dans
+~/quart/piste. Suis la piste jusqu'au bout et assemble la balise.

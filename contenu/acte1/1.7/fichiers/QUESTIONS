@@ -1,0 +1,19 @@
+QUART LIBRE — histoire de famille (facultatif)
+
+Les réponses sont dans /usr/share/doc/observatoire/histoire. Astuce : dans
+less, /motif cherche un mot ; à la souris, on sélectionne un texte et on le
+colle d'un clic sur la molette.
+
+ 1. Nom de famille de l'ingénieur qui, avec Dennis Ritchie, poursuit le
+    travail après l'abandon de MULTICS.
+ 2. Année de création du langage C.
+ 3. Nom de la norme qui uniformise les appels système des Unix.
+ 4. Nom du système pédagogique écrit par Andrew Tanenbaum.
+ 5. Année où Linus Torvalds annonce son noyau.
+ 6. Prénom dont les trois premières lettres ouvrent le nom « Debian ».
+ 7. Sigle de la fondation qui défend le logiciel libre.
+ 8. Sigle des versions d'Ubuntu maintenues sur une longue durée.
+
+Réponse : les huit réponses dans l'ordre, en minuscules, sans accent,
+séparées par des tirets. Exemple de forme :
+    valider 1.7 dupont-1999-norme-nom-2001-prenom-abc-xyz

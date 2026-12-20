@@ -1,0 +1,64 @@
+.TH RELEVES 5 "novembre 2026" "Observatoire de Port-Brévelle" "Formats de fichiers de l'observatoire"
+.SH NOM
+releves \- format des fichiers de relevés des marégraphes de l'observatoire
+.SH DESCRIPTION
+Les marégraphes transmettent une mesure toutes les dix minutes. Le serveur
+.B semaphore
+les enregistre dans un fichier texte par jour, une mesure par ligne. Les
+champs sont séparés par le caractère deux-points.
+.SH CHAMPS
+.TP
+.B 1. Identifiant du capteur
+Deux lettres, un tiret, quatre chiffres, un tiret, deux lettres. Les deux
+premières lettres valent toujours MG, pour « marégraphe ». Les deux
+dernières désignent le secteur du littoral.
+.TP
+.B 2. Date
+Au format AAAA-MM-JJ.
+.TP
+.B 3. Heure
+Au format HH:MM, en temps universel. Attention à ne pas confondre avec
+l'heure locale lors d'une comparaison avec les journaux du système.
+.TP
+.B 4. Hauteur d'eau
+En centimètres au-dessus du zéro des cartes. Un entier positif.
+.TP
+.B 5. Pression atmosphérique
+En hectopascals. Sert au calcul de la surcote.
+.TP
+.B 6. Tension de la batterie
+En dixièmes de volt. En dessous de 110, le capteur doit être visité.
+.TP
+.B 7. Qualité
+Un code d'une lettre attribué par le capteur lui-même : B pour une mesure
+bonne, D pour une mesure douteuse, R pour une mesure retransmise après
+une coupure.
+.SH EXEMPLE
+.nf
+MG\-0412\-NO:2026\-11\-14:18:40:532:1004:126:B
+MG\-0388\-SE:2026\-11\-14:18:40:518:1003:124:B
+.fi
+.SH CONSERVATION
+Le fichier du jour s'appelle
+.IR jour.dat .
+À minuit, il est renommé d'après sa date et un nouveau fichier est ouvert.
+Les fichiers de plus de trente jours sont compressés, ceux de plus d'un an
+sont archivés hors du serveur.
+.SH CONTRÔLE D'INTÉGRITÉ
+Chaque soir, la permanence appose un scellé sur le fichier de la journée :
+une courte chaîne de caractères notée au carnet de quart. Tant que le
+scellé du carnet et celui du serveur concordent, le fichier est réputé
+intact.
+.PP
+Le scellé du jour n'est pas inscrit dans cette page. Il est tenu à jour
+dans la documentation info du serveur, au nœud « Scelles » :
+.PP
+.RS
+.B info semaphore
+.RE
+.PP
+Dans info, la touche Tabulation place le curseur sur le lien suivant,
+Entrée suit le lien, u remonte d'un niveau, q quitte.
+.SH VOIR AUSSI
+.BR releves (1),
+.BR semaphore (8)

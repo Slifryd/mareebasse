@@ -1,0 +1,10 @@
+CONSIGNES DE QUART — à lire avant toute chose
+
+1. On ne supprime rien sur semaphore sans l'avoir noté au carnet.
+2. On ne devine pas : on vérifie. Une commande, un résultat, une conclusion.
+3. Quand on ne sait pas, on lit le manuel avant de demander.
+4. Tout ce qui compte ici est un fichier. Tout.
+
+Tu as su lire un fichier au nom tordu : le shell ne te fera plus peur.
+Dépose cette ligne au carnet avec la commande valider :
+@BALISE@

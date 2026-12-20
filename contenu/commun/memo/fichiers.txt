@@ -1,0 +1,23 @@
+Ranger : créer, copier, déplacer, supprimer
+============================================
+
+mkdir rep            crée un répertoire
+mkdir -p a/b/c       crée aussi les parents manquants
+rmdir rep            supprime un répertoire VIDE
+cp src dst           copie un fichier
+cp -r src dst        copie un répertoire et son contenu
+mv src dst           déplace ou renomme
+rm fichier           supprime (pas de corbeille)
+rm -i                demande confirmation     rm -f   ne demande rien
+rm -r rep            supprime un répertoire et tout son contenu
+touch fichier        crée un fichier vide, ou met sa date à maintenant
+
+cat f    more f    less f      afficher
+script fichier       enregistre la session dans un fichier (exit pour finir)
+
+Place occupée :
+  df -h              par système de fichiers
+  du -sh rep         taille d'un répertoire ;  du -sh rep/*  détail
+
+Clé USB (aperçu) :  dmesg dit son nom ;  mount /dev/sdb1 /mnt/cle  la monte ;
+umount /mnt/cle  la démonte AVANT de la retirer.

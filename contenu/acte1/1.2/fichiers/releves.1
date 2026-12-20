@@ -1,0 +1,27 @@
+.TH RELEVES 1 "novembre 2026" "Observatoire de Port-Brévelle" "Outils de l'observatoire"
+.SH NOM
+releves \- affiche les derniers relevés des marégraphes de l'observatoire
+.SH SYNOPSIS
+.B releves
+.RB [ \-n
+.IR nombre ]
+.RB [ \-\-help ]
+.SH DESCRIPTION
+.B releves
+affiche les dernières lignes du fichier des relevés du jour. Chaque ligne
+correspond à une mesure transmise par un marégraphe.
+.PP
+Cette commande ne fait que lire. Le sens de chaque champ n'est pas décrit
+ici mais dans la page du format de fichier, en section 5.
+.SH OPTIONS
+.TP
+.BI \-n " nombre"
+Nombre de lignes à afficher (5 par défaut).
+.TP
+.B \-\-help
+Affiche un résumé de l'usage.
+.SH FICHIERS
+.I /srv/observatoire/releves/jour.dat
+.SH VOIR AUSSI
+.BR releves (5),
+.BR semaphore (8)

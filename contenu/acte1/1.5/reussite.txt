@@ -1,0 +1,2 @@
+Fichier ordinaire, répertoire, lien, tube, périphérique : sous Unix, tout
+se présente comme un fichier, et ls -l dit lequel.

@@ -1,0 +1,3 @@
+Les outils de l'observatoire ont leur propre documentation, rangée dans le
+manuel du système. Solenn y a consigné l'endroit où elle notait le « scellé
+du jour ». Sa note t'attend dans ~/quart/manuel. La balise est ce scellé.

@@ -1,0 +1,6 @@
+    sudo mandb                reconstruit l'index (ton mot de passe est demandé)
+    apropos <mot-clé>         cherche dans les descriptions
+    man <n> <nom>             ouvre la page <nom> de la section <n>
+    /motif  puis  n           dans une page : chercher, puis occurrence suivante
+    info <nom>                ouvre une documentation info ;
+                              Tab va au lien suivant, Entrée le suit, q quitte

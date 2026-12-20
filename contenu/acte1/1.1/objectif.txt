@@ -1,0 +1,3 @@
+Solenn a laissé un mot d'accueil dans ton répertoire personnel : LISEZ-MOI.
+Lis-le, puis trouve dans le dossier « quart » les consignes qu'elle voulait
+te faire lire en premier. La balise est leur dernière ligne.

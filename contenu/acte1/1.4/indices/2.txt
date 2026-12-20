@@ -1,0 +1,8 @@
+    ls -a          montre aussi les fichiers cachés
+    ls -l          listage long ; le premier caractère donne le type
+    ls -d <nom>    montre un répertoire lui-même, pas son contenu
+    ls -F          ajoute / après les répertoires
+Jokers :  ?  un caractère quelconque     *  n'importe quelle suite
+          [abc] ou [a-m]  un caractère de la liste
+          [!a-m]          un caractère qui n'est PAS dans la liste
+Le point initial d'un fichier caché doit être écrit : .???  et non  ????

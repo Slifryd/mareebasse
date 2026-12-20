@@ -1,0 +1,5 @@
+    pwd            où suis-je ?
+    cd <chemin>    aller quelque part ;  cd  seul ramène chez soi
+    cd -           revenir à l'endroit précédent
+    .   le répertoire courant      ..   son parent
+    ~   mon répertoire personnel   ~nom  celui de l'utilisateur « nom »

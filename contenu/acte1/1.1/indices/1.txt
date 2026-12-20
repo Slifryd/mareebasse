@@ -1,0 +1,3 @@
+Le fichier des consignes a un nom composé de plusieurs mots, avec des
+espaces et des parenthèses. Pour le shell, l'espace sépare les arguments :
+il faut lui dire que tout cela forme un seul nom.

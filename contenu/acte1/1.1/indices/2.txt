@@ -1,0 +1,3 @@
+Deux moyens : entourer le nom de guillemets "..." ou d'apostrophes '...',
+ou banaliser chaque caractère spécial avec une contre-oblique \ .
+La touche Tabulation complète un nom commencé et fait ce travail pour toi.

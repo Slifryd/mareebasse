@@ -1,0 +1,6 @@
+Exemples voisins :
+    mkdir -p classeur/2025/03/02
+    cp -r ~/quart/depot classeur/copie
+    mv notes.txt classeur/2025/03/02/compte_rendu.txt
+    du -sh /var/log/* 2>/dev/null     (le plus gros est celui qui pèse le plus)
+    echo apache2 > classeur/reponse.txt

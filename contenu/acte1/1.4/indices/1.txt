@@ -1,0 +1,3 @@
+Un fichier dont le nom commence par un point est caché : ls ne le montre
+qu'avec une option. Et le shell sait désigner d'un coup tous les noms qui
+ont une certaine forme, grâce à des caractères jokers.

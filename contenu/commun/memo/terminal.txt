@@ -1,0 +1,24 @@
+Le terminal : syntaxe et clavier
+=================================
+
+Une commande :   commande  argument1  argument2
+  - minuscules ; la casse compte (ls n'est pas LS)
+  - l'espace sépare les arguments
+  - ;  sépare deux commandes sur une ligne :   date ; whoami
+  - \  retire son rôle spécial au caractère suivant
+  - "..." et '...' font d'un texte un seul argument
+
+Nom avec espaces :   cat "mon fichier.txt"    cat mon\ fichier.txt
+
+Notation des manuels :
+  <arg> à remplacer    [arg] facultatif    ... répétable    {a|b} a ou b
+
+Clavier :
+  Tabulation   complète un nom         flèches ↑ ↓   commandes précédentes
+  Ctrl+A / E   début / fin de ligne    Ctrl+K   efface jusqu'à la fin
+  Ctrl+L       nettoie l'écran (clear) Ctrl+C   interrompt
+  Ctrl+Z       suspend                 Ctrl+D   fin de saisie, ou quitte
+
+Invite :  $ utilisateur ordinaire     # root
+Sortir :  exit
+Se connecter ailleurs :  ssh [-p <port>] -l <login> <hote>

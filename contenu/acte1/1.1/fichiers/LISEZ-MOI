@@ -1,0 +1,52 @@
+Bienvenue à bord, stagiaire.
+
+Je m'appelle Solenn, j'administre « semaphore », le serveur de
+l'Observatoire des marées. Tu vas le découvrir depuis un terminal. Voici ce
+qu'il faut savoir pour ne pas te noyer le premier jour.
+
+1. L'INVITE
+   Le texte qui précède ton curseur s'appelle l'invite (le « prompt »).
+   Quand elle finit par $, tu es un simple mortel. Quand elle finit par #,
+   tu es root, l'administrateur. Ici, tu ne seras jamais root.
+   Le shell lit ta ligne, l'exécute, affiche le résultat, puis rend la main.
+
+2. UNE COMMANDE
+   Tout est en minuscules, et la casse compte : ls n'est pas LS.
+       commande  argument1  argument2
+   L'espace sépare les arguments. Le point-virgule sépare deux commandes
+   écrites sur la même ligne :
+       date ; whoami
+   La contre-oblique \ retire son rôle spécial au caractère qui la suit.
+   Les guillemets "..." et les apostrophes '...' font d'un texte un seul
+   argument, même s'il contient des espaces.
+
+3. LIRE UN FICHIER
+       cat fichier      l'affiche d'un bloc
+       less fichier     l'affiche page par page (q pour quitter)
+       ls dossier       liste ce que contient un dossier
+
+4. LIRE UN MODE D'EMPLOI
+   Les manuels décrivent les commandes avec une notation :
+       <arg>     à remplacer par une valeur
+       [arg]     facultatif
+       ...       peut se répéter
+       {a|b}     a ou b
+   Exemple :  ssh [-p <port>] -l <login> <hote>
+   C'est d'ailleurs ainsi que tu es peut-être arrivé ici :
+       ssh -p 2222 -l stagiaire <adresse du serveur>
+
+5. LE CLAVIER
+       Tabulation     complète un nom de commande ou de fichier
+       flèches ↑ ↓    reprennent les commandes précédentes
+       Ctrl+A / E     début / fin de la ligne
+       Ctrl+K         efface de la position du curseur à la fin de la ligne
+       Ctrl+L         nettoie l'écran (comme la commande clear)
+       Ctrl+C         interrompt la commande en cours
+       Ctrl+D         fin de saisie ; sur une ligne vide, ferme la session
+   Pour sortir proprement : exit
+
+Maintenant, va lire mes consignes dans le dossier « quart ». Leur nom
+t'obligera à utiliser le point 2. Les fiches du dossier « memo » reprennent
+tout cela : tape  aide .
+
+                                                            — Solenn K.

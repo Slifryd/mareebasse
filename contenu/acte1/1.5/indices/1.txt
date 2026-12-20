@@ -1,0 +1,2 @@
+Ici, rien n'est à lire dans les fichiers : tout est dans le listage long.
+Le premier caractère de chaque ligne de ls -l donne le type du fichier.

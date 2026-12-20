@@ -1,0 +1,5 @@
+Exemples voisins :
+    ls -d .??t         noms cachés de quatre caractères finissant par t
+    ls -dF [!n-z]*     noms qui ne commencent pas par une lettre de n à z
+Si un motif désigne à la fois un fichier et un répertoire, ls -dF ou ls -ld
+te dit lequel est lequel.

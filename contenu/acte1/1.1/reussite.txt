@@ -1,0 +1,2 @@
+Tu sais désormais qu'un nom de fichier peut contenir presque n'importe quoi,
+et comment le dire au shell.

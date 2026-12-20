@@ -1,0 +1,20 @@
+Les jokers du shell
+====================
+
+Le shell remplace ces motifs par les noms de fichiers qui correspondent,
+AVANT de lancer la commande.
+
+  *        n'importe quelle suite de caractères (même vide)
+  ?        un caractère quelconque, un seul
+  [abc]    un caractère parmi a, b, c        [a-m]   de a à m
+  [!abc]   un caractère qui n'est pas a, b ou c   (s'écrit aussi [^abc])
+
+Exemples :
+  ls *.txt        tout ce qui finit par .txt
+  ls ?????        les noms de cinq caractères
+  ls ????p        cinq caractères, le dernier est p
+  ls [!a-m]*      ce qui ne commence pas par une lettre de a à m
+  ls -d .??*      les noms cachés (le point initial doit être écrit)
+
+Voir ce que le shell a compris :   echo <motif>
+Ne pas confondre avec les expressions régulières (grep) : autre langage.

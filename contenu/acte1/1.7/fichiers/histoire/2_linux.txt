@@ -1,0 +1,17 @@
+D'OÙ VIENT LINUX
+
+En 1987, le professeur Andrew Tanenbaum écrit Minix, un petit clone
+d'Unix destiné à l'enseignement. En 1991, un étudiant finlandais, Linus
+Torvalds, annonce sur le groupe de discussion comp.os.minix qu'il écrit
+un noyau pour remplacer celui de Minix. Le nom vient de là : Linus, Unix,
+Linux.
+
+Un noyau ne suffit pas. Le noyau gère le matériel, la mémoire et les
+processus ; tout le reste (le shell, les commandes, le compilateur) vient
+pour l'essentiel du projet GNU, lancé par Richard Stallman et soutenu par
+la Free Software Foundation, la FSF, qui défend le logiciel libre. C'est
+pourquoi on parle de système GNU/Linux.
+
+En 1993, Ian Murdock propose de réunir le noyau Linux et les outils GNU
+en un ensemble complet et cohérent : une distribution. Il la baptise en
+accolant le prénom de sa compagne, Deborah, et le sien : Debian.

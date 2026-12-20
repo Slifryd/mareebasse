@@ -1,0 +1,9 @@
+    mkdir -p a/b/c      crée un répertoire et tous ses parents
+    cp -r src dst       copie un répertoire et tout ce qu'il contient
+    mv ancien nouveau   déplace, ou renomme (c'est la même opération)
+    rmdir rep           supprime un répertoire vide
+    rm -r rep           supprime un répertoire et tout son contenu
+    touch fichier       crée un fichier vide, ou met sa date à maintenant
+    du -sh rep/*        taille de chaque sous-répertoire
+    script fichier      enregistre la session ; exit pour arrêter
+    echo texte > fichier    écrit « texte » dans un fichier

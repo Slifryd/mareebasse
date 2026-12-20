@@ -1,0 +1,35 @@
+L'INVENTAIRE — note pour le stagiaire
+
+« Tout est fichier » : sur ce système, un disque, un clavier, un canal de
+communication entre deux programmes se manipulent comme des fichiers. Le
+listage long les distingue par son tout premier caractère :
+
+    -   fichier ordinaire          d   répertoire
+    l   lien symbolique            p   tube nommé (fifo)
+    c   périphérique caractère     b   périphérique bloc
+    s   socket
+
+Regarde par exemple :   ls -l /dev/null /dev/zero
+Ce sont deux périphériques « caractère ». Tout ce qu'on écrit dans
+/dev/null disparaît : c'est le trou noir du système.
+
+TON EXERCICE
+  Dans ce dossier, les équipements s'appellent canal_xxx et relais_xxx.
+  1. Un seul canal est un tube nommé. Les trois caractères qui suivent
+     « canal_ » dans son nom sont le début de la fin de ta balise.
+  2. Un seul relais est un lien symbolique. Sa cible s'appelle cible_yyy :
+     ces trois caractères terminent la balise.
+  La balise s'écrit donc :  MB-1.5-xxxyyy
+
+ET TOI, QUEL EST TON SHELL ?
+  Le shell est le programme qui lit ce que tu tapes. Trois façons de
+  savoir lequel tu utilises :
+      echo $SHELL                  la variable d'environnement
+      ps                           la liste de tes processus
+      grep stagiaire /etc/passwd   le dernier champ de ta ligne
+  Certaines commandes sont des programmes rangés sur le disque, d'autres
+  sont internes au shell. La commande type le dit :
+      type ls        type cd        type type
+  Et cd sans argument ? cd - ? Essaie, puis vérifie dans  man bash .
+
+                                                            — Solenn K.

@@ -1,0 +1,2 @@
+Toutes les réponses sont dans les textes du répertoire histoire. Ouvre-les
+avec less et cherche un mot avec /motif plutôt que de tout relire.

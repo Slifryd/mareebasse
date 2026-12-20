@@ -1,0 +1,24 @@
+LES ARCHIVES — note pour le stagiaire
+
+Ce dossier, c'est quinze ans de fiches de quart. Personne ne les a jamais
+triées. J'y ai rangé les deux moitiés de ta balise.
+
+PREMIÈRE MOITIÉ
+  Elle est dans un fichier caché. Son nom fait cinq caractères en comptant
+  le point initial, et il se termine par la lettre p.
+  Attention : un répertoire répond au même signalement. Toi, tu cherches
+  un fichier ordinaire.
+
+SECONDE MOITIÉ
+  Elle est dans le seul fichier non caché dont le nom NE commence PAS par
+  une lettre comprise entre a et m.
+
+Rappels :
+  - ls ne montre pas les noms qui commencent par un point ; ls -a, si.
+  - ls -l donne le détail : type, droits, propriétaire, taille, date.
+    Le tout premier caractère de la ligne est le type : - pour un fichier
+    ordinaire, d pour un répertoire.
+  - Les jokers ? * [..] [!..] sont remplacés par le shell AVANT que la
+    commande ne s'exécute. Essaie :  echo *.txt
+
+                                                            — Solenn K.

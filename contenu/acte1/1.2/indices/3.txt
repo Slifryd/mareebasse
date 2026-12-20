@@ -1,0 +1,5 @@
+Exemple analogue avec les mots de passe du système :
+    apropos passwd       montre passwd (1) et passwd (5)
+    man passwd           la commande (section 1)
+    man 5 passwd         le format du fichier (section 5)
+Dans la page ouverte, tape  /GECOS  puis Entrée pour sauter au mot.
