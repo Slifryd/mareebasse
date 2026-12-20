@@ -1,0 +1,41 @@
+BOÎTE À OUTILS — cahier de recette n°5 : libtrace.sh
+
+FONCTIONS
+    nom() {
+        commandes
+    }
+  - Une fonction doit être définie avant d'être appelée.
+  - Elle a ses propres arguments : dedans, $1 $2 $# "$@" sont les siens.
+  - Elle rend un RÉSULTAT en l'affichant sur sa sortie standard :
+        ligne=$(premiere_ligne fichier.txt)
+    et un STATUT (0 = succès) avec  return <n> , que l'on teste comme celui
+    d'une commande :   if est_entier "$x"; then ...
+  - Ses variables sont globales, sauf celles déclarées avec  local .
+    Sans local, une fonction qui utilise i écrase le i de celui qui l'appelle.
+  - Une fonction peut s'appeler elle-même (récursivité), à condition que
+    son argument diminue à chaque appel et qu'un cas de base l'arrête.
+
+LIBRAIRIE
+  Un fichier qui ne contient que des définitions de fonctions (pas de
+  ligne #! nécessaire, pas besoin du droit x). On le charge avec
+        source libtrace.sh        ou        . libtrace.sh
+  dans le script qui veut s'en servir, ou dans son shell pour l'essayer.
+
+À ÉCRIRE : ~/outils/libtrace.sh, qui définit ces fonctions
+
+  echo2 <texte...>    écrit ses arguments sur la SORTIE D'ERREUR
+  log <texte...>      écrit  [LOG] <texte>   sur la sortie d'erreur
+  err <texte...>      écrit  [ERR] <texte>   sur la sortie d'erreur
+  warn <texte...>     écrit  [WARN] <texte>  sur la sortie d'erreur
+  debug <texte...>    écrit  [DEBUG] <texte> sur la sortie d'erreur, mais
+                      seulement si la variable V vaut 1 ; sinon, rien
+  est_entier <x>      n'affiche rien ; statut 0 si x est un entier positif
+                      ou nul (une suite de chiffres), 1 sinon
+  fact <n>            affiche n! (factorielle), calculée de façon RÉCURSIVE.
+                      fact 0 affiche 1.
+  somme_jusqua <n>    affiche 1 + 2 + ... + n, calculée par une BOUCLE.
+  Aucune de ces fonctions ne doit modifier une variable de celui qui
+  l'appelle : déclare tes variables avec local.
+
+  Essaie dans ton shell :   . ~/outils/libtrace.sh ; err test ; fact 5
+  Quand elle est prête :  verifier_etape

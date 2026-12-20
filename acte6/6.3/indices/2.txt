@@ -1,0 +1,9 @@
+    if [ -d "$f" ]; then ... elif [ ! -s "$f" ]; then ... else ... fi
+    -e existe   -L lien   -d répertoire   -f fichier ordinaire   -s taille non nulle
+    -r -w -x  lisible, modifiable, exécutable    -u suid   -g sgid   -k sticky
+    [ -z "$s" ] chaîne vide   [ -n "$s" ] non vide   [ "$a" = "$b" ]   [ "$a" != "$b" ]
+    [ c1 -a c2 ]  ET     [ c1 -o c2 ]  OU     [ ! c ]  NON      (des espaces partout)
+    case "$x" in  1) ... ;;  2|3) ... ;;  *) ... ;;  esac
+    for f in "$@"; do ... done        une boucle sur les arguments
+    expr "$f" : '.*\.\(.*\)'          ce qui suit le dernier point
+    cat << FIN ... FIN                un texte de plusieurs lignes

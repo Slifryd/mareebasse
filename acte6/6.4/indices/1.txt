@@ -1,0 +1,4 @@
+Le shell ne calcule pas tout seul : expr fait les opérations entières, bc
+les décimales. Une boucle for parcourt une liste, une boucle while répète
+tant qu'une condition est vraie. La variable RANDOM donne un entier
+différent à chaque lecture.

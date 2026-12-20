@@ -1,0 +1,9 @@
+Exemple voisin : afficher le dernier argument, avec contrôle.
+    #! /bin/bash
+    if [ $# -eq 0 ]; then
+        echo "usage : dernier.sh <mot>..." 1>&2
+        exit 1
+    fi
+    shift $(expr $# - 1)
+    echo "$1"
+Toujours écrire "$1" entre guillemets : un argument peut contenir des espaces.

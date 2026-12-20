@@ -1,0 +1,9 @@
+Exemple voisin :
+    for f in "$@"; do
+        if [ ! -e "$f" ]; then echo "$f : introuvable"
+        elif [ -d "$f" ]; then echo "$f : dossier"
+        else echo "$f : fichier de type $(expr "$f" : '.*\.\(.*\)')"
+        fi
+    done
+    read choix
+    case "$choix" in  o|O) echo oui ;;  *) echo non ;;  esac

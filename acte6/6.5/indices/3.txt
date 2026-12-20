@@ -1,0 +1,8 @@
+Exemple voisin : une fonction récursive et une fonction-test.
+    puissance2() {            # puissance2 <n> : affiche 2 puissance n
+        local n=$1
+        if [ $n -eq 0 ]; then echo 1; return 0; fi
+        expr 2 \* $(puissance2 $(expr $n - 1))
+    }
+    est_pair() { [ $(expr $1 % 2) -eq 0 ]; }       # statut 0 si pair
+    est_pair 4 && echo "4 est pair"

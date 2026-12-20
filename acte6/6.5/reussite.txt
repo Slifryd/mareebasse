@@ -1,0 +1,2 @@
+La librairie est en place. Un outil qui la charge n'a plus qu'à écrire
+« err capteur muet » pour produire un message propre, sur le bon canal.

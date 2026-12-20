@@ -1,0 +1,2 @@
+Somme, moyenne, compte à rebours, tirage : les calculs de la permanence
+sont de nouveau automatiques.

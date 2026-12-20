@@ -1,0 +1,8 @@
+Exemple voisin :
+    #! /bin/bash
+    # salut.sh <prénom> : salue, avec la ville lue dans un fichier de réglages
+    . "$HOME/reglages.sh"                  # définit VILLE
+    echo "Salut, $1 ! Ici $VILLE. Humeur : ${HUMEUR:-neutre}."
+Appel :  HUMEUR=joyeuse ./salut.sh Yann
+Utilise un chemin absolu (avec $HOME) pour charger le fichier : le script
+doit marcher quel que soit le répertoire d'où on le lance.

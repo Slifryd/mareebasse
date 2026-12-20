@@ -1,0 +1,4 @@
+Compte « outilleur ». Solenn avait écrit une boîte à outils : des scripts
+pour saluer la relève, extraire un relevé, trier les pièces. Roussel les a
+vidés. Il n'en reste que les en-têtes et le cahier de recette. Tu vas les
+réécrire, un par un, et le banc d'essai dira s'ils valent les originaux.
