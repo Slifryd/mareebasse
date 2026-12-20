@@ -1,0 +1,30 @@
+LIRE ENTRE LES LIGNES — notes d'analyse de S. Kerbrat
+
+Une EXPRESSION RÉGULIÈRE décrit une forme de texte. Ce n'est pas le langage
+des jokers du shell : ici * ne veut pas dire « n'importe quoi », et le
+point n'est pas un point. grep, sed, awk, vi, less parlent tous ce langage.
+
+    abc        la suite de caractères abc
+    .          n'importe quel caractère (un seul)
+    [abc]      un caractère parmi a, b, c       [a-z] [0-9]   des intervalles
+    [^abc]     un caractère qui n'est pas a, b ou c
+    ^          début de ligne                   $   fin de ligne
+    \          rend son sens ordinaire au caractère spécial qui suit :
+               \.  un vrai point     \[  un vrai crochet     \\  une contre-oblique
+
+grep <motif> <fichiers>     affiche les lignes qui contiennent le motif
+    -c   compte les lignes          -n   affiche leur numéro
+    -i   ignore la casse            -v   inverse : lignes SANS le motif
+    -w   le motif doit être un mot entier
+  Sans fichier, grep lit son entrée standard :   ps -ef | grep rejeu
+  Écris toujours le motif entre apostrophes.
+
+TON EXERCICE — fichier /srv/observatoire/telemetrie/telemetrie.log
+  N1  Nombre de lignes contenant le mot rejeu, quelle que soit sa casse
+      (rejeu, Rejeu, REJEU...).
+  N2  Numéro de la seule ligne qui COMMENCE par ALERTE (beaucoup d'autres
+      contiennent ce mot ailleurs).
+  N3  Nombre de lignes qui ne contiennent pas  trame=OK .
+  N4  Numéro de la seule ligne contenant ces trois caractères à la suite :
+      un crochet ouvrant, une contre-oblique, un crochet fermant.
+  Réponse :  valider 4.1 N1-N2-N3-N4

@@ -1,0 +1,33 @@
+MOTIFS DE MARÉE — notes d'analyse de S. Kerbrat
+
+EXPRESSIONS ÉTENDUES (grep -E, ou egrep)
+    x*         x répété zéro fois ou plus       x+   une fois ou plus
+    x?         zéro ou une fois                 x{4}   exactement quatre fois
+    x{2,}      au moins deux fois               x{2,5} de deux à cinq fois
+    a|b        a ou b                           (ab)+  le groupe ab, répété
+  Ces opérateurs portent sur ce qui les précède immédiatement : un
+  caractère, une classe [..] ou un groupe (..).
+
+CLASSES ET FRONTIÈRES
+    [[:digit:]] [[:alpha:]] [[:alnum:]] [[:upper:]] [[:lower:]] [[:space:]]
+    \w   lettre, chiffre ou souligné     \s   blanc     \b   bord d'un mot
+    ^    début de ligne                  $    fin de ligne
+
+VOIR L'INVISIBLE
+    cat -A fichier     $ marque chaque fin de ligne, ^I une tabulation,
+                       ^M le retour chariot des fichiers venus de Windows
+    od -c fichier      tout, octet par octet
+    dos2unix fichier   retire les ^M
+
+TON EXERCICE — dans /srv/observatoire/telemetrie
+  A  capteurs_declares.txt : un identifiant valide s'écrit MG, un tiret,
+     exactement quatre chiffres, un tiret, puis NO, NE, SE ou SO, et rien
+     d'autre sur la ligne (ni espace, ni tabulation). A est le NOMBRE de
+     lignes qui ne respectent pas ce format.
+  B  collecte.conf : B est le nombre de lignes UTILES, c'est-à-dire ni
+     vides, ni faites seulement de blancs, ni commentées. Un commentaire
+     commence (après d'éventuels blancs) par  #  ou  ;  ou  //  .
+  C  Une seule ligne utile de collecte.conf se termine par un retour
+     chariot invisible. C est le nom du paramètre qu'elle définit (le mot
+     avant le signe =).
+  Réponse :  valider 4.2 A-B-C

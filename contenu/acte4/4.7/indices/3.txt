@@ -1,0 +1,4 @@
+Exemple voisin, pour lister les processus d'un compte sauf les « sleep » :
+    alias sanssleep='ps -u $USER -o pid,args | grep -v " sleep "'
+Dans un alias entre apostrophes, $USER n'est remplacé qu'à l'utilisation.
+Pour garder seulement la colonne des PID :  cut -c1-8  ou  grep -Eo '^ *[0-9]+'

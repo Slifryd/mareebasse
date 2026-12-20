@@ -1,0 +1,5 @@
+Le fichier /srv/observatoire/telemetrie/comparaison.dat met côte à côte,
+pour chaque mesure du 14 au soir, la hauteur relevée et celle du même
+capteur à une date antérieure. Une mesure rejouée a deux hauteurs
+identiques. Trouve le capteur le plus rejoué : ~/telemetrie/NOTE_3.
+Réponse :  valider 4.3 CAPTEUR:NOMBRE

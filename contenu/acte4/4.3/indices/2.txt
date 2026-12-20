@@ -1,0 +1,4 @@
+    grep -E '^([a-z]+) \1$'      deux fois le même mot sur la ligne
+    [^:]*                        un champ entier (tout sauf le séparateur)
+    ^[^:]*:[^:]*:                les deux premiers champs
+    ... | cut -d: -f1 | sort | uniq -c | sort -n      compter par capteur, trier

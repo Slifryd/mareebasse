@@ -1,0 +1,3 @@
+Pour dire « exactement quatre chiffres » ou « NO ou NE ou SE ou SO », il
+faut les expressions régulières étendues : grep -E. Et pour trouver ce qui
+est MAL formé, décris ce qui est bien formé, puis inverse avec -v.

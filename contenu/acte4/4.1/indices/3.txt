@@ -1,0 +1,5 @@
+Exemples sur /etc/passwd :
+    grep -c 'nologin$' /etc/passwd       comptes dont la ligne finit par nologin
+    grep -n '^root' /etc/passwd          numéro de la ligne qui commence par root
+    grep -vc 'bash' /etc/passwd          nombre de lignes sans « bash »
+    grep -n 'a\.b' fichier               « a.b » avec un vrai point

@@ -1,0 +1,21 @@
+LES DOUBLONS — notes d'analyse de S. Kerbrat
+
+PARENTHÈSES CAPTURANTES
+  Dans une expression étendue, ce qu'une parenthèse a reconnu est mémorisé.
+  \1 désigne ce qu'a reconnu la première parenthèse, \2 la deuxième, etc.
+      grep -E '^(.)(.).\2\1$'        les mots de 5 lettres palindromes
+      grep -E 'eleve([0-9]+).+poste\1'   « eleve3 ... poste3 », pas « eleve5 ... poste3 »
+  Entraîne-toi sur /etc/passwd : quels comptes ont un UID égal à leur GID ?
+
+LE FICHIER comparaison.dat
+  Six champs séparés par des deux-points :
+      capteur : date : heure : hauteur : date de référence : hauteur de référence
+  La mer ne se répète pas : deux hauteurs identiques, au centimètre, pour
+  le même capteur à deux dates différentes, c'est une mesure rejouée.
+
+TON EXERCICE
+  1. Isole les lignes dont la hauteur (4e champ) est strictement égale à
+     la hauteur de référence (6e champ). Attention : 53 et 532 ne sont
+     pas égaux, 532 et 1532 non plus.
+  2. Compte ces lignes par capteur et trouve celui qui en a le plus.
+  Réponse :  valider 4.3 CAPTEUR:NOMBRE      par exemple  valider 4.3 MG-0123-SE:12
