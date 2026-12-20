@@ -1,0 +1,2 @@
+Lis ~/essai_radio/CONSIGNE, puis copie le modèle « accuse.modele » sous le
+nom « accuse.sh » et complète les deux lignes marquées À COMPLÉTER.

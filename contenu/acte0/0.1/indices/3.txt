@@ -1,0 +1,4 @@
+Exemple sur un autre dossier :
+    ls notes
+    cat notes/memo.txt
+    valider MB-9.9-abc123

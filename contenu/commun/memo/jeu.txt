@@ -1,0 +1,26 @@
+Les cinq commandes de l'enquête
+================================
+
+carnet                     Où j'en suis : acte, niveaux validés, objectif
+                           du niveau en cours.
+carnet --rejouer <niveau>  Réinstalle les fichiers d'un niveau abîmé.
+
+valider <balise>           Dépose une balise. Une balise ressemble à
+                           MB-3.4-7f2c91 : MB, le numéro du niveau, six
+                           caractères.
+valider <niveau> <réponse> Pour les niveaux dont la réponse est un calcul
+                           (un nombre, une liste).
+
+indice                     Indice suivant du niveau en cours. Trois paliers :
+                           la piste, la syntaxe, un exemple voisin.
+indice -r                  Réaffiche les indices déjà consultés.
+
+aide                       Liste les fiches de ~/memo.
+aide <sujet>               Affiche une fiche.
+
+verifier_etape             Banc d'essai : exécute ton script ou contrôle ta
+                           configuration sur plusieurs cas, et dit
+                           précisément ce qui ne va pas.
+
+Tout le reste se fait avec les commandes ordinaires du système.
+— S. Kerbrat

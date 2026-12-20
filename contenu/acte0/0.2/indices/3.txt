@@ -1,0 +1,7 @@
+Exemple analogue, pour un script qui salue :
+    if [ $# -eq 0 ]; then
+        echo "usage : salut.sh <prénom>" 1>&2
+        exit 1
+    fi
+    echo "Bonjour, $1."
+Puis : chmod 750 salut.sh

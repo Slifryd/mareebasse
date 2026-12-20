@@ -1,0 +1,2 @@
+Trois commandes suffisent : ls pour voir ce que contient un dossier, cat
+pour afficher un fichier, valider pour déposer la balise.

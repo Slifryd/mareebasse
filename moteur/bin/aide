@@ -1,0 +1,27 @@
+#!/bin/bash
+# aide : fiches réflexes rédigées par Solenn, rangées dans ~/memo.
+#   aide            liste les fiches
+#   aide <sujet>    affiche une fiche
+memo="$HOME/memo"
+if [ ! -d "$memo" ]; then
+    echo "Pas de répertoire ~/memo sous ce compte." >&2
+    exit 1
+fi
+case "${1:-}" in
+    ""|-l)
+        echo "Fiches disponibles (aide <sujet>) :"
+        for f in "$memo"/*.txt; do
+            [ -f "$f" ] || continue
+            printf '  %-14s %s\n' "$(basename "$f" .txt)" "$(head -n 1 "$f")"
+        done
+        ;;
+    -h|--help) sed -n '2,4s/^# //p' "$0" ;;
+    *)
+        f="$memo/$(basename "$1").txt"
+        if [ ! -f "$f" ]; then
+            echo "Pas de fiche « $1 ». Tape « aide » pour la liste." >&2
+            exit 1
+        fi
+        if [ -t 1 ]; then less -F -X "$f"; else cat "$f"; fi
+        ;;
+esac

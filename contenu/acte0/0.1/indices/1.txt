@@ -1,0 +1,2 @@
+Une balise a toujours la forme MB-<niveau>-<six caractères>. Elle est écrite
+dans un fichier du dossier essai_radio : il suffit de le lire.

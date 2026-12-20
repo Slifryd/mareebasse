@@ -1,0 +1,12 @@
+# Marée basse — configuration du serveur SSH du conteneur
+Port 22
+HostKey /var/lib/maree-basse/ssh/ssh_host_ed25519_key
+HostKey /var/lib/maree-basse/ssh/ssh_host_rsa_key
+PermitRootLogin no
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+UsePAM yes
+AllowGroups joueurs
+X11Forwarding no
+PrintMotd no
+AcceptEnv LANG LC_*

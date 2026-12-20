@@ -1,0 +1,13 @@
+# nom	uid	shell	groupes secondaires	nom complet (GECOS)
+stagiaire	1101	/bin/bash	joueurs,cellule	Stagiaire de l'observatoire
+quart	1102	/bin/bash	joueurs,cellule	Opérateur de quart
+veille	1103	/bin/bash	joueurs,cellule	Veille de nuit
+analyste	1104	/bin/bash	joueurs,cellule	Analyste de la cellule
+legiste	1105	/bin/bash	joueurs,cellule	Légiste numérique
+outilleur	1106	/bin/bash	joueurs,cellule	Outilleur de la cellule
+astreinte	1107	/bin/bash	joueurs,cellule	Astreinte système
+permanence	1108	/bin/bash	joueurs,cellule	Permanence de passation
+skerbrat	1001	/usr/sbin/nologin	observatoire	Solenn Kerbrat,Salle machines,,
+avasseur	1002	/bin/bash	observatoire	Aurélien Vasseur,Direction,,
+imahe	1003	/bin/zsh	observatoire	Inès Mahé,Modélisation,,
+ltm	1004	/bin/tcsh	prestataires	Littoral Télémétrie (T. Roussel)

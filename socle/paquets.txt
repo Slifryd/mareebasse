@@ -1,0 +1,25 @@
+# Paquets Debian installés dans l'image, regroupés par besoin du cours.
+# Accès
+openssh-server sudo login
+# Aide
+man-db manpages manpages-fr manpages-fr-dev info locales less
+# Éditeurs
+vim emacs-nox nano joe
+# Shells
+bash ksh tcsh zsh
+# Fichiers et disques
+util-linux fdisk gdisk e2fsprogs dosfstools mtools lsof file
+# Processus
+procps psmisc
+# Filtres
+coreutils diffutils patch dos2unix bsdextrautils gawk sed grep findutils bc
+# Comptes
+passwd adduser finger
+# Administration
+cron at apache2 dpkg-dev init-system-helpers
+# Archives
+tar gzip bzip2 zip unzip ncompress sharutils
+# Compilation
+build-essential
+# Outils de construction de l'image
+ca-certificates curl

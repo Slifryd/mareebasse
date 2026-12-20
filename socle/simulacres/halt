@@ -1,0 +1,5 @@
+#!/bin/sh
+# Simulacre de reboot et de halt.
+echo "$(basename "$0") : refusé. Le serveur sémaphore est une pièce à conviction, on ne l'arrête pas."
+echo "Sur une machine réelle, cette commande est réservée à root."
+exit 1

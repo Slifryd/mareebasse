@@ -1,0 +1,62 @@
+#!/bin/bash
+# Marée basse — inspecteur.
+# Lancé uniquement par : sudo -n mb-inspecter <inspecter|rejouer> ...
+# Il tourne sous root pour lire l'état réel du système (droits, comptes,
+# crontabs) ou réinstaller un niveau. Il n'accepte aucun chemin du joueur.
+
+set -u
+umask 077
+export LC_ALL=C.UTF-8
+# shellcheck disable=SC1091
+. "${MB_LIB:-/usr/local/lib/maree-basse}/lib/commun.sh"
+
+JOUEUR="${SUDO_USER:-}"
+[ "$(id -u)" = 0 ] || mb_mourir "mb-inspecter : à lancer par les commandes du jeu."
+[ -n "$JOUEUR" ] || mb_mourir "mb-inspecter : à lancer par les commandes du jeu."
+id -nG "$JOUEUR" 2>/dev/null | tr ' ' '\n' | grep -qx "$MB_GROUPE_JOUEURS" ||
+    mb_mourir "mb-inspecter : $JOUEUR n'est pas un compte de jeu."
+
+# Fonctions offertes aux fichiers inspecter.sh
+mb_ok()    { printf 'OK\t%s\n' "$1"; }
+mb_echec() { printf 'ECHEC\t%s\n' "$1"; }
+# mb_constat "<libellé>" <commande de test...> : OK si la commande réussit
+mb_constat() {
+    local libelle="$1"; shift
+    if "$@" >/dev/null 2>&1; then mb_ok "$libelle"; else mb_echec "$libelle"; fi
+}
+
+cmd_inspecter() {
+    local prive niveau
+    prive="$MB_ETAT/essais/$JOUEUR"
+    [ -f "$prive/niveau" ] || mb_mourir "Aucune vérification en cours."
+    niveau=$(cat "$prive/niveau")
+    mb_charger_niveau "$niveau" || mb_mourir "Niveau inconnu : $niveau"
+    [ -f "$MB_REP/inspecter.sh" ] || mb_mourir "inspecter.sh manquant pour le niveau $niveau."
+    MB_JOUEUR="$JOUEUR"
+    MB_FOYER=$(getent passwd "$JOUEUR" | cut -d: -f6)
+    (
+        # shellcheck disable=SC1090,SC1091
+        . "$MB_REP/inspecter.sh"
+        mb_inspecter
+    ) > "$prive/inspection" 2>/dev/null
+    chown mbmoteur:mbmoteur "$prive/inspection"
+}
+
+cmd_rejouer() {
+    local niveau="${1:-}"
+    [[ "$niveau" =~ ^[0-9]+\.[0-9]+$ ]] || mb_mourir "Usage : carnet --rejouer <niveau>   (exemple : carnet --rejouer 1.4)"
+    mb_charger_niveau "$niveau" || mb_mourir "Niveau inconnu : $niveau"
+    mb_acte_ouvert "${MB_REP%/*}" || mb_mourir "Ce niveau appartient à un acte encore verrouillé."
+    MB_FORCER=1 mb_preparer_niveau "$niveau" || mb_mourir "Réinstallation du niveau $niveau impossible."
+    mb_journal "$JOUEUR" rejouer "$niveau" "-"
+    chown mbmoteur:mbmoteur "$MB_ETAT/journal.tsv" "$MB_ETAT/attendus/$niveau" 2>/dev/null
+    echo "Les fichiers du niveau $niveau ont été réinstallés."
+}
+
+sous="${1:-}"
+[ $# -gt 0 ] && shift
+case "$sous" in
+    inspecter) cmd_inspecter ;;
+    rejouer)   cmd_rejouer "$@" ;;
+    *) mb_mourir "mb-inspecter : sous-commande inconnue." ;;
+esac

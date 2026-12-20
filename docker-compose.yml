@@ -1,0 +1,20 @@
+# Marée basse — lancement standard : docker compose up --build
+services:
+  semaphore:
+    build: .
+    image: maree-basse:latest
+    hostname: semaphore
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MB_PORT_SSH:-2222}:22"
+      - "127.0.0.1:${MB_PORT_WEB:-7681}:7681"
+    environment:
+      MB_GRAINE: "${MB_GRAINE:-}"
+    volumes:
+      - etat:/var/lib/maree-basse
+      - foyers:/home
+
+volumes:
+  etat:
+  foyers:

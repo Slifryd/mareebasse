@@ -1,0 +1,14 @@
+# Marée basse — option : montages réels pour les niveaux 5.3, 5.4 et 8.1.
+#   docker compose -f docker-compose.yml -f docker-compose.montage.yml up --build
+# Accorde au conteneur le droit de monter des images disque. Inutile pour
+# le reste du jeu ; sans ce fichier, ces niveaux ont une variante sans montage.
+services:
+  semaphore:
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    device_cgroup_rules:
+      - "b 7:* rmw"
+    devices:
+      - /dev/loop-control

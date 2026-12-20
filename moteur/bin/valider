@@ -1,0 +1,8 @@
+#!/bin/bash
+# valider : dépose la balise d'un niveau.
+#   valider <balise>            exemple : valider MB-3.4-7f2c91
+#   valider <niveau> <réponse>  pour une réponse calculée
+case "${1:-}" in
+    ""|-h|--help) sed -n '2,4s/^# //p' "$0"; exit 0 ;;
+esac
+exec sudo -n -u mbmoteur /usr/local/libexec/maree-basse/mb-moteur valider "$@"

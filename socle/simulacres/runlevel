@@ -1,0 +1,3 @@
+#!/bin/sh
+# Simulacre : le conteneur n'a pas d'init SysV complet. Niveau courant fixé à 2.
+echo "N 2"

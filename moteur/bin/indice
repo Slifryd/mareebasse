@@ -1,0 +1,8 @@
+#!/bin/bash
+# indice : donne l'indice suivant du niveau en cours (trois paliers au plus).
+#   indice      indice suivant
+#   indice -r   réaffiche les indices déjà consultés
+case "${1:-}" in
+    -h|--help) sed -n '2,4s/^# //p' "$0"; exit 0 ;;
+esac
+exec sudo -n -u mbmoteur /usr/local/libexec/maree-basse/mb-moteur indice "$@"

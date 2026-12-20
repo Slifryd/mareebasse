@@ -1,0 +1,14 @@
+# Marée basse — règles sudo.
+# Les commandes du cours passent par des « gardes » : des scripts du même nom,
+# placés en tête du chemin de sudo, qui contrôlent les arguments avant
+# d'exécuter la vraie commande.
+Defaults env_reset
+Defaults secure_path="/usr/local/lib/maree-basse/gardes:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Defaults passprompt="[sudo] Mot de passe de %u : "
+
+# Moteur de jeu : sans mot de passe, pour tous les comptes de jeu
+%joueurs ALL=(mbmoteur) NOPASSWD: /usr/local/libexec/maree-basse/mb-moteur
+%joueurs ALL=(root) NOPASSWD: /usr/local/libexec/maree-basse/mb-inspecter
+
+# Acte 1 — niveau 1.2 : reconstruire l'index du manuel
+stagiaire ALL=(root) /usr/local/lib/maree-basse/gardes/mandb

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Garde de mandb (niveau 1.2) : aucun argument admis.
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+[ $# -eq 0 ] || garde_refuser "ici, mandb s'emploie sans argument"
+[ -x /usr/bin/mandb ] || garde_refuser "mandb n'est pas installé sur cette machine"
+exec /usr/bin/mandb

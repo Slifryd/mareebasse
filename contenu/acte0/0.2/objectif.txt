@@ -1,0 +1,3 @@
+Le banc d'essai attend un petit programme, « accuse.sh », dans ton dossier
+essai_radio. La consigne exacte est dans le fichier CONSIGNE du même dossier.
+Ce niveau sert à essayer le banc : un modèle à compléter est fourni.

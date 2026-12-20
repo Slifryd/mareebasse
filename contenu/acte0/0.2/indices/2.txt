@@ -1,0 +1,3 @@
+Dans un script, $1 est le premier argument et $# le nombre d'arguments.
+« echo message 1>&2 » écrit sur la sortie d'erreur ; « exit 1 » termine le
+script avec le code de retour 1. Un script se rend exécutable avec chmod.

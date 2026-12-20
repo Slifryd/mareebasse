@@ -1,0 +1,5 @@
+#!/bin/sh
+# Simulacre de telinit : explique ce qui se passerait sur une vraie machine.
+echo "telinit $* : sur une machine réelle, init quitterait le niveau courant"
+echo "(scripts K* de /etc/rc$1.d avec « stop ») puis lancerait les scripts S* avec « start »."
+echo "Ici, le serveur sémaphore est une copie figée : le niveau de démarrage reste 2."

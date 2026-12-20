@@ -1,0 +1,9 @@
+#!/bin/bash
+# carnet : affiche l'avancement de l'enquête et l'objectif du niveau en cours.
+#   carnet                    état de l'enquête
+#   carnet --rejouer <niveau> réinstalle les fichiers d'un niveau
+case "${1:-}" in
+    --rejouer) exec sudo -n /usr/local/libexec/maree-basse/mb-inspecter rejouer "${2:-}" ;;
+    -h|--help) sed -n '2,4s/^# //p' "$0" ;;
+    *) exec sudo -n -u mbmoteur /usr/local/libexec/maree-basse/mb-moteur carnet ;;
+esac

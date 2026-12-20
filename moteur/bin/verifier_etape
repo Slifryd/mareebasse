@@ -1,0 +1,28 @@
+#!/bin/bash
+# verifier_etape : teste ton travail sur plusieurs jeux d'essai.
+#   verifier_etape            niveau en cours
+#   verifier_etape <niveau>   un niveau précis
+# Ton travail est exécuté sous ton propre compte ; seuls les résultats
+# (sortie standard, sortie d'erreur, code de retour) sont transmis au jeu.
+case "${1:-}" in
+    -h|--help) sed -n '2,6s/^# //p' "$0"; exit 0 ;;
+esac
+M=/usr/local/libexec/maree-basse
+pub=$(sudo -n -u mbmoteur $M/mb-moteur essais "$@") || exit 1
+export MB_E="$pub/entrees"
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+
+while IFS=$'\t' read -r id cmd; do
+    timeout 5 bash -c "$cmd" > "$tmp/out" 2> "$tmp/err" < /dev/null
+    rc=$?
+    out=$(head -c 200000 "$tmp/out" | base64 -w0)
+    err=$(head -c 200000 "$tmp/err" | base64 -w0)
+    # Un champ vide est noté « - » : la tabulation ne sépare pas deux champs vides
+    printf '%s\t%s\t%s\t%s\n' "$id" "$rc" "${out:--}" "${err:--}"
+done < "$pub/cas.tsv" > "$tmp/resultats"
+
+if [ -e "$pub/inspection_requise" ]; then
+    sudo -n $M/mb-inspecter inspecter || exit 1
+fi
+sudo -n -u mbmoteur $M/mb-moteur juger < "$tmp/resultats"

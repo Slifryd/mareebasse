@@ -1,0 +1,17 @@
+BANC D'ESSAI — accusé de réception
+
+Écris le script ~/essai_radio/accuse.sh :
+
+  1. Appelé avec un indicatif, il affiche exactement :
+         Reçu, <indicatif>. Ici sémaphore.
+     et se termine avec le code de retour 0.
+
+  2. Appelé sans argument, il n'affiche rien sur la sortie standard,
+     écrit un message d'usage sur la sortie d'erreur et se termine
+     avec le code de retour 1.
+
+  3. Le fichier doit être exécutable par toi, et personne d'autre que
+     toi ne doit pouvoir le modifier.
+
+Un modèle à compléter t'attend : accuse.modele.
+Quand c'est prêt : verifier_etape

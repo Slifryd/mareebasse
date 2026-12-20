@@ -1,0 +1,326 @@
+#!/bin/bash
+# Marée basse — exécutant du moteur.
+# Lancé uniquement par : sudo -n -u mbmoteur mb-moteur <sous-commande> ...
+# Sous-commandes : carnet, valider, indice, essais, juger.
+# Le joueur est identifié par SUDO_USER, que sudo fixe lui-même.
+
+set -u
+umask 077
+export LC_ALL=C.UTF-8
+# shellcheck disable=SC1091
+. "${MB_LIB:-/usr/local/lib/maree-basse}/lib/commun.sh"
+
+JOUEUR="${SUDO_USER:-}"
+[ -n "$JOUEUR" ] || mb_mourir "mb-moteur : à lancer par les commandes du jeu (carnet, valider, indice, verifier_etape)."
+[ "$(id -un)" = "mbmoteur" ] || mb_mourir "mb-moteur : mauvais compte d'exécution."
+id -nG "$JOUEUR" 2>/dev/null | tr ' ' '\n' | grep -qx "$MB_GROUPE_JOUEURS" ||
+    mb_mourir "mb-moteur : $JOUEUR n'est pas un compte de jeu."
+[ -s "$MB_ETAT/graine" ] || mb_mourir "Le jeu n'est pas initialisé (graine absente)."
+
+# --- carnet -------------------------------------------------------------------
+
+cmd_carnet() {
+    local acte id rep titre courant total=0 faits=0 marque num facultatif
+    courant=$(mb_niveau_courant "$JOUEUR") || courant=""
+
+    echo "=== Marée basse — carnet d'enquête ==="
+    echo "Compte : $JOUEUR"
+    for acte in $(mb_actes); do
+        [ "$(mb_lire_conf "$acte/acte.conf" MB_ACTE_COMPTE)" = "$JOUEUR" ] || continue
+        num=$(mb_lire_conf "$acte/acte.conf" MB_ACTE_NUM)
+        echo
+        if mb_acte_ouvert "$acte"; then
+            echo "Acte $num — $(mb_lire_conf "$acte/acte.conf" MB_ACTE_TITRE)"
+        else
+            echo "Acte $num — (verrouillé : termine d'abord l'acte précédent)"
+            continue
+        fi
+        for id in $(mb_niveaux_acte "$acte"); do
+            rep=$(mb_rep_niveau "$id")
+            titre=$(mb_lire_conf "$rep/niveau.conf" MB_TITRE)
+            facultatif=""
+            [ "$(mb_lire_conf "$rep/niveau.conf" MB_FACULTATIF)" = "oui" ] && facultatif=" (facultatif)"
+            if mb_est_valide "$id"; then marque="[x]"; else marque="[ ]"; fi
+            if [ "$id" = "$courant" ]; then
+                echo "  $marque $id  $titre$facultatif   <-- en cours"
+            else
+                echo "  $marque $id  $titre$facultatif"
+            fi
+        done
+    done
+
+    while IFS=$'\t' read -r id rep; do
+        [ "$(mb_lire_conf "$rep/niveau.conf" MB_FACULTATIF)" = "oui" ] && continue
+        total=$((total + 1))
+        mb_est_valide "$id" && faits=$((faits + 1))
+    done < <(mb_lister_niveaux)
+    echo
+    echo "Progression générale : $faits niveaux validés sur $total."
+
+    if [ -n "$courant" ]; then
+        mb_charger_niveau "$courant"
+        echo
+        echo "--- Niveau $MB_ID : $MB_TITRE ---"
+        [ -f "$MB_REP/../ouverture.txt" ] && [ "$courant" = "$(mb_niveaux_acte "${MB_REP%/*}" | head -n 1)" ] &&
+            { cat "$MB_REP/../ouverture.txt"; echo; }
+        cat "$MB_REP/objectif.txt"
+        echo
+        if [ "$MB_VALIDATION" = "verifier" ]; then
+            echo "Validation : lance « verifier_etape » quand ton travail est prêt."
+        else
+            echo "Validation : « valider <balise> » quand tu as trouvé la balise."
+        fi
+        echo "Indices consultés : $(mb_compter indice "$MB_ID") — tape « indice » si tu es bloqué, « aide » pour les fiches."
+    else
+        echo
+        echo "Rien à faire sous ce compte pour l'instant."
+    fi
+}
+
+# --- valider ------------------------------------------------------------------
+
+cmd_valider() {
+    local niveau reponse n dernier attente ecoule
+    case $# in
+        1)
+            reponse="$1"
+            [[ "$reponse" =~ ^MB-([0-9]+\.[0-9]+)-[0-9a-f]{6}$ ]] ||
+                mb_mourir "Usage : valider <balise>   ou   valider <niveau> <réponse>
+Une balise a la forme MB-3.4-7f2c91."
+            niveau="${BASH_REMATCH[1]}"
+            ;;
+        2)
+            niveau="$1"; reponse="$2"
+            [[ "$niveau" =~ ^[0-9]+\.[0-9]+$ ]] || mb_mourir "Numéro de niveau invalide : $niveau"
+            ;;
+        *) mb_mourir "Usage : valider <balise>   ou   valider <niveau> <réponse>" ;;
+    esac
+    # Espaces de début et de fin ignorés
+    reponse="${reponse#"${reponse%%[![:space:]]*}"}"
+    reponse="${reponse%"${reponse##*[![:space:]]}"}"
+
+    mb_charger_niveau "$niveau" || mb_mourir "Niveau inconnu : $niveau"
+    mb_acte_ouvert "${MB_REP%/*}" || mb_mourir "Ce niveau appartient à un acte encore verrouillé."
+    [ "$MB_VALIDATION" = "balise" ] ||
+        mb_mourir "Le niveau $niveau ne se valide pas par une balise : utilise « verifier_etape »."
+
+    if mb_est_valide "$niveau"; then
+        echo "Le niveau $niveau est déjà validé."
+        mb_reussir "$JOUEUR"
+        return 0
+    fi
+
+    # Délai croissant après cinq échecs
+    n=$(mb_compter echec "$niveau")
+    if [ "$n" -ge 5 ]; then
+        dernier=$(awk -F'\t' -v x="$niveau" '$3 == "echec" && $4 == x { d = $1 } END { print d }' "$MB_ETAT/journal.tsv")
+        attente=$(( (n - 4) * 5 )); [ "$attente" -gt 60 ] && attente=60
+        ecoule=$(( $(date +%s) - $(date -d "$dernier" +%s) ))
+        [ "$ecoule" -ge "$attente" ] ||
+            mb_mourir "Trop d'essais sur ce niveau. Patiente encore $((attente - ecoule)) s : une balise se trouve, elle ne se devine pas."
+    fi
+
+    if [ "$(mb_empreinte "$niveau" "$reponse")" = "$(cat "$MB_ETAT/attendus/$niveau" 2>/dev/null)" ]; then
+        mb_reussir "$JOUEUR"
+    else
+        mb_journal "$JOUEUR" echec "$niveau" "-"
+        mb_mourir "Ce n'est pas la bonne balise pour le niveau $niveau."
+    fi
+}
+
+# --- indice -------------------------------------------------------------------
+
+cmd_indice() {
+    local niveau vus total i
+    niveau=$(mb_niveau_courant "$JOUEUR") || mb_mourir "Aucun niveau en cours sous ce compte."
+    mb_charger_niveau "$niveau"
+    vus=$(mb_compter indice "$niveau")
+    total=$(find "$MB_REP/indices" -maxdepth 1 -name '[0-9].txt' 2>/dev/null | wc -l)
+    if [ "${1:-}" = "-r" ]; then
+        [ "$vus" -gt 0 ] || { echo "Aucun indice consulté pour le niveau $niveau."; return 0; }
+        for i in $(seq 1 "$vus"); do
+            echo "--- Indice $i/$total (niveau $niveau) ---"
+            cat "$MB_REP/indices/$i.txt"
+        done
+        return 0
+    fi
+    i=$((vus + 1))
+    if [ -f "$MB_REP/indices/$i.txt" ]; then
+        mb_journal "$JOUEUR" indice "$niveau" "$i"
+        echo "--- Indice $i/$total (niveau $niveau) ---"
+        cat "$MB_REP/indices/$i.txt"
+    else
+        echo "Tu as déjà vu les $total indices du niveau $niveau. « indice -r » les réaffiche."
+    fi
+}
+
+# --- essais : prépare une vérification ----------------------------------------
+
+# Appelée par les verifier.sh : déclare un cas d'essai.
+#   mb_cas <identifiant> <code de retour attendu> <vide|nonvide|libre> <commande>
+# La sortie standard attendue est lue sur l'entrée standard de mb_cas.
+mb_cas() {
+    local id="$1" rc="$2" err="$3" cmd="$4"
+    printf '%s\t%s\n' "$id" "$cmd" >> "$MB_PUB/cas.tsv"
+    cat > "$MB_PRIVE/$id.out"
+    printf '%s\n' "$rc" > "$MB_PRIVE/$id.rc"
+    printf '%s\n' "$err" > "$MB_PRIVE/$id.err"
+    printf '%s\t%s\n' "$id" "$cmd" >> "$MB_PRIVE/cas.tsv"
+}
+
+cmd_essais() {
+    local niveau
+    niveau="${1:-}"
+    if [ -z "$niveau" ]; then
+        niveau=$(mb_niveau_courant "$JOUEUR") || mb_mourir "Aucun niveau en cours sous ce compte."
+    fi
+    [[ "$niveau" =~ ^[0-9]+\.[0-9]+$ ]] || mb_mourir "Numéro de niveau invalide : $niveau"
+    mb_charger_niveau "$niveau" || mb_mourir "Niveau inconnu : $niveau"
+    mb_acte_ouvert "${MB_REP%/*}" || mb_mourir "Ce niveau appartient à un acte encore verrouillé."
+    [ "$MB_VALIDATION" = "verifier" ] ||
+        mb_mourir "Le niveau $niveau se valide par une balise : utilise « valider »."
+    [ -f "$MB_REP/verifier.sh" ] || mb_mourir "verifier.sh manquant pour le niveau $niveau."
+
+    MB_PRIVE="$MB_ETAT/essais/$JOUEUR"
+    if [ -f "$MB_PRIVE/pub" ]; then
+        case "$(cat "$MB_PRIVE/pub")" in /tmp/mb-essai.*) rm -rf "$(cat "$MB_PRIVE/pub")" ;; esac
+    fi
+    rm -rf "$MB_PRIVE"
+    mkdir -p "$MB_PRIVE"
+    MB_PUB=$(mktemp -d /tmp/mb-essai.XXXXXXXX)
+    MB_E="$MB_PUB/entrees"
+    mkdir "$MB_E"
+    : > "$MB_PUB/cas.tsv"
+    printf '%s\n' "$niveau" > "$MB_PRIVE/niveau"
+    printf '%s\n' "$MB_PUB" > "$MB_PRIVE/pub"
+    date +%s > "$MB_PRIVE/debut"
+
+    MB_FOYER=$(getent passwd "$JOUEUR" | cut -d: -f6)
+    export MB_PUB MB_PRIVE MB_E MB_FOYER
+    (
+        # shellcheck disable=SC1090,SC1091
+        . "$MB_REP/verifier.sh"
+        mb_essais
+    ) >&2 || mb_mourir "Préparation des essais impossible (niveau $niveau)."
+
+    [ "$MB_INSPECTION" = "oui" ] && : > "$MB_PUB/inspection_requise"
+    chmod -R a+rX "$MB_PUB"
+    printf '%s\n' "$MB_PUB"
+}
+
+# --- juger : lit les résultats sur l'entrée standard ---------------------------
+# Une ligne par cas : identifiant <TAB> code de retour <TAB> sortie (base64) <TAB> erreur (base64)
+
+cmd_juger() {
+    local prive niveau id cmd rc out err ok=1 n=0 echecs=0 politique attendu_rc statut msg debut
+    declare -A R_RC R_OUT R_ERR
+    prive="$MB_ETAT/essais/$JOUEUR"
+    [ -f "$prive/niveau" ] || mb_mourir "Aucune vérification en cours : lance « verifier_etape »."
+    niveau=$(cat "$prive/niveau")
+    mb_charger_niveau "$niveau" || mb_mourir "Niveau inconnu : $niveau"
+
+    while IFS=$'\t' read -r id rc out err; do
+        [[ "$id" =~ ^[A-Za-z0-9_-]+$ ]] || continue
+        [[ "$rc" =~ ^[0-9]+$ ]] || rc=255
+        [ "$out" = "-" ] && out=""
+        [ "$err" = "-" ] && err=""
+        [ "${#out}" -le 400000 ] || out=""
+        [ "${#err}" -le 400000 ] || err=""
+        R_RC[$id]="$rc"; R_OUT[$id]="$out"; R_ERR[$id]="$err"
+    done
+
+    echo "=== Vérification du niveau $niveau : $MB_TITRE ==="
+    while IFS=$'\t' read -r id cmd; do
+        n=$((n + 1))
+        statut="OK"; msg=""
+        if [ -z "${R_RC[$id]+x}" ]; then
+            statut="ECHEC"; msg="  aucun résultat reçu pour ce cas"
+        else
+            printf '%s' "${R_OUT[$id]}" | base64 -d 2>/dev/null | sed 's/[[:space:]]*$//' > "$prive/$id.obtenu"
+            sed 's/[[:space:]]*$//' "$prive/$id.out" > "$prive/$id.attendu"
+            attendu_rc=$(cat "$prive/$id.rc")
+            politique=$(cat "$prive/$id.err")
+            if ! cmp -s "$prive/$id.attendu" "$prive/$id.obtenu"; then
+                statut="ECHEC"
+                msg="$msg  sortie standard attendue :
+$(head -n 12 "$prive/$id.attendu" | sed 's/^/    | /')
+  sortie standard obtenue :
+$(head -n 12 "$prive/$id.obtenu" | sed 's/^/    | /')
+"
+            fi
+            if [ "${R_RC[$id]}" != "$attendu_rc" ]; then
+                statut="ECHEC"
+                msg="$msg  code de retour attendu : $attendu_rc ; obtenu : ${R_RC[$id]}
+"
+            fi
+            case "$politique" in
+                vide)
+                    if [ -n "${R_ERR[$id]}" ]; then
+                        statut="ECHEC"
+                        msg="$msg  rien n'était attendu sur la sortie d'erreur ; obtenu :
+$(printf '%s' "${R_ERR[$id]}" | base64 -d 2>/dev/null | head -n 6 | sed 's/^/    | /')
+"
+                    fi ;;
+                nonvide)
+                    if [ -z "${R_ERR[$id]}" ]; then
+                        statut="ECHEC"
+                        msg="$msg  un message était attendu sur la sortie d'erreur (stderr) ; rien reçu
+"
+                    fi ;;
+            esac
+        fi
+        if [ "$statut" = "OK" ]; then
+            echo "[OK]    cas $id"
+        else
+            ok=0; echecs=$((echecs + 1))
+            echo "[ECHEC] cas $id"
+            echo "  appel testé : $cmd"
+            printf '%s' "$msg"
+        fi
+    done < "$prive/cas.tsv"
+
+    if [ "$MB_INSPECTION" = "oui" ]; then
+        debut=$(cat "$prive/debut")
+        if [ ! -f "$prive/inspection" ] || [ "$(stat -c %Y "$prive/inspection")" -lt "$debut" ]; then
+            ok=0
+            echo "[ECHEC] inspection du système non reçue : relance « verifier_etape »."
+        else
+            while IFS=$'\t' read -r statut msg; do
+                n=$((n + 1))
+                if [ "$statut" = "OK" ]; then
+                    echo "[OK]    $msg"
+                else
+                    ok=0; echecs=$((echecs + 1))
+                    echo "[ECHEC] $msg"
+                fi
+            done < "$prive/inspection"
+        fi
+    fi
+
+    mb_journal "$JOUEUR" verification "$niveau" "$((n - echecs))/$n"
+    case "$(cat "$prive/pub" 2>/dev/null)" in /tmp/mb-essai.*) rm -rf "$(cat "$prive/pub")" ;; esac
+    rm -rf "$prive"
+
+    if [ "$ok" = 1 ] && [ "$n" -gt 0 ]; then
+        echo
+        echo "Tous les contrôles passent. Balise : $(mb_balise "$niveau")"
+        mb_reussir "$JOUEUR"
+    else
+        echo
+        echo "$echecs contrôle(s) en échec sur $n. Corrige, puis relance « verifier_etape »."
+        exit 1
+    fi
+}
+
+# --- aiguillage ---------------------------------------------------------------
+
+sous="${1:-}"
+[ $# -gt 0 ] && shift
+case "$sous" in
+    carnet)  cmd_carnet "$@" ;;
+    valider) cmd_valider "$@" ;;
+    indice)  cmd_indice "$@" ;;
+    essais)  cmd_essais "$@" ;;
+    juger)   cmd_juger "$@" ;;
+    *) mb_mourir "mb-moteur : sous-commande inconnue." ;;
+esac

@@ -1,0 +1,9 @@
+#! /bin/bash
+# accuse.sh <indicatif> : accuse réception d'un appel radio
+
+if [ $# -eq 0 ]; then
+    # À COMPLÉTER : message d'usage sur la sortie d'erreur, puis code de retour 1
+    :
+fi
+
+# À COMPLÉTER : afficher « Reçu, <indicatif>. Ici sémaphore. »

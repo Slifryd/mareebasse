@@ -1,0 +1,3 @@
+PERMANENCE DE PORT-BRÉVELLE — essai radio
+Fréquence d'appel du jour : @BALISE@
+À déposer au carnet avec la commande : valider <balise>
