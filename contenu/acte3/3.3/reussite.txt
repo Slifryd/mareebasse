@@ -1,0 +1,2 @@
+Extraire, trier, couper, comparer : avec quatre filtres et un tube, un
+fichier de trois mille lignes répond à une question en une seconde.

@@ -1,0 +1,4 @@
+Exemple de substitutions imbriquées :
+    echo "Il y a $(expr $(wc -l < /etc/passwd) + $(wc -l < /etc/group)) lignes en tout"
+Et le shell de connexion d'un compte est le dernier champ de sa ligne dans
+/etc/passwd ; son nom court s'obtient avec basename.

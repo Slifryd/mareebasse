@@ -1,0 +1,32 @@
+LES JOURNAUX DE MARÉE — note de la permanence de nuit
+
+Les fichiers sont dans /srv/observatoire/journaux :
+    releves_14nov.dat           les mesures de la soirée (format : man 5 releves,
+                                plus un 9e champ, le code de contrôle)
+    registre_maregraphes.txt    nom:code:secteur:repère  (1re ligne = en-tête)
+    liste_prestataire.txt       capteurs entretenus par le prestataire
+    liste_alertes.txt           capteurs ayant déclenché une alerte
+
+LES FILTRES DE BASE
+    cat  less  nl        afficher, paginer, numéroter les lignes
+    od -c fichier        voir un fichier octet par octet (binaires, caractères
+                         invisibles). Si le terminal s'affole :  reset
+    wc -l                compter les lignes
+    head -n N            les N premières      tail -n N    les N dernières
+    tail -n +N           à partir de la ligne N
+    sort                 trier : -n numérique, -r inversé,
+                         -t: séparateur, -k2 sur le 2e champ
+    uniq                 supprime les doublons CONSÉCUTIFS (donc après sort)
+                         -d seulement les lignes en double, -u seulement les uniques
+    comm a b             compare deux fichiers triés ; -12 ne garde que le commun
+    cut                  -d: -f2 le 2e champ ; -c1-4 les caractères 1 à 4
+  La doc complète de sort :  info sort
+
+TON EXERCICE — la balise s'écrit MB-3.3-aabbcc
+  aa  Le code de contrôle (9e champ) de la ligne numéro @LIGNE@ du fichier
+      des relevés.
+  bb  Trie le registre par code croissant (2e champ, numérique), sans sa
+      ligne d'en-tête. bb est le repère (4e champ) de la @RANG@e ligne.
+  cc  Un seul capteur figure à la fois dans la liste du prestataire et
+      dans celle des alertes. Sa ligne est identique dans les deux fichiers
+      et se termine par cc.

@@ -1,0 +1,2 @@
+L'environnement de la veille avait été piégé pour qu'elle ne voie pas les
+pièces. Tu sais maintenant vérifier ce qu'une commande exécute vraiment.

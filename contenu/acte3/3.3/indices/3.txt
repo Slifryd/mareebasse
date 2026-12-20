@@ -1,0 +1,4 @@
+Exemples sur /etc/passwd :
+    head -n 12 /etc/passwd | tail -n 1 | cut -d: -f1     nom du 12e compte
+    sort -t: -k3 -n /etc/passwd | tail -n 1               compte au plus grand UID
+    sort a.txt > a.tri ; sort b.txt > b.tri ; comm -12 a.tri b.tri

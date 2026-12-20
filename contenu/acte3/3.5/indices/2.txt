@@ -1,0 +1,9 @@
+    type ls              alias ? interne ? programme ? et lequel
+    alias                liste les alias ;  unalias nom  en retire un
+    \ls   ou  /bin/ls    contourne un alias le temps d'une commande
+    echo $PATH           répertoires de recherche, séparés par des :
+    PATH=$PATH:/chemin   en ajoute un (pour ce shell)
+    VAR=valeur ; export VAR      crée une variable, la transmet aux programmes
+    env                  variables transmises ;  echo $VAR  en lit une
+Les alias sont définis dans un fichier lu au démarrage du shell : ~/.bashrc,
+ou un fichier que ~/.bashrc charge à son tour.

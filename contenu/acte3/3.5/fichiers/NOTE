@@ -1,0 +1,35 @@
+L'ALIAS PIÉGÉ — note trouvée sous le clavier de la veille
+
+Je ne retrouve plus mes fichiers et cat me répond n'importe quoi. Quelqu'un
+a touché à mon compte. Ce que je sais de l'environnement d'un shell :
+
+CE QUE LE SHELL EXÉCUTE
+  Dans l'ordre : un alias, une fonction, une commande interne, sinon le
+  premier programme de ce nom trouvé dans les répertoires de PATH.
+      type <nom>       dit ce que c'est      file <chemin>   dit ce qu'est un fichier
+      alias            liste les alias       unalias <nom>   en retire un
+      \nom             ignore un alias pour cette fois
+
+LES FICHIERS DE DÉMARRAGE
+  bash lit ~/.profile à la connexion, et ~/.bashrc pour chaque shell
+  interactif (~/.bashrc peut lui-même en charger d'autres : lis-le).
+  Leurs équivalents pour tout le monde sont dans /etc.
+
+LES VARIABLES
+      NOM=valeur       crée une variable du shell (pas d'espace autour du =)
+      echo $NOM        la lit            unset NOM    la détruit
+      export NOM       la transmet aux programmes lancés ensuite
+      env              liste ce qui est transmis
+  Quelques variables toutes faites : HOME, USER, PWD, SHELL, TERM, PATH, PS1.
+  PS1 est le texte de ton invite : essaie  PS1='[\u@\h \A \w]\$ '
+  Les guillemets "..." laissent $VAR se remplacer, les apostrophes '...' non :
+      echo "je suis $USER"      echo 'je suis $USER'
+
+TON EXERCICE — la balise s'écrit MB-3.5-xxxyyy
+  1. Une pièce est cachée dans ce dossier. Son contenu donne xxx. Il faudra
+     d'abord comprendre pourquoi ni ls ni cat ne se comportent normalement,
+     et trouver dans quel fichier de démarrage le piège est posé.
+  2. L'outil  sceau  est rangé dans /usr/local/lib/observatoire/outils, qui
+     n'est pas dans ton PATH. Fais en sorte de pouvoir le lancer en tapant
+     simplement  sceau . Il te dira lui-même ce qu'il attend encore de ton
+     environnement avant de livrer yyy.

@@ -1,0 +1,32 @@
+CE QUE L'HISTORIQUE RETIENT — note de la permanence de nuit
+
+TON COMPTE, TON SHELL
+    passwd            change ton mot de passe        chfn   ton nom complet
+    finger <compte>   affiche ce qu'un compte dit de lui, y compris le
+                      contenu de son fichier ~/.plan
+    cat /etc/shells   les shells installés : sh, bash, ksh, csh/tcsh, zsh...
+    chsh              change ton shell de connexion (dernier champ de passwd)
+  Taper le nom d'un shell en ouvre un par-dessus le tien ; exit en sort.
+  Chaque shell a son manuel (man bash, man tcsh) et ses fichiers de
+  démarrage : ~/.bashrc pour bash, ~/.cshrc pour tcsh, ~/.zshrc pour zsh.
+
+L'HISTORIQUE
+    history           tes commandes, numérotées (fichier ~/.bash_history)
+    !!                refait la dernière        !42    la numéro 42
+    !-2               l'avant-dernière          !cp    la dernière commençant par cp
+    !?mot             la dernière contenant « mot »
+    ^faux^juste       refait la dernière en remplaçant faux par juste
+
+UTILISER LE RÉSULTAT D'UNE COMMANDE
+    VAR=$(commande)   ou   VAR=`commande`     le résultat va dans VAR
+    $(< fichier)      équivaut à $(cat fichier), en plus rapide
+    echo "Nous sommes le $(date +%A)"
+    N=$(expr $(wc -l < a) + $(wc -l < b))     les $(...) s'imbriquent
+
+TON EXERCICE — une réponse en trois parties, séparées par des tirets :
+        valider 3.6 CLE-NOMBRE-SHELL
+  CLE     Dans l'historique de ltm, une commande export définit la variable
+          REJEU_CLE. CLE est sa valeur.
+  NOMBRE  Le fichier .plan de Solenn (finger skerbrat) donne une formule.
+          Calcule-la en UNE commande, avec des $(...) imbriqués.
+  SHELL   Le nom court du shell de connexion de ltm (bash, tcsh, zsh...).

@@ -1,0 +1,4 @@
+Le répertoire personnel du prestataire, ~ltm, est resté lisible : son
+historique de commandes du 14 au soir s'y trouve. Solenn, elle, a laissé un
+fichier .plan. La note ~/historique/NOTE explique quoi en tirer : la réponse
+de ce niveau est une réponse calculée, à déposer avec valider 3.6 <réponse>.

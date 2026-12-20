@@ -1,0 +1,3 @@
+Quand tu tapes un nom de commande, le shell cherche dans cet ordre : un
+alias, une fonction, une commande interne, puis un programme dans les
+répertoires de la variable PATH. La commande type te dit ce qu'il a trouvé.

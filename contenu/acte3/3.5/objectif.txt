@@ -1,0 +1,4 @@
+Sur ce compte, « ls » ne montre pas tout et « cat » ment : quelqu'un a
+piégé l'environnement de la veille. Démasque les pièges, retrouve la pièce
+cachée dans ~/environnement, puis fais parler l'outil « sceau », qui exige
+un environnement en ordre. Les détails sont dans ~/environnement/NOTE.

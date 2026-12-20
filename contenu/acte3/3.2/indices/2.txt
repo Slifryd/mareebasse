@@ -1,0 +1,7 @@
+    ./sonde &            lancer en arrière-plan ;  jobs  pour voir
+    Ctrl+Z   bg   fg     suspendre ; reprendre derrière ; ramener devant
+    kill -l              la liste des signaux, avec leurs numéros
+    kill -STOP %1        suspendre la tâche 1 ;  kill -CONT %1  la reprendre
+    kill -<n> <PID>      envoyer le signal numéro n
+    nice -n 10 ./sonde   lancer avec une gentillesse de 10
+    renice 10 -p <PID>   changer celle d'un processus qui tourne

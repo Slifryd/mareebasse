@@ -1,0 +1,8 @@
+    ls -a ~ltm                   fichiers cachés du prestataire
+    less ~ltm/.bash_history      son historique
+    finger skerbrat              infos sur un compte, dont son fichier .plan
+    cat /etc/shells              les shells installés
+    echo $(wc -l < fichier)      $(...) est remplacé par le résultat
+    expr 3 + 4                   calcule ;  expr $(cmd1) + $(cmd2)
+Dans ton propre shell :  history  ;  !!  refait la dernière commande ;
+!42  la numéro 42 ;  !?mot  la dernière contenant mot ;  ^faux^juste  corrige.

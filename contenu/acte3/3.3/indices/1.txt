@@ -1,0 +1,4 @@
+Un filtre lit des lignes sur son entrée et en écrit sur sa sortie. On les
+enchaîne avec le tube | : le premier extrait, le deuxième trie, le
+troisième coupe. Construis ta commande un filtre à la fois, en regardant
+le résultat à chaque étape.

@@ -1,0 +1,4 @@
+Les relevés de la soirée du 14 et le registre des marégraphes sont dans
+/srv/observatoire/journaux : des milliers de lignes. Trois questions
+précises, dans ~/journaux/NOTE, donnent chacune deux caractères de la
+balise. Elles se résolvent avec des filtres branchés les uns sur les autres.

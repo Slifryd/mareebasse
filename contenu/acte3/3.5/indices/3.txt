@@ -1,0 +1,4 @@
+Exemple : si « type grep » répond « grep est un alias vers "grep --color" »,
+alors  unalias grep  le supprime pour ce shell, et la ligne « alias grep=... »
+d'un fichier de démarrage le recrée à chaque connexion. Pour qu'un programme
+voie une variable :  export STATION=brest ; ./programme

@@ -1,0 +1,3 @@
+bash note chaque commande tapée dans ~/.bash_history ; les fichiers cachés
+d'un répertoire personnel en disent long sur son propriétaire. Et $(...)
+permet d'utiliser le résultat d'une commande à l'intérieur d'une autre.

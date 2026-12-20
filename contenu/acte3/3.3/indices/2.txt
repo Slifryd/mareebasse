@@ -1,0 +1,8 @@
+    head -n 20 f          les 20 premières lignes
+    tail -n 5 f           les 5 dernières ;  tail -n +30 f  à partir de la 30e
+    head -n 30 f | tail -n 1      la 30e ligne, exactement
+    nl f                  numérote les lignes ;  wc -l f  les compte
+    sort -t: -k2 -n f     trie sur le 2e champ (séparateur :), numériquement
+    cut -d: -f3 f         garde le 3e champ ;  cut -c1-4  les caractères 1 à 4
+    sort f | uniq -d      lignes en double ;  comm -12 a b  lignes communes
+                          à deux fichiers TRIÉS
