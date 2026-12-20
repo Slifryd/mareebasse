@@ -1,5 +1,5 @@
 # Solution de référence du niveau 1.2
-echo premierquart | sudo -S mandb >/dev/null 2>&1   # reconstruit l'index
+echo "$MB_MDP" | sudo -k -S -p "" mandb >/dev/null 2>&1   # reconstruit l'index
 apropos observatoire >/dev/null 2>&1
 man 5 releves >/dev/null 2>&1
 # Lecture du nœud « Scelles » ; à défaut d'info, lecture directe du fichier

@@ -1,8 +1,23 @@
 # Marée basse
 
 Jeu d'enquête en ligne de commande pour apprendre le shell Linux.
-État actuel : **lots 1 à 3** (socle Docker, moteur de jeu, prologue, acte 1 et son quart libre : 9 niveaux).
-Les actes 2 à 7 et l'épilogue arrivent dans les lots suivants.
+Le joueur enquête sur la disparition de l'administratrice d'un observatoire des
+marées et sur une prévision de surcote truquée. Le jeu est complet : un
+prologue, sept actes et un épilogue, soit **52 niveaux** (dont deux « quarts
+libres » facultatifs) pour une dizaine d'heures de jeu. Il couvre l'ensemble
+du cours « Introduction au Shell Linux », sans aucune lecture hors du jeu.
+
+| Acte | Compte | Thème |
+| --- | --- | --- |
+| Prologue | `stagiaire` | Prise en main, règles du jeu |
+| 1. Prise de quart | `stagiaire` | Terminal, manuel, arborescence, jokers, fichiers, éditeurs |
+| 2. Qui a les clés ? | `quart` | Redirections, comptes, groupes, droits |
+| 3. La nuit du 14 | `veille` | Processus, signaux, tubes, environnement, historique |
+| 4. Signaux faibles | `analyste` | Expressions régulières, grep, find, filtres, bits spéciaux |
+| 5. Sous la surface | `legiste` | Liens, disques et systèmes de fichiers, awk, sed |
+| 6. Les automates | `outilleur` | Scripts shell |
+| 7. Marée haute | `astreinte` | Paquets, archives, services, cron, compilation, librairies |
+| Épilogue | `permanence` | Synthèse sans filet |
 
 ## Lancer le jeu
 
@@ -110,12 +125,36 @@ jouent dans une variante sans montage. Pour les montages réels :
 docker compose -f docker-compose.yml -f docker-compose.montage.yml up --build -d
 ```
 
+## Mode d'emploi du joueur
+
+1. Connecte-toi sous `stagiaire` (mot de passe `premierquart`) et tape `carnet`.
+2. Chaque niveau a un objectif et, dans ton répertoire personnel, une note
+   qui contient la leçon et l'exercice. Tout ce qu'il faut savoir est dans le
+   jeu : notes, pages de manuel, fiches de `~/memo` (`aide`, `aide <sujet>`).
+3. Un niveau se valide de deux façons, indiquées par `carnet` :
+   une **balise** `MB-<niveau>-<6 caractères>` ou une réponse calculée, à
+   déposer avec `valider` ; ou un travail (script, configuration) que
+   `verifier_etape` essaie sur des cas tirés au hasard.
+4. Bloqué ? `indice` donne trois paliers : la notion, la commande, puis un
+   exemple voisin. Jamais la solution.
+5. À la fin d'un acte, le jeu donne le compte et le mot de passe du suivant :
+   `su - <compte>` ou une nouvelle connexion. La progression est conservée
+   d'une session à l'autre.
+6. `carnet --rejouer <niveau>` remet en place les fichiers d'un niveau.
+
+Les balises et les mots de passe sont tirés au hasard à la première mise en
+route : ils diffèrent d'une installation à l'autre et ne se devinent pas.
+
 ## Tests
 
 ```sh
 ./tests/statique.sh   # sans Docker : syntaxe et cohérence des niveaux
 make test             # jeu lancé : rejoue chaque niveau avec sa solution
 ```
+
+`make test` joue réellement les 52 niveaux dans le conteneur et finit donc la
+partie : à lancer sur une installation d'essai, suivie de `make reinitialiser`.
+Sans l'option de montage, tous les niveaux doivent passer.
 
 ## Organisation du dépôt
 
@@ -136,3 +175,9 @@ make test             # jeu lancé : rejoue chaque niveau avec sa solution
 | SSH signale un changement de clé d'hôte | Normal après `docker compose down -v` : `ssh-keygen -R "[localhost]:2222"` |
 | `sudo: a password is required` dans `carnet` | Le compte n'est pas un compte de jeu (groupe `joueurs`) |
 | Page web blanche | Voir `docker compose exec semaphore cat /var/log/ttyd.log` |
+| Le jeu met du temps à répondre après un démarrage | La préparation des 52 niveaux prend 20 à 40 secondes : attendre la ligne « prêt » de `docker compose logs semaphore` |
+| Un niveau paraît abîmé | Sous le compte du niveau : `carnet --rejouer <niveau>` |
+| `sudo mount` échoue aux niveaux 5.3, 5.4, 8.1 | Normal sans `docker-compose.montage.yml` : la note du niveau donne la variante sans montage |
+| Après `docker compose down` puis `up`, un compte créé à l'acte 2 ou un site activé a disparu | Seuls `/home` et la progression sont conservés ; les niveaux déjà validés le restent. Préférer `stop` / `start` en cours de partie |
+| Mode multijoueur : « Ton serveur ne répond pas » | Le conteneur du joueur démarre encore ; réessayer, ou voir `docker logs mb-joueur-<pseudo>` |
+| Mot de passe d'un compte perdu | `docker compose exec -u <compte précédent> semaphore carnet` le réaffiche |

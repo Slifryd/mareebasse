@@ -1,0 +1,33 @@
+#!/bin/bash
+# Garde de mount (niveaux 5.3, 5.4, 8.1) : monter en boucle une image du
+# dossier des scellés ou du coffre du joueur, sur /mnt/cle ou /mnt/coffre.
+# Les options nosuid et nodev sont toujours ajoutées.
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+type_fs=""; lecture=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -t) garde_parmi "${2:-}" ext2 ext3 ext4 vfat || garde_refuser "type de système de fichiers non admis : ${2:-}"
+            type_fs="$2"; shift 2 ;;
+        -o) for o in $(printf '%s' "${2:-}" | tr ',' ' '); do
+                garde_parmi "$o" loop ro rw noexec nosuid nodev defaults || garde_refuser "option de montage non admise : $o"
+                [ "$o" = ro ] && lecture=",ro"
+            done
+            shift 2 ;;
+        -*) garde_refuser "option non admise ici : $1" ;;
+        *) break ;;
+    esac
+done
+[ $# -eq 2 ] || garde_refuser "usage admis ici : sudo mount [-t <type>] -o loop <image> /mnt/cle"
+garde_sans_joker "$@"
+image=$(realpath -- "$1" 2>/dev/null) || garde_refuser "image introuvable : $1"
+[ -f "$image" ] || garde_refuser "ce n'est pas un fichier image : $1"
+case "$image" in
+    /srv/observatoire/scelles/*|"/home/$SUDO_USER/coffre/"*) ;;
+    *) garde_refuser "seules les images des scellés et de ton coffre se montent ici" ;;
+esac
+garde_parmi "$2" /mnt/cle /mnt/coffre || garde_refuser "points de montage admis : /mnt/cle et /mnt/coffre"
+if [ -n "$type_fs" ]; then
+    exec /usr/bin/mount -t "$type_fs" -o "loop,nosuid,nodev$lecture" "$image" "$2"
+fi
+exec /usr/bin/mount -o "loop,nosuid,nodev$lecture" "$image" "$2"

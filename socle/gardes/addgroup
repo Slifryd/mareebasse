@@ -1,0 +1,6 @@
+#!/bin/bash
+# Garde de addgroup (niveau 2.6) : créer le groupe « crise ».
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+[ $# -eq 1 ] && [ "$1" = "crise" ] || garde_refuser "usage admis ici : sudo addgroup crise"
+exec /usr/sbin/addgroup --firstgid 1200 --lastgid 1299 crise

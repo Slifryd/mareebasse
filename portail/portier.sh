@@ -125,7 +125,7 @@ trap 'exit 0' HUP TERM
 docker start "$nom" >/dev/null || quitter "Démarrage de ton serveur impossible."
 printf '  Démarrage de ton serveur'
 pret=non
-for _ in $(seq 1 60); do
+for _ in $(seq 1 180); do
     if docker exec "$nom" test -f /run/maree-basse/pret 2>/dev/null; then pret=oui; break; fi
     printf '.'
     sleep 1

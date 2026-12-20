@@ -1,0 +1,10 @@
+#!/bin/bash
+# Garde de gpasswd (niveau 2.6) : gérer les membres et les administrateurs
+# du groupe « crise ».
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+[ $# -eq 3 ] || garde_refuser "usage admis ici : sudo gpasswd {-a|-d|-A} <compte> crise"
+garde_parmi "$1" -a -d -A || garde_refuser "option non admise ici : $1"
+garde_parmi "$2" enqueteur quart || garde_refuser "compte non admis : $2"
+[ "$3" = "crise" ] || garde_refuser "le seul groupe admis ici s'appelle crise"
+exec /usr/bin/gpasswd "$1" "$2" crise

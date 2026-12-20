@@ -1,0 +1,27 @@
+#!/bin/bash
+# Garde de dpkg (niveaux 7.1 et 8.2) : n'installe que les paquets dont
+# l'empreinte figure dans la liste tenue par la permanence.
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+LISTE=/usr/local/lib/maree-basse/paquets.sha256
+case "${1:-}" in
+    -i|--install)
+        [ $# -ge 2 ] || garde_refuser "usage admis ici : sudo dpkg -i <paquet.deb>..."
+        shift
+        garde_sans_joker "$@"
+        fichiers=()
+        for p in "$@"; do
+            f=$(realpath -- "$p" 2>/dev/null) || garde_refuser "paquet introuvable : $p"
+            [ -f "$f" ] && [ ! -L "$p" ] || garde_refuser "ce n'est pas un fichier de paquet : $p"
+            grep -qx "$(sha256sum < "$f" | cut -d' ' -f1)" "$LISTE" 2>/dev/null ||
+                garde_refuser "ce paquet n'est pas reconnu par la permanence : $p"
+            fichiers+=("$f")
+        done
+        exec /usr/bin/dpkg -i "${fichiers[@]}" ;;
+    -r|--remove|-P|--purge)
+        [ $# -eq 2 ] || garde_refuser "usage admis ici : sudo dpkg $1 <paquet>"
+        garde_parmi "$2" rejeu-ltm lecteur-trames sonde-maree libjulius libjulius-dev ||
+            garde_refuser "ce paquet ne se retire pas : $2"
+        exec /usr/bin/dpkg "$1" "$2" ;;
+    *) garde_refuser "avec sudo, seuls dpkg -i, -r et -P sont admis (dpkg -L et -l se passent de sudo)" ;;
+esac

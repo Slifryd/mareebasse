@@ -10,7 +10,7 @@ signaler() { echo "[ECHEC] $*"; erreurs=$((erreurs + 1)); }
 # 1. Syntaxe Bash
 for f in moteur/bin/* moteur/libexec/* moteur/lib/*.sh moteur/generer.sh \
          socle/*.sh socle/gardes/* tests/*.sh \
-         contenu/*/*/preparer.sh contenu/*/*/verifier.sh contenu/*/*/inspecter.sh contenu/*/*/decor.sh; do
+         contenu/*/*/preparer.sh contenu/*/*/verifier.sh contenu/*/*/inspecter.sh contenu/*/*/decor.sh contenu/*/*/decor/*.sh; do
     [ -f "$f" ] || continue
     bash -n "$f" 2>/dev/null || signaler "syntaxe : $f"
 done

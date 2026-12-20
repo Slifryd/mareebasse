@@ -1,0 +1,20 @@
+#!/bin/bash
+# Garde de apt-get (niveau 7.1) : dépôt interne de l'observatoire seulement.
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+oui=""
+[ "${1:-}" = "-y" ] && { oui="-y"; shift; }
+case "${1:-}" in
+    update)
+        [ $# -eq 1 ] || garde_refuser "usage admis ici : sudo apt-get update"
+        exec /usr/bin/apt-get update ;;
+    install)
+        [ $# -eq 2 ] || garde_refuser "usage admis ici : sudo apt-get install <paquet>"
+        garde_parmi "$2" lecteur-trames || garde_refuser "ce paquet ne s'installe pas d'ici : $2"
+        exec /usr/bin/apt-get $oui install "$2" ;;
+    remove|purge)
+        [ $# -eq 2 ] || garde_refuser "usage admis ici : sudo apt-get $1 <paquet>"
+        garde_parmi "$2" rejeu-ltm lecteur-trames sonde-maree || garde_refuser "ce paquet ne se retire pas : $2"
+        exec /usr/bin/apt-get $oui "$1" "$2" ;;
+    *) garde_refuser "usage admis ici : sudo apt-get {update|install|remove|purge} ..." ;;
+esac

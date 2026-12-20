@@ -2,6 +2,10 @@
 # Ce fichier est chargé (source) par mb-moteur, mb-inspecter et generer.sh.
 # Il ne contient aucun secret : les secrets sont dans $MB_ETAT.
 
+# Chemin de recherche fixe. Sous sudo, le chemin commence par le répertoire
+# des gardes (mount, chown, passwd...) : le moteur, lui, veut les vraies commandes.
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 MB_LIB="${MB_LIB:-/usr/local/lib/maree-basse}"
 MB_ETAT="${MB_ETAT:-/var/lib/maree-basse/moteur}"
 MB_PARTAGE="${MB_PARTAGE:-/usr/local/share/maree-basse}"
@@ -84,7 +88,7 @@ mb_charger_niveau() {
     MB_REP="$rep"
     MB_FACULTATIF="non"; MB_INSPECTION="non"; MB_MONTAGE="non"
     MB_GARDES=""; MB_REEMPLOIS=""; MB_NOTIONS=""
-    MB_ACTE_SUIVANT=""; MB_ACTE_FICHES=""
+    MB_ACTE_SUIVANT=""; MB_ACTE_FICHES=""; MB_ACTE_BILAN="non"
     # shellcheck disable=SC1090,SC1091
     . "$rep/niveau.conf"
     # shellcheck disable=SC1090,SC1091
@@ -163,9 +167,33 @@ mb_reussir() {
             printf 'Pour changer de compte : su - %s\n' "$MB_ACTE_SUIVANT"
             printf 'Ou, depuis ta machine  : ssh -p 2222 -l %s localhost\n' "$MB_ACTE_SUIVANT"
         fi
+        [ "$MB_ACTE_BILAN" = "oui" ] && mb_bilan
     else
         printf '\nTape « carnet » pour voir la suite.\n'
     fi
+}
+
+# Bilan de fin de partie, tiré du journal
+mb_bilan() {
+    local total
+    total=$(mb_lister_niveaux | wc -l)
+    awk -F'\t' -v total="$total" '
+        NR == 1 { debut = $1 }
+        { fin = $1 }
+        $3 == "validation" && !vu[$4]++ { valides++ }
+        $3 == "indice" { indices++ }
+        $3 == "verification" { verifs++ }
+        $3 == "echec" { echecs++ }
+        END {
+            print ""
+            print "BILAN DE L\047ENQUÊTE"
+            printf "  niveaux validés          : %d sur %d (quarts libres compris)\n", valides, total
+            printf "  indices consultés        : %d\n", indices
+            printf "  passages au banc d\047essai : %d\n", verifs
+            printf "  balises refusées         : %d\n", echecs
+            printf "  premier quart            : %s\n", debut
+            printf "  dernier quart            : %s\n", fin
+        }' "$MB_ETAT/journal.tsv"
 }
 
 # --- Préparation des niveaux (exécutée par root) ------------------------------

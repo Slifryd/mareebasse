@@ -1,0 +1,8 @@
+#!/bin/bash
+# Garde de delgroup (niveau 2.6) : supprimer le groupe « fantomes » (ou « crise »
+# pour recommencer).
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+[ $# -eq 1 ] || garde_refuser "usage admis ici : sudo delgroup <groupe>"
+garde_parmi "$1" fantomes crise || garde_refuser "ce groupe ne se supprime pas : $1"
+exec /usr/sbin/delgroup "$1"

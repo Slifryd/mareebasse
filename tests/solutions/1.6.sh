@@ -9,4 +9,4 @@ rm -r a_detruire
 touch dossier/temoin registre
 du -s /var/spool/observatoire/* | sort -n | tail -n 1 | sed 's|.*/||' > dossier/coupable.txt
 sed -n 's/^.* \(sd[a-z]1\)$/\/dev\/\1/p' dmesg_extrait.txt > dossier/cle.txt
-verifier_etape
+verifier_etape 1.6

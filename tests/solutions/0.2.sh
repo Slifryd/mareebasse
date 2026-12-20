@@ -8,4 +8,4 @@ fi
 echo "Reçu, $1. Ici sémaphore."
 FIN
 chmod 750 ~/essai_radio/accuse.sh
-verifier_etape
+verifier_etape 0.2

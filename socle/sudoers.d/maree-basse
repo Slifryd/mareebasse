@@ -12,3 +12,34 @@ Defaults passprompt="[sudo] Mot de passe de %u : "
 
 # Acte 1 — niveau 1.2 : reconstruire l'index du manuel
 stagiaire ALL=(root) /usr/local/lib/maree-basse/gardes/mandb
+
+# Acte 2 — niveau 2.5 : céder un fichier ; niveau 2.6 : comptes et groupes
+quart ALL=(root) /usr/local/lib/maree-basse/gardes/chown, \
+                 /usr/local/lib/maree-basse/gardes/adduser, \
+                 /usr/local/lib/maree-basse/gardes/addgroup, \
+                 /usr/local/lib/maree-basse/gardes/deluser, \
+                 /usr/local/lib/maree-basse/gardes/delgroup, \
+                 /usr/local/lib/maree-basse/gardes/passwd, \
+                 /usr/local/lib/maree-basse/gardes/gpasswd
+
+# Acte 5 — niveaux 5.3 et 5.4 : monter et démonter une image disque
+legiste ALL=(root) /usr/local/lib/maree-basse/gardes/mount, \
+                   /usr/local/lib/maree-basse/gardes/umount
+
+# Acte 7 — paquets (7.1), services et sites (7.3, 7.4)
+astreinte ALL=(root) /usr/local/lib/maree-basse/gardes/apt-get, \
+                     /usr/local/lib/maree-basse/gardes/dpkg, \
+                     /usr/local/lib/maree-basse/gardes/service, \
+                     /usr/local/lib/maree-basse/gardes/update-rc.d, \
+                     /usr/local/lib/maree-basse/gardes/a2ensite, \
+                     /usr/local/lib/maree-basse/gardes/a2dissite
+
+# Épilogue — clé de secours (8.1), paquets et manuel (8.2), services (8.3)
+permanence ALL=(root) /usr/local/lib/maree-basse/gardes/mount, \
+                      /usr/local/lib/maree-basse/gardes/umount, \
+                      /usr/local/lib/maree-basse/gardes/dpkg, \
+                      /usr/local/lib/maree-basse/gardes/mandb, \
+                      /usr/local/lib/maree-basse/gardes/service, \
+                      /usr/local/lib/maree-basse/gardes/update-rc.d, \
+                      /usr/local/lib/maree-basse/gardes/a2ensite, \
+                      /usr/local/lib/maree-basse/gardes/a2dissite

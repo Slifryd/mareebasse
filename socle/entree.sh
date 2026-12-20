@@ -46,7 +46,11 @@ journal "montages en boucle : $montage"
 /usr/sbin/sshd
 service cron start >/dev/null 2>&1 || journal "cron n'a pas démarré"
 service atd start >/dev/null 2>&1 || journal "atd n'a pas démarré"
-# Apache reste arrêté : sa remise en service est l'objet du niveau 7.3.
+# Apache ne démarre que s'il est inscrit au niveau de démarrage 2 : il ne
+# l'est pas au départ (niveau 7.3), et c'est update-rc.d qui l'y inscrit.
+if ls /etc/rc2.d/S[0-9][0-9]apache2 >/dev/null 2>&1; then
+    service apache2 start >/dev/null 2>&1 || journal "apache2 n'a pas démarré"
+fi
 
 # Terminal web : inutile en mode multijoueur, où le portail s'en charge
 if [ -z "${MB_SANS_TTYD:-}" ]; then
@@ -71,6 +75,7 @@ arreter() {
     pkill -x ttyd 2>/dev/null
     service cron stop >/dev/null 2>&1
     service atd stop >/dev/null 2>&1
+    service apache2 stop >/dev/null 2>&1
     pkill -x sshd 2>/dev/null
     exit 0
 }

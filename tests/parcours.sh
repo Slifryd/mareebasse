@@ -19,7 +19,8 @@ for id in $niveaux; do
     solution="$ICI/solutions/$id.sh"
     [ -f "$solution" ] || { echo "[??]    $id : pas de solution de référence"; rates=$((rates + 1)); continue; }
     compte=$(mb_lire_conf "$rep/niveau.conf" MB_COMPTE)
-    sortie=$(runuser -l "$compte" -c 'bash /dev/stdin' < "$solution" 2>&1)
+    # MB_MDP : mot de passe du compte, pour les solutions qui emploient sudo
+    sortie=$(runuser -l "$compte" -c "MB_MDP='$(mb_motdepasse "$compte")' bash /dev/stdin" < "$solution" 2>&1)
     if mb_est_valide "$id"; then
         echo "[OK]    $id  $(mb_lire_conf "$rep/niveau.conf" MB_TITRE)"
         reussis=$((reussis + 1))

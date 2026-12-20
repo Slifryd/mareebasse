@@ -1,0 +1,8 @@
+#!/bin/bash
+# Garde de deluser (niveau 2.6) : supprimer le compte « fantome » (ou « enqueteur »
+# pour recommencer).
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+[ $# -eq 1 ] || garde_refuser "usage admis ici : sudo deluser <compte>"
+garde_parmi "$1" fantome enqueteur || garde_refuser "ce compte ne se supprime pas : $1"
+exec /usr/sbin/deluser "$1"

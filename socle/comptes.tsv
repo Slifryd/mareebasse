@@ -5,8 +5,8 @@ veille	1103	/bin/bash	joueurs,cellule	Veille de nuit
 analyste	1104	/bin/bash	joueurs,cellule	Analyste de la cellule
 legiste	1105	/bin/bash	joueurs,cellule	Légiste numérique
 outilleur	1106	/bin/bash	joueurs,cellule	Outilleur de la cellule
-astreinte	1107	/bin/bash	joueurs,cellule	Astreinte système
-permanence	1108	/bin/bash	joueurs,cellule	Permanence de passation
+astreinte	1107	/bin/bash	joueurs,cellule,adm	Astreinte système
+permanence	1108	/bin/bash	joueurs,cellule,adm	Permanence de passation
 skerbrat	1001	/usr/sbin/nologin	observatoire	Solenn Kerbrat,Salle machines,,
 avasseur	1002	/bin/bash	observatoire	Aurélien Vasseur,Direction,,
 imahe	1003	/bin/zsh	observatoire	Inès Mahé,Modélisation,,

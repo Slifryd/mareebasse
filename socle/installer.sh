@@ -77,5 +77,8 @@ if [ "$MODE" = "--docker" ]; then
     install -m 644 "$RACINE/socle/motd" /etc/motd
     install -m 755 "$RACINE/socle/entree.sh" /usr/local/sbin/entree.sh
     install -d -m 755 /run/sshd
+    : > /etc/maree-basse.conteneur
+    # Apache n'est pas lancé au démarrage tant que le joueur ne l'y inscrit pas
+    if [ -x /usr/sbin/apache2 ]; then update-rc.d apache2 disable >/dev/null 2>&1 || true; fi
 fi
 echo "installer : terminé."

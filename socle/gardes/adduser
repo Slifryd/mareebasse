@@ -1,0 +1,24 @@
+#!/bin/bash
+# Garde de adduser (niveau 2.6) : créer le compte « enqueteur », ou ajouter
+# un compte au groupe « crise ».
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+options=()
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --disabled-password) options+=("$1"); shift ;;
+        --gecos|--comment)
+            [[ "${2:-}" =~ ^[A-Za-z0-9\ ,._-]*$ ]] || garde_refuser "commentaire non admis"
+            options+=("$1" "${2:-}"); shift 2 ;;
+        -*) garde_refuser "option non admise ici : $1" ;;
+        *) break ;;
+    esac
+done
+case $# in
+    1)  [ "$1" = "enqueteur" ] || garde_refuser "le seul compte à créer ici s'appelle enqueteur"
+        exec /usr/sbin/adduser --firstuid 1200 --lastuid 1299 "${options[@]}" enqueteur ;;
+    2)  garde_parmi "$1" enqueteur quart || garde_refuser "compte non admis : $1"
+        [ "$2" = "crise" ] || garde_refuser "le seul groupe admis ici s'appelle crise"
+        exec /usr/sbin/adduser "$1" crise ;;
+    *)  garde_refuser "usage admis ici : sudo adduser enqueteur   ou   sudo adduser <compte> crise" ;;
+esac

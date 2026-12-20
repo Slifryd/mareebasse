@@ -1,7 +1,7 @@
 #!/bin/bash
 # Marée basse — exécutant du moteur.
 # Lancé uniquement par : sudo -n -u mbmoteur mb-moteur <sous-commande> ...
-# Sous-commandes : carnet, valider, indice, essais, juger.
+# Sous-commandes : carnet, valider, indice, essais, juger, decor.
 # Le joueur est identifié par SUDO_USER, que sudo fixe lui-même.
 
 set -u
@@ -210,10 +210,13 @@ cmd_essais() {
         # shellcheck disable=SC1090,SC1091
         . "$MB_REP/verifier.sh"
         mb_essais
+        [ "$MB_INSPECTION" = "oui" ] && : > "$MB_PUB/inspection_requise"
+        chmod -R a+rX "$MB_PUB"
+        # mb_finir (facultative) : derniers réglages, par exemple des droits
+        # volontairement restreints sur certains fichiers d'essai
+        if declare -F mb_finir >/dev/null; then mb_finir; fi
     ) >&2 || mb_mourir "Préparation des essais impossible (niveau $niveau)."
 
-    [ "$MB_INSPECTION" = "oui" ] && : > "$MB_PUB/inspection_requise"
-    chmod -R a+rX "$MB_PUB"
     printf '%s\n' "$MB_PUB"
 }
 
@@ -321,6 +324,24 @@ $(printf '%s' "${R_ERR[$id]}" | base64 -d 2>/dev/null | head -n 6 | sed 's/^/   
     fi
 }
 
+# --- decor : exécute un programme du décor sous le compte du moteur -------------
+# Sert aux programmes dont le joueur ne doit pas pouvoir lire le source
+# (un script exécutable par lui serait forcément lisible par lui).
+# Le programme reçoit l'entrée standard du joueur, mais aucun argument.
+
+cmd_decor() {
+    local nom="${1:-}" fichier rep
+    [[ "$nom" =~ ^[a-z][a-z0-9_]*$ ]] || mb_mourir "mb-moteur : programme du décor invalide."
+    fichier=$(find "$MB_CONTENU" -mindepth 4 -maxdepth 4 -path "*/decor/$nom.sh" 2>/dev/null | head -n 1)
+    [ -n "$fichier" ] || mb_mourir "$nom : programme indisponible."
+    rep="${fichier%/decor/*}"
+    mb_charger_niveau "$(mb_lire_conf "$rep/niveau.conf" MB_ID)" || mb_mourir "$nom : niveau introuvable."
+    mb_acte_ouvert "${MB_REP%/*}" || mb_mourir "$nom : programme indisponible pour l'instant."
+    MB_BALISE=$(mb_balise "$MB_ID")
+    # shellcheck disable=SC1090
+    . "$fichier"
+}
+
 # --- aiguillage ---------------------------------------------------------------
 
 sous="${1:-}"
@@ -331,5 +352,6 @@ case "$sous" in
     indice)  cmd_indice "$@" ;;
     essais)  cmd_essais "$@" ;;
     juger)   cmd_juger "$@" ;;
+    decor)   cmd_decor "$@" ;;
     *) mb_mourir "mb-moteur : sous-commande inconnue." ;;
 esac

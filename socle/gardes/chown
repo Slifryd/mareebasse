@@ -1,0 +1,12 @@
+#!/bin/bash
+# Garde de chown (niveau 2.5) : céder UN fichier précis à un compte de la cellule.
+# shellcheck disable=SC1091
+. /usr/local/lib/maree-basse/gardes/_garde.sh
+[ $# -eq 2 ] || garde_refuser "usage admis ici : sudo chown <compte>[:cellule] <fichier>"
+garde_sans_joker "$@"
+garde_parmi "$1" veille veille:cellule veille:veille ||
+    garde_refuser "ici, on ne cède un fichier qu'au compte veille"
+[ ! -L "$2" ] && [ -f "$2" ] || garde_refuser "ce n'est pas un fichier ordinaire : $2"
+[ "$(realpath -- "$2")" = "/home/quart/paradoxe/piece_a_ceder.txt" ] ||
+    garde_refuser "seul ~quart/paradoxe/piece_a_ceder.txt peut être cédé"
+exec /usr/bin/chown -h -- "$1" /home/quart/paradoxe/piece_a_ceder.txt
