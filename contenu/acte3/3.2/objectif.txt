@@ -1,0 +1,4 @@
+Solenn avait écrit trois sondes, rangées dans ~/sondes. Chacune ne livre
+son fragment de balise que dans une situation précise : après avoir été
+suspendue puis reprise, à la réception d'un signal donné, ou quand on la
+laisse tourner à basse priorité. La note ~/sondes/NOTE les décrit.

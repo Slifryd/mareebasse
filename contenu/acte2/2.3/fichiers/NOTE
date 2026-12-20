@@ -1,0 +1,43 @@
+LE PROGRAMME BAVARD — note pour qui reprendra mon quart
+
+Chaque programme naît avec trois canaux ouverts, numérotés :
+    0   l'entrée standard    (par défaut : ton clavier)
+    1   la sortie standard   (par défaut : ton écran)
+    2   la sortie d'erreur   (par défaut : ton écran aussi)
+Rediriger, c'est brancher un de ces canaux ailleurs, sans que le programme
+le sache.
+
+    commande > fichier      canal 1 vers un fichier (créé ou écrasé)
+    commande >> fichier     canal 1 ajouté à la fin du fichier
+    commande 2> fichier     canal 2 vers un fichier
+    commande < fichier      canal 0 depuis un fichier
+    commande > f 2>&1       canal 2 vers le même endroit que le canal 1
+    commande 2> /dev/null   canal 2 à la poubelle
+    cmd1 | cmd2             canal 1 de cmd1 branché sur le canal 0 de cmd2
+    cmd1 ; cmd2             l'une après l'autre, sans lien entre elles
+
+Deux pièges :
+  - « commande fichier > fichier » vide le fichier AVANT de le lire.
+  - «  > fichier  » tout seul vide un fichier sans le supprimer. Pratique
+    pour un journal qu'un programme est en train d'écrire.
+
+Essaie d'abord sur du petit :
+    echo "Hello" > essai.txt ; echo "World" >> essai.txt ; cat essai.txt
+    echo -n "sans saut de ligne" ; echo -e "une\ttabulation"
+    wc essai.txt          (wc lit le fichier)
+    wc < essai.txt        (wc lit son entrée standard : il ne connaît plus le nom)
+    wc                    (wc attend ton clavier : tape du texte, puis Ctrl+D)
+    ls /etc | wc -l       (combien d'entrées dans /etc ?)
+
+TON EXERCICE : la commande  diagnostic
+  Lance-la une fois pour voir. Puis :
+  1. Elle écrit quelques alertes sur sa sortie d'erreur, noyées dans le
+     reste. Isole-les dans un fichier. Une seule alerte ne se répète pas :
+     elle porte la première moitié de la balise.
+  2. Elle lit un ordre sur son entrée standard. Si la première ligne
+     qu'elle y trouve est exactement  MODE COMPLET  , elle ajoute à la fin
+     de sa sortie standard une ligne portant la seconde moitié.
+     Écris cet ordre dans un fichier avec echo, donne-le lui en entrée,
+     envoie la sortie standard dans un fichier, et va en lire la fin.
+
+                                                            — Solenn K.

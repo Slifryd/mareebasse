@@ -1,0 +1,3 @@
+Le système ne cumule pas les droits : il choisit UN seul des trois jeux.
+Si tu es le propriétaire, il applique le jeu du propriétaire et ne regarde
+même pas celui du groupe, fût-il plus généreux.

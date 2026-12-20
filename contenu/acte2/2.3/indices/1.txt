@@ -1,0 +1,3 @@
+Un programme dispose de trois canaux : l'entrée standard (numéro 0), la
+sortie standard (1) et la sortie d'erreur (2). À l'écran, 1 et 2 se
+mélangent. Le shell sait envoyer chacun dans un fichier différent.

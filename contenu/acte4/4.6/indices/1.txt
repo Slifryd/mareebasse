@@ -1,0 +1,3 @@
+Un programme porteur du bit suid s'exécute avec l'identité de son
+PROPRIÉTAIRE, pas avec celle de qui le lance. Dans ls -l, un s remplace
+le x du propriétaire. find sait chercher les fichiers qui portent ce bit.

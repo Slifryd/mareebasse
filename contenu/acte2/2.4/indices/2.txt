@@ -1,0 +1,5 @@
+    chmod 500 rep        octal : r=4, w=2, x=1 ; un chiffre pour le
+                         propriétaire, un pour le groupe, un pour les autres
+    chmod u+x rep        symbolique : u g o a, puis + - =, puis r w x
+    chmod u+r,g-w f      plusieurs changements, séparés par des virgules
+    ls -ld rep           droits du répertoire lui-même

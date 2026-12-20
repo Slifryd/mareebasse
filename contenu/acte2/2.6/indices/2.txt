@@ -1,0 +1,8 @@
+    sudo adduser <compte>            crée un compte (questions à l'écran)
+    sudo addgroup <groupe>           crée un groupe
+    sudo passwd <compte>             fixe son mot de passe
+    sudo gpasswd -a <compte> <groupe>    ajoute un membre
+    sudo gpasswd -A <compte> <groupe>    le nomme administrateur du groupe
+    sudo deluser <compte> ;  sudo delgroup <groupe>
+    su <compte>                      devient ce compte (son mot de passe)
+    newgrp <groupe>                  shell avec ce groupe pour groupe principal

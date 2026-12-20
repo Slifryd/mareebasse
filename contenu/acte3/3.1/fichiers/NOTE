@@ -1,0 +1,33 @@
+QUI EST ENCORE LÀ ? — note de la permanence de nuit
+
+Un programme rangé sur le disque ne fait rien. Quand on le lance, il
+devient un PROCESSUS : il a un numéro (le PID), un propriétaire, un père
+(le processus qui l'a lancé, dont le numéro est le PPID) et un état.
+Le système en fait tourner des dizaines « en même temps » : en réalité il
+donne le processeur à chacun pendant un court instant, à tour de rôle.
+
+QUI EST CONNECTÉ ?      who     w     users
+LA MACHINE VA-T-ELLE BIEN ?   uptime (charge)   free -h (mémoire)
+                              top (tableau vivant ; q pour quitter)
+
+LES PROCESSUS
+    ps                 les tiens, dans ce terminal
+    ps -ef             tous, avec propriétaire, PID, PPID
+    ps -el             tous, format long : colonne S = état
+    ps -u <compte>     ceux d'un compte
+    ps -o <colonnes>   colonnes au choix : pid,ppid,user,stat,ni,comm,args
+    pstree -p          l'arbre généalogique, avec les PID
+    pidof <nom>        le PID d'un programme
+
+LES ÉTATS (colonne S ou STAT)
+    R  en cours ou prêt        S  endormi, attend un événement
+    T  stoppé                  Z  zombi : terminé, mais son père n'a pas
+                                  encore pris acte de sa mort
+
+TON EXERCICE — la balise s'écrit MB-3.1-xxxyyy
+  1. Un processus s'appelle  rejeu . Trouve son père. Le nom de ce père
+     se termine par trois caractères : ce sont xxx.
+     (Note au passage à quel compte ils appartiennent.)
+  2. Un processus est à l'état zombi. Trouve son père et regarde la ligne
+     de commande complète de celui-ci : elle contient  --canal=yyy .
+  Attention aux leurres : plusieurs pères se ressemblent.

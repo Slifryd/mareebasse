@@ -1,0 +1,4 @@
+Regarde les droits avec ls -l (et ls -ld pour un répertoire). Sur un
+répertoire, r permet de lister les noms, x permet d'y entrer et d'atteindre
+ce qu'il contient, w permet d'y créer ou supprimer. Avec x mais sans r, on
+atteint un fichier à condition de connaître son nom.

@@ -1,0 +1,4 @@
+Les archives de la permanence, dans ~/portes, sont derrière trois portes
+aux droits déréglés. Tout t'appartient : tu peux donc changer les droits,
+mais n'accorde à chaque fois que celui qui manque. Chaque porte franchie
+donne un morceau de la balise. Commence par ~/portes/LISEZ-MOI.

@@ -1,0 +1,35 @@
+GELER LA SCÈNE — note de la permanence de nuit
+
+PREMIER PLAN, ARRIÈRE-PLAN
+    commande            au premier plan : le shell attend qu'elle finisse
+    commande &          en arrière-plan : le shell te rend la main
+    Ctrl+C              interrompt la commande du premier plan
+    Ctrl+Z              la suspend (elle reste en mémoire, à l'arrêt)
+    jobs                liste tes tâches, numérotées [1], [2]...
+    bg %1               relance la tâche 1 en arrière-plan
+    fg %1               la ramène au premier plan
+
+LES SIGNAUX
+  Un signal est un message envoyé à un processus. kill en envoie :
+    kill -l                 la liste (TERM, KILL, STOP, CONT, USR1...)
+    kill <PID>              signal TERM : « termine-toi proprement »
+    kill -9 <PID>           signal KILL : sans discussion
+    kill -STOP <PID>        fige ;   kill -CONT <PID>   reprend
+    kill -<n> %1            on peut désigner une tâche par %numéro
+  Tu ne peux signaler que TES processus.
+
+LA GENTILLESSE
+  Chaque processus a une « gentillesse » de -20 (prioritaire) à +19 (très
+  poli, passe après tout le monde). Un simple mortel ne peut qu'augmenter
+  la sienne.
+    nice -n 10 commande     lance avec une gentillesse de 10
+    renice 10 -p <PID>      modifie un processus en cours
+    ps -o pid,ni,comm       la colonne NI l'affiche
+
+TON EXERCICE — la balise s'écrit MB-3.2-aabbcc
+  sonde_a  ne livre aa qu'après avoir été suspendue puis reprise.
+  sonde_b  attend un signal précis : celui qui porte le numéro @SIGNAL@
+           dans la liste de kill. Un autre signal la contrarie.
+  sonde_c  ne parle que si sa gentillesse vaut au moins 10.
+  Lance-les depuis ce dossier (./sonde_a). Elles tournent jusqu'à ce que
+  tu les termines : pense à faire le ménage (jobs, kill).

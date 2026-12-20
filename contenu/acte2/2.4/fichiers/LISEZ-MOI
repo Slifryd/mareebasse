@@ -1,0 +1,30 @@
+PORTES CLOSES — note pour qui reprendra mon quart
+
+Chaque fichier a un propriétaire, un groupe, et trois jeux de droits :
+pour le propriétaire (u), pour le groupe (g), pour les autres (o).
+    -rw-r-----  1 quart cellule ...   rapport.txt
+     \_/\_/\_/
+      u  g  o
+
+SUR UN FICHIER              SUR UN RÉPERTOIRE
+  r  lire le contenu          r  lister les noms qu'il contient (ls)
+  w  modifier le contenu      w  y créer, renommer, supprimer (touch, rm)
+  x  l'exécuter               x  le traverser (cd), atteindre son contenu
+
+CHANGER LES DROITS : chmod (réservé au propriétaire, et à root)
+  En octal : r vaut 4, w vaut 2, x vaut 1 ; on additionne, un chiffre par jeu.
+      rwx rw- r--   =   7 6 4          chmod 764 fichier
+  En symbolique : qui (u g o a), quoi (+ - =), lesquels (r w x).
+      chmod u+x fichier      chmod g-w,o=r fichier
+
+TON EXERCICE — la balise s'écrit MB-2.4- suivi de six caractères.
+  PORTE 1  (porte_1)  Aucun droit. Donne-toi, EN OCTAL, juste de quoi la
+           lister et la traverser. Elle contient les deux premiers
+           caractères et la suite des instructions.
+  PORTE 2  (porte_2)  Ne touche pas à ses droits : la porte 1 t'aura dit
+           comment t'en servir telle qu'elle est.
+  PORTE 3  (porte_3)  Corrige-la EN SYMBOLIQUE, en n'ajoutant qu'un droit.
+
+Vérifie l'effet de chaque chmod avec  ls -ld .
+
+                                                            — Solenn K.

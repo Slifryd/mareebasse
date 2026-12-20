@@ -1,0 +1,4 @@
+La cellule d'intervention arrive et il lui faut un espace de travail dans
+/srv/cellule : un compte pour l'enquêteur, un groupe, et trois répertoires
+aux règles d'accès différentes. Le cahier des charges est dans
+~/cellule/CAHIER_DES_CHARGES. sudo t'est ouvert pour la gestion des comptes.

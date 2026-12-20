@@ -1,0 +1,3 @@
+Une commande lancée avec & tourne en arrière-plan et te rend la main.
+Ctrl+Z suspend celle qui est au premier plan. jobs liste tes tâches. kill
+n'est pas fait que pour tuer : il envoie un signal, n'importe lequel.

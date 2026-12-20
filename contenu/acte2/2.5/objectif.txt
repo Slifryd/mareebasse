@@ -1,0 +1,4 @@
+Dans ~/paradoxe, un pli t'appartient, ton groupe a le droit de le lire, et
+pourtant « cat » te le refuse. Comprends pourquoi, puis règle les cinq
+points de la note ~/paradoxe/NOTE : droits par défaut, groupes, cession
+d'un fichier, journal à vider.

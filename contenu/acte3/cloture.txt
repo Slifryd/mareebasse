@@ -1,0 +1,6 @@
+Le tableau se précise : un processus « rejeu » tournait pour le compte du
+prestataire, son historique montre une connexion le soir du 14, et quelqu'un
+avait piégé le compte de la veille pour qu'elle ne voie rien.
+
+Fin de l'acte 3. Il reste à PROUVER que des mesures ont été rejouées : le
+compte « analyste » a accès au grand journal de télémétrie.

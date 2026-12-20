@@ -1,0 +1,3 @@
+Dans /etc/passwd, chaque ligne est un compte et le troisième champ est son
+numéro, l'UID. L'administrateur n'est pas celui qui s'appelle root : c'est
+celui dont l'UID vaut 0. Rien n'interdit que deux lignes portent cet UID.

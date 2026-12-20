@@ -1,0 +1,42 @@
+LE PARADOXE DU PROPRIÉTAIRE — note pour qui reprendra mon quart
+
+COMMENT LE SYSTÈME DÉCIDE
+  Quand un programme demande l'accès à un fichier, le noyau compare
+  l'identité du programme (ton UID, tes groupes) à celle du fichier :
+    1. UID 0 ?                      accès total, on ne regarde rien d'autre.
+    2. Sinon, es-tu le propriétaire ?  on applique les droits « u ». Fin.
+    3. Sinon, es-tu dans le groupe ?   on applique les droits « g ». Fin.
+    4. Sinon,                          on applique les droits « o ».
+  On s'arrête à la PREMIÈRE ligne qui correspond. Regarde pli.txt avec
+  ls -l, essaie de le lire, et tu auras compris le titre de cette note.
+
+LES DROITS PAR DÉFAUT : umask
+  Un fichier neuf naît avec 666 (rw-rw-rw-), un répertoire avec 777, MOINS
+  ce que retire le masque. Avec umask 022 : fichiers 644, répertoires 755.
+  « umask » seul affiche le masque ; il ne vaut que pour le shell en cours.
+
+PROPRIÉTAIRE ET GROUPE
+    chgrp groupe fichier    change le groupe (tu dois en être membre)
+    newgrp groupe           ouvre un shell où ce groupe devient ton groupe
+                            principal ; exit pour en sortir
+    chown compte fichier    change le propriétaire : réservé à root. Ici,
+                            sudo te l'accorde pour un seul fichier.
+
+À FAIRE, dans ce dossier
+  1. pli.txt : rends-le lisible par toi en n'ajoutant QUE ce droit-là.
+     Le groupe doit garder sa lecture, les autres ne rien avoir.
+  2. Dans un sous-dossier  masques  (à créer) :
+       - avec le masque 027, crée le fichier  fiche_a  et le répertoire  rep_a ;
+       - avec le masque 077, crée le fichier  fiche_b ;
+       - écris dans  reponse.txt  le masque qui donne rw-rw---- aux
+         nouveaux fichiers et rwxrwx--- aux nouveaux répertoires.
+  3. note_cellule.txt : donne-la au groupe  cellule , avec lecture et
+     écriture pour toi et pour le groupe, rien pour les autres.
+  4. piece_a_ceder.txt : cède-la au compte  veille  (sudo chown).
+     Remarque ce que tu peux encore en faire ensuite, et pourquoi.
+  5. /srv/observatoire/scelle/journal.log t'appartient, mais son dossier
+     non : impossible de le supprimer. Il doit pourtant être vidé.
+
+Quand tout est fait :  verifier_etape
+
+                                                            — Solenn K.

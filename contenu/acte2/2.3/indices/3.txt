@@ -1,0 +1,5 @@
+Exemple avec une autre commande bavarde :
+    ls -R /etc > trouve.txt 2> refus.txt
+    less refus.txt
+    echo "bonjour" > mot.txt ; wc < mot.txt
+Et pour lire la fin d'une longue sortie :  commande | less  puis la touche G.

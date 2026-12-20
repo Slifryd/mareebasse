@@ -1,0 +1,5 @@
+Exemple : pour savoir qui a lancé le processus cron,
+    pidof cron                 donne par exemple 412
+    ps -o ppid= -p 412         donne le PID de son père, par exemple 1
+    ps -o comm= -p 1           donne le nom du père
+Un zombi apparaît avec l'état Z et la mention <defunct>.

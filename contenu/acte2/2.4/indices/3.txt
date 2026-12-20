@@ -1,0 +1,5 @@
+Exemples voisins :
+    chmod 400 secret.txt       lecture seule pour moi, rien pour les autres
+    chmod u+x outil.sh ; ./outil.sh
+    cat coffre/cle.txt         marche si coffre a x pour moi, même sans r,
+                               pourvu que je connaisse le nom « cle.txt »

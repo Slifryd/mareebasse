@@ -1,0 +1,4 @@
+Le rapport d'incident de Solenn, dans ~/rapport, a été abîmé : lignes en
+double, fautes, un paragraphe manquant, la signature au mauvais endroit.
+Remets-le en état avec vi, enregistres-en une copie avec emacs et ajoute une
+annotation avec nano. La marche à suivre est dans ~/rapport/A_FAIRE.

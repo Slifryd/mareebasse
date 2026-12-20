@@ -1,0 +1,4 @@
+Procède dans l'ordre du cahier des charges : les comptes et le groupe
+d'abord, les répertoires ensuite. Un compte qui vient d'être ajouté à un
+groupe ne le « voit » que dans une nouvelle session : newgrp ou su
+permettent de l'obtenir sans se déconnecter. Vérifie avec id.

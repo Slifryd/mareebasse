@@ -1,0 +1,6 @@
+#!/bin/bash
+# Sonde @NOM@ de la permanence. Le fragment est brouillé : pour l'obtenir,
+# il faut remplir la condition, pas lire ce fichier.
+fragment() { echo '@BROUILLE@' | base64 -d | rev; }
+echo "sonde_@NOM@ (PID $$) : en écoute."
+@CORPS@

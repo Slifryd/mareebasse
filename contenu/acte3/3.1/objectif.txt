@@ -1,0 +1,3 @@
+Des processus tournent encore sur la copie du serveur. L'un d'eux s'appelle
+« rejeu » ; un autre est mort sans que son père s'en soit aperçu. La note
+~/processus/NOTE dit quoi relever sur chacun pour former la balise.

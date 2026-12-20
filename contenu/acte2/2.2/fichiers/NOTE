@@ -1,0 +1,32 @@
+QUI ES-TU ? — note pour qui reprendra mon quart
+
+Pour le système, tu n'es pas un nom : tu es un numéro, l'UID. Tu
+appartiens à un groupe principal (un numéro aussi, le GID) et, souvent, à
+des groupes secondaires. La commande id te le dit :
+    id            pour toi            id skerbrat     pour un autre compte
+
+LE FICHIER DES COMPTES : /etc/passwd
+  Une ligne par compte, sept champs séparés par des deux-points :
+    nom : mot de passe : UID : GID : commentaire : répertoire : commande
+  - le mot de passe n'y est plus (un x le remplace, le vrai est ailleurs) ;
+  - le commentaire, dit champ GECOS, contient le nom complet, parfois plus ;
+  - la commande est le programme lancé à la connexion, en général un shell.
+  Le compte dont l'UID vaut 0 est le super-utilisateur, quel que soit son nom.
+
+LE FICHIER DES GROUPES : /etc/group
+  Une ligne par groupe, quatre champs :
+    nom : mot de passe : GID : membres séparés par des virgules
+  Le groupe principal d'un compte est celui dont le GID figure dans sa
+  ligne de /etc/passwd ; il n'apparaît pas forcément dans la liste des membres.
+
+Tout cela est décrit dans  man 5 passwd  et  man 5 group .
+
+TON EXERCICE
+  La balise s'écrit  MB-2.2-  suivi de six caractères.
+  1. Deux comptes ont l'UID 0. L'un est root. Le champ commentaire de
+     l'AUTRE contient une référence de trois caractères : c'est le début.
+  2. Plusieurs groupes s'appellent acces-xxx. Un seul a pour membres,
+     à la fois, cet autre compte d'UID 0 et le compte du prestataire,
+     ltm. Les trois caractères de son nom sont la fin.
+
+                                                            — Solenn K.

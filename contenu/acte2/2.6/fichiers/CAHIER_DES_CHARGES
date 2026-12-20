@@ -1,0 +1,44 @@
+CELLULE DE CRISE — cahier des charges de l'espace de travail
+
+CHANGER D'IDENTITÉ
+    su <compte>         « switch user » : tu deviens ce compte, si tu connais
+                        SON mot de passe. su seul vise root.
+    sudo <commande>     exécute UNE commande en tant que root, après t'avoir
+                        demandé TON mot de passe. Il faut y être autorisé :
+                        ici, tu l'es pour la gestion des comptes, pas plus.
+    L'invite se termine par # quand on est root, par $ sinon.
+
+GÉRER COMPTES ET GROUPES (commandes Debian, toutes avec sudo)
+    adduser <compte>              crée le compte et son répertoire personnel
+    addgroup <groupe>             crée le groupe
+    passwd <compte>               fixe le mot de passe d'un compte
+    adduser <compte> <groupe>     ajoute un compte existant à un groupe
+    gpasswd -a <compte> <groupe>  idem
+    gpasswd -A <compte> <groupe>  nomme <compte> administrateur du groupe :
+                                  il pourra y ajouter des membres lui-même
+    deluser <compte>  /  delgroup <groupe>     suppriment
+  Ces commandes ne font qu'écrire dans /etc/passwd, /etc/group et leurs
+  fichiers associés : va voir les lignes ajoutées.
+
+À METTRE EN PLACE
+  1. Un compte  enqueteur , avec un mot de passe de ton choix.
+  2. Un groupe  crise , dont  quart  et  enqueteur  sont membres, et dont
+     enqueteur  est administrateur.
+  3. Le ménage : un vieux compte  fantome  et son groupe  fantomes  traînent
+     encore. Supprime-les (l'ordre a son importance : essaie les deux).
+  4. Dans /srv/cellule (qui t'appartient), trois répertoires :
+     a.  public   Tout le monde peut y lire, y entrer et y déposer.
+     b.  groupe   Réservé au groupe crise : ses membres peuvent tout y
+                  faire, les autres ne peuvent ni lister ni entrer.
+                  (Pour donner un fichier à un groupe, tu dois « porter »
+                  ce groupe : id te dit si c'est le cas, newgrp y remédie.)
+     c.  prive    Pour UN seul collègue, sans créer de groupe : les autres
+                  comptes ne doivent pas pouvoir lister son contenu, mais
+                  celui à qui tu donnes le nom exact d'un fichier doit
+                  pouvoir le lire. Places-y au moins un fichier.
+  5. Essaie ton travail de l'intérieur :  su enqueteur , puis  id , puis
+     une visite des trois répertoires.
+
+Quand tout est fait, reviens sous quart :  verifier_etape
+
+                                                            — La permanence

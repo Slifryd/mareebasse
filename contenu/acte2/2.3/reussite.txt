@@ -1,0 +1,1 @@
+Trois canaux, trois numéros : 0, 1, 2. Tout le reste du shell en découle.

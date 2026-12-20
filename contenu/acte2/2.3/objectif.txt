@@ -1,0 +1,4 @@
+La commande « diagnostic » interroge tous les capteurs et noie l'écran sous
+deux mille lignes. Elle parle sur deux canaux à la fois, et obéit à un ordre
+qu'on lui donne sur un troisième. La balise est coupée en deux : une moitié
+par canal de sortie. La note ~/flux/NOTE explique comment les séparer.

@@ -1,0 +1,6 @@
+Exemple : la ligne
+    www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+décrit le compte www-data, d'UID 33, de groupe principal 33, dont le
+commentaire est « www-data ». Et dans /etc/group, la ligne
+    audio:x:29:pulse,alice
+dit que pulse et alice sont membres du groupe audio.

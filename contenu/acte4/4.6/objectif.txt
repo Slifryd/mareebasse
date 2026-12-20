@@ -1,0 +1,4 @@
+Les relevés bruts de la nuit, dans /srv/observatoire/brut, te sont interdits
+de lecture. Un programme écrit par Solenn sait pourtant les lire, quel que
+soit celui qui le lance. Trouve-le, verse la pièce au dépôt de la cellule,
+et protège ce dépôt comme le demande ~/passe-droit/NOTE.

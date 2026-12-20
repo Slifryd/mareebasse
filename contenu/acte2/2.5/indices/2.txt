@@ -1,0 +1,6 @@
+    umask              affiche le masque ;  umask 027  le change
+                       fichiers : 666 moins le masque ; répertoires : 777
+    chgrp groupe f     change le groupe (il faut en être membre)
+    newgrp groupe      ouvre un shell dont le groupe principal est celui-là
+    sudo chown compte f    cède un fichier (seul root peut le faire)
+    > fichier          vide un fichier sans le supprimer

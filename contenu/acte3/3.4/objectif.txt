@@ -1,0 +1,4 @@
+Quatre pièces abîmées attendent dans /srv/observatoire/pieces : un document
+découpé en morceaux, deux tableaux à rapprocher, une configuration modifiée
+en douce, et une note de Solenn écrite à l'envers, chiffrée, passée par un
+poste Windows. Chacune livre un bout de la balise : voir ~/pieces/NOTE.

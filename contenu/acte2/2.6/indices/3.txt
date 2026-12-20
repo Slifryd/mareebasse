@@ -1,0 +1,4 @@
+Pour le répertoire réservé à UN collègue sans passer par un groupe : pense
+à la porte 2 du niveau 2.4. Un répertoire que les autres peuvent traverser
+mais pas lister ne livre son contenu qu'à celui qui connaît le nom exact
+du fichier. Exemple :  chmod 711 coin ;  chmod 644 coin/nom-connu-de-lui-seul

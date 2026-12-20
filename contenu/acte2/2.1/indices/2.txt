@@ -1,0 +1,10 @@
+Dans vi, en mode commande :
+    /mot  puis  n      chercher, occurrence suivante
+    x                  supprimer le caractère sous le curseur
+    i  ...  Échap      insérer du texte, puis revenir au mode commande
+    dd                 supprimer (couper) la ligne ;  p  la coller dessous
+    G                  aller à la dernière ligne
+    :r fichier         insérer un fichier sous la ligne du curseur
+    :w   :q   :wq      enregistrer, quitter, les deux
+emacs :  C-x C-w  enregistrer sous un autre nom ;  C-x C-c  quitter.
+nano :   Ctrl+O  enregistrer ;  Ctrl+X  quitter.

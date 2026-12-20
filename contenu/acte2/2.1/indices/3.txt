@@ -1,0 +1,5 @@
+Déplacer une ligne à la fin avec vi : place le curseur dessus, tape  dd ,
+puis  G  pour aller à la dernière ligne, puis  p  pour coller dessous.
+Corriger « tempette » : tape  /tempette  et Entrée, amène le curseur sur le
+premier t en trop, tape  x , puis  n  pour la faute suivante.
+verifier_etape te dit à chaque fois ce qui reste à corriger.

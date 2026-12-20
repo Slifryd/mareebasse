@@ -1,0 +1,31 @@
+RAPPORT D'INCIDENT — serveur semaphore
+Nuit du 14 au 15 novembre 2026
+
+Rédactrice : S. Kerbrat, administratrice système
+
+1. Constat
+#DOUBLE Depuis 18 h 40, les mesures du marégraphe MG-0412-NO sont identiques,
+à la minute près, à celles du 31 octobre. Deux autres capteurs du même
+prestataire présentent la même anomalie. Une mer ne se répète jamais ainsi,
+et encore moins à l'approche d'une tempête.
+
+2. Conséquence
+#DOUBLE Le modèle de surcote reçoit des hauteurs d'eau fausses. Tant que la
+tempête n'est pas là, l'écart reste invisible. Quand la tempête arrivera,
+la prévision publiée sera trop basse.
+
+#PARA-DEBUT
+3. Accès
+À 21 h 30, mon compte a perdu ses droits d'administration. Je n'ai rien
+demandé de tel. En relisant le fichier des comptes, j'ai trouvé une ligne
+que je n'ai pas écrite.
+#PARA-FIN
+
+4. Décision
+#DOUBLE Je copie les mesures brutes hors du serveur avant que la tempête ne
+coupe tout. Si la prévision de cette nuit est fausse, ce rapport dira
+pourquoi.
+
+Je ne suis plus la seule à pouvoir tout faire sur cette machine.
+
+#SIGNATURE Fait à Port-Brévelle, dans la nuit du 14 au 15 novembre 2026.

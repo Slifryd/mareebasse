@@ -1,0 +1,6 @@
+Exemple avec la commande sleep :
+    sleep 300 &          affiche [1] 4242
+    kill -STOP %1 ; jobs      la tâche est « Stoppé »
+    kill -CONT %1 ; jobs      elle tourne de nouveau
+    renice 5 -p 4242 ; ps -o pid,ni,comm -p 4242
+    kill %1              la termine (signal TERM par défaut)

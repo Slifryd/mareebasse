@@ -1,0 +1,3 @@
+ps liste les processus ; par défaut seulement les tiens, dans ce terminal.
+Il faut lui demander tous ceux du système, avec leur propriétaire, leur
+numéro (PID) et celui de leur père (PPID). pstree les dessine en arbre.

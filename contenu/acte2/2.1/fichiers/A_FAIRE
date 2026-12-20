@@ -1,0 +1,46 @@
+LE RAPPORT INACHEVÉ — note pour qui reprendra mon quart
+
+Mon rapport d'incident est dans ce dossier : rapport_incident.txt. Je l'ai
+tapé trop vite et l'éditeur m'a joué des tours. Répare-le avec vi : c'est
+l'éditeur qu'on trouve sur TOUTES les machines Unix, même en panne, même à
+trois heures du matin. Autant l'apprendre un jour calme.
+
+VI EN DEUX MINUTES
+  vi fichier        ouvre le fichier. Tu es en MODE COMMANDE : les touches
+                    sont des ordres, elles n'écrivent rien.
+  i  a  o           passent en MODE ÉDITION (insérer ici, après, sur une
+                    nouvelle ligne). Échap revient au mode commande.
+  En mode commande :
+      /mot          cherche « mot » ;  n  va à l'occurrence suivante
+      x             supprime le caractère sous le curseur
+      dd            supprime (coupe) la ligne courante
+      yy            copie la ligne courante ;  3yy  en copie trois
+      p             colle sous la ligne courante
+      G             va à la dernière ligne ;  1G  à la première
+      :r fichier    insère le contenu d'un fichier sous la ligne courante
+      :w            enregistre         :q    quitte
+      :wq           les deux           :q!   quitte SANS enregistrer
+  Pour s'entraîner sans risque : la commande  vimtutor .
+
+CE QU'IL FAUT RÉPARER (avec vi)
+  1. Trois lignes ont été tapées deux fois de suite. Supprime les doublons.
+  2. « tempête » est écrit « tempette » à chaque fois (quatre fautes). Corrige.
+  3. Le paragraphe 3 manque. Il est dans paragraphe_manquant.txt : insère-le
+     à l'endroit signalé par une ligne entre crochets, puis supprime cette
+     ligne-repère. Garde une ligne vide avant et après le paragraphe.
+  4. La signature (« Fait à Port-Brévelle... ») s'est retrouvée en première
+     ligne. Elle doit être la dernière.
+
+PUIS, AVEC LES DEUX AUTRES ÉDITEURS
+  5. emacs : ouvre le rapport réparé (emacs rapport_incident.txt) et
+     enregistre-le sous le nom  rapport_final.txt  avec  Ctrl+X Ctrl+W .
+     On quitte emacs avec  Ctrl+X Ctrl+C ; on annule une commande en cours
+     avec  Ctrl+G . Son tutoriel s'ouvre avec  Ctrl+H  puis  t .
+  6. nano : ouvre  annotations.txt  et ajoute à la fin une dernière ligne
+     contenant exactement :  Relu par quart
+     nano affiche ses raccourcis en bas de l'écran (^O enregistrer, ^X quitter).
+
+Quand tout est fait :  verifier_etape
+(Tu peux le lancer en cours de route : il dit ce qui reste à faire.)
+
+                                                            — Solenn K.

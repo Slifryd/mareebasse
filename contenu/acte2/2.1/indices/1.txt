@@ -1,0 +1,4 @@
+vi a deux modes. En mode commande (celui du démarrage), les touches sont des
+ordres : chercher, supprimer une ligne, coller. En mode édition, elles
+écrivent du texte. Échap ramène toujours au mode commande. Si tu es perdu :
+Échap, puis  :q!  pour sortir sans rien enregistrer, et recommence.

@@ -1,0 +1,4 @@
+Exemples : /usr/bin/passwd est suid root, ce qui lui permet de modifier le
+fichier des mots de passe ; /tmp a le sticky bit (drwxrwxrwt).
+    ls -l /usr/bin/passwd ; ls -ld /tmp
+Pour verser la sortie d'un programme dans un fichier :  programme arg > fichier

@@ -1,0 +1,6 @@
+    ps -ef              tous les processus : UID, PID, PPID, commande
+    ps -el              format long : la colonne S donne l'état (Z = zombi)
+    ps -u ltm           les processus d'un utilisateur
+    ps -o pid,ppid,stat,comm,args -p <PID>     colonnes au choix
+    pstree -p           l'arbre, avec les PID ;  pstree -p <PID>  un sous-arbre
+    pidof <nom>         le PID d'un programme

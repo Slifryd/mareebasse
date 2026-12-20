@@ -1,0 +1,9 @@
+    cat morceau_* > entier        recolle (le joker les donne dans l'ordre)
+    join -t: a b                  rapproche deux fichiers triés sur leur 1er champ
+    paste -d: a b                 colle les lignes de même rang côte à côte
+    diff ancien nouveau           lignes « < » : l'ancien ; « > » : le nouveau
+    patch fichier rustine         applique un diff à un fichier
+    cat -A f                      montre les caractères invisibles (^M = \r)
+    tr -d '\r' < f                supprime les \r (ou : dos2unix f)
+    tr 'A-Za-z' 'N-ZA-Mn-za-m'    décalage de 13 lettres
+    rev f       tac f             retourne chaque ligne / l'ordre des lignes

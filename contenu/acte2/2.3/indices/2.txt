@@ -1,0 +1,7 @@
+    commande > fichier       la sortie standard va dans le fichier (écrasé)
+    commande >> fichier      idem, ajouté à la fin
+    commande 2> fichier      la sortie d'erreur va dans le fichier
+    commande 2> /dev/null    la sortie d'erreur est jetée
+    commande < fichier       l'entrée standard vient du fichier
+    commande 2>&1            la sortie d'erreur rejoint la sortie standard
+    cmd1 | cmd2              la sortie de cmd1 devient l'entrée de cmd2

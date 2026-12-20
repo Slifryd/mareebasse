@@ -1,0 +1,4 @@
+Un courriel du directeur t'attend dans /var/mail/quart : selon lui, Solenn
+était la seule administratrice. Les fichiers /etc/passwd et /etc/group
+disent qui existe sur la machine et qui appartient à quoi. La note
+~/identites/NOTE explique comment les lire et où se cache la balise.

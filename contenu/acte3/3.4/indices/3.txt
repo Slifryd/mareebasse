@@ -1,0 +1,5 @@
+Exemples voisins :
+    echo "ruojnoB" | rev                              donne Bonjour
+    echo "Obawbhe" | tr 'A-Za-z' 'N-ZA-Mn-za-m'       donne Bonjour
+    sort -t: -k1 villes > v ; sort -t: -k1 notes > n ; join -t: v n
+    basename /srv/pieces/a.txt   donne a.txt ; dirname donne /srv/pieces

@@ -1,0 +1,6 @@
+Exemples voisins :
+    umask 022 ; touch a ; mkdir b ; ls -ld a b     donne rw-r--r-- et rwxr-xr-x
+    chmod g+w,o-r liste.txt
+    chgrp cellule liste.txt
+Pour le masque qui donne rw-rw---- aux fichiers : quels droits faut-il
+retirer à 666 ? Aucun au propriétaire, aucun au groupe, tous aux autres.

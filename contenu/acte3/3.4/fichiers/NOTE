@@ -1,0 +1,38 @@
+RECOLLER LES MORCEAUX — note de la permanence de nuit
+
+Les pièces sont dans /srv/observatoire/pieces. Travaille ici, dans ton
+dossier, en redirigeant tes résultats dans des fichiers à toi.
+
+ASSEMBLER ET DÉCOUPER
+    cat a b c            met bout à bout
+    split -l 100 f       découpe f en morceaux de 100 lignes (xaa, xab...)
+    paste -d: a b        colle la ligne 1 de a à la ligne 1 de b, etc.
+    join -t: a b         rapproche les lignes qui ont le même premier champ
+                         (les deux fichiers doivent être triés sur ce champ)
+COMPARER
+    diff f1 f2           ce qu'il faut changer dans f1 pour obtenir f2
+    diff f1 f2 > rustine ; patch f1 rustine     f1 devient identique à f2
+    patch -R f2 rustine  l'inverse : f2 redevient f1
+TRANSCODER
+    tr 'a-z' 'A-Z'       remplace chaque caractère par son correspondant
+    tr -d ' '            supprime ;  tr -s ' '  réduit les répétitions
+    cat -A f             montre les fins de ligne ($) et les \r de Windows (^M)
+    dos2unix f           retire les \r
+RETOURNER
+    rev                  renverse chaque ligne      tac   renverse l'ordre des lignes
+NOMS
+    basename /a/b/c.txt  donne c.txt      dirname /a/b/c.txt   donne /a/b
+
+TON EXERCICE — la balise s'écrit MB-3.4-aabbcd
+  aa  Le document a été découpé en morceaux (morceau_aa, morceau_ab...).
+      Recolle-les : sa dernière ligne donne aa.
+  bb  stations.txt (code:nom) et mesures.txt (code:hauteur:contrôle) parlent
+      des mêmes capteurs. bb est le contrôle de la station « Phare de
+      Roc'h Gwenn ». Rapproche les deux fichiers plutôt que de chercher à l'œil.
+  c   semaphore.conf.origine et semaphore.conf diffèrent d'une seule ligne.
+      c est la valeur que cette ligne avait À L'ORIGINE.
+      (Entraîne-toi : fabrique la rustine, et rends à une copie de
+      semaphore.conf son état d'origine avec patch.)
+  d   note_solenn.txt : chaque ligne est écrite à l'envers, les lettres
+      sont décalées de 13 rangs, et le fichier vient d'un poste Windows.
+      Remets-la d'aplomb : elle donne d.

@@ -1,0 +1,2 @@
+Deux comptes d'UID 0 : root, et « maree ». Le second n'a rien à faire là, et
+il partage un groupe avec le compte du prestataire.

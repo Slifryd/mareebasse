@@ -1,0 +1,5 @@
+/etc/passwd :  nom:motdepasse:UID:GID:commentaire:répertoire:shell
+/etc/group  :  nom:motdepasse:GID:membre1,membre2,...
+    less /etc/passwd     puis  /:0:  pour chercher un champ qui vaut 0
+    man 5 passwd         décrit chaque champ
+    id <compte>          résume UID, groupe principal et groupes d'un compte
