@@ -1,5 +1,0 @@
-Découpe le travail en fonctions : nb_lignes <fichier>, nb_champs <fichier>
-<séparateur> (nombre de champs de la première ligne), nieme_ligne <fichier>
-<n>, nieme_champ <ligne> <n> <séparateur>. Pour compter les champs d'une
-ligne :   echo "$ligne" | awk -F"$sep" '{ print NF }'
-Teste chaque fonction à la main avant d'assembler.

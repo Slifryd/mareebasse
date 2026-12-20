@@ -1,2 +1,0 @@
-releve.sh fonctionne. Lancé sur la clé de Solenn, il rend la vraie hauteur
-d'eau de 23 h 10, la nuit du 14 : 612 centimètres.

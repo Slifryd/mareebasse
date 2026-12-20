@@ -1,4 +1,0 @@
-Dernier outil, le plus précieux : releve.sh, qui extrait d'un fichier à
-colonnes le champ voulu de la ligne voulue. Il se pilote par des options
-(-f, -l, -c, -s, -v) et s'appuie sur ta librairie libtrace.sh.
-Le cahier de recette est ~/outils/RECETTE_6.

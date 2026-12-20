@@ -1,4 +1,0 @@
-Premier outil à réécrire : ~/outils/bonjour_quart.sh, qui salue la relève
-en lisant la configuration de la permanence. Le cahier de recette est dans
-~/outils/RECETTE_1 ; il explique aussi ce qu'est un script et les trois
-façons de le lancer.

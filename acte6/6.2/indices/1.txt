@@ -1,4 +1,0 @@
-Dans un script, $# est le nombre d'arguments, $1 à $9 les neuf premiers,
-"$@" la liste entière. shift les décale d'un cran vers la gauche : après
-« shift », l'ancien $2 est devenu $1. Un script annonce son résultat par
-sa sortie standard et sa réussite par son code de retour (exit).

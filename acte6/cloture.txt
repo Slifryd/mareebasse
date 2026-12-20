@@ -1,6 +1,0 @@
-La boîte à outils est reconstruite. Avec releve.sh, les vraies mesures de la
-nuit du 14 sortent enfin de la clé de Solenn, ligne par ligne, champ par
-champ.
-
-Fin de l'acte 6. Il reste à remettre le serveur en service et à refaire
-tourner le modèle de surcote sur ces vraies mesures : compte « astreinte ».

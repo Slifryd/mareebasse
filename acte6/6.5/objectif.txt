@@ -1,4 +1,0 @@
-Les outils de Solenn partageaient une librairie de fonctions, libtrace.sh :
-messages de journal, mode débogage, petits calculs. Il n'en reste que la
-liste des fonctions, dans ~/outils/RECETTE_5. Réécris-la : les autres
-scripts la chargeront avec « source ».

@@ -1,4 +1,0 @@
-trier_piece.sh classait chaque pièce du dossier selon sa nature : absente,
-lien, répertoire, fichier vide, porteuse d'un bit spécial... et offrait un
-petit menu. À réécrire dans ~/outils d'après RECETTE_3, qui présente les
-tests, les alternatives et le « document en ligne ».

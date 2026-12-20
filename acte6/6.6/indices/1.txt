@@ -1,4 +1,0 @@
-getopts lit les options de la ligne de commande une par une, dans une
-boucle while. Tu lui donnes la liste des lettres admises ; un deux-points
-après une lettre signifie « cette option attend une valeur », que getopts
-range dans OPTARG.

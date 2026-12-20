@@ -1,4 +1,0 @@
-nieme.sh renvoyait le n-ième élément d'une liste de témoins. À réécrire
-dans ~/outils, avec des contrôles d'arguments dignes de ce nom : messages
-sur la sortie d'erreur, codes de retour distincts. Voir ~/outils/RECETTE_2,
-qui montre aussi pourquoi la version laissée par Roussel est dangereuse.

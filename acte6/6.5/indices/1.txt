@@ -1,4 +1,0 @@
-Une fonction est un morceau de script qui porte un nom. Elle reçoit ses
-propres $1, $2... ; elle rend un résultat en l'affichant (on le récupère
-avec $(...)) et un statut avec return. Une librairie est un fichier qui
-ne contient que des fonctions, et qu'on charge avec source.

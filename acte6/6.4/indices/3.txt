@@ -1,9 +1,0 @@
-Exemple voisin : la somme des entiers de 1 à n, avec traces si V vaut 1.
-    n=$1; s=0
-    while [ $n -gt 0 ]; do
-        [ "$V" = "1" ] && echo "j'ajoute $n" 1>&2
-        s=$(expr $s + $n); n=$(expr $n - 1)
-    done
-    echo $s
-Pour tirer entre min et max COMPRIS : la largeur de l'intervalle vaut
-max - min + 1.

@@ -1,4 +1,0 @@
-Un script est un fichier texte contenant des commandes. Sa première ligne
-désigne l'interpréteur ; il lui faut le droit d'exécution pour être lancé
-par son nom. Écris-le avec vi ou nano, essaie-le à la main, puis lance
-verifier_etape.
