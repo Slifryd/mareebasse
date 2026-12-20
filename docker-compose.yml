@@ -7,8 +7,8 @@ services:
     init: true
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${MB_PORT_SSH:-2222}:22"
-      - "127.0.0.1:${MB_PORT_WEB:-7681}:7681"
+      - "${MB_ADRESSE:-127.0.0.1}:${MB_PORT_SSH:-2222}:22"
+      - "${MB_ADRESSE:-127.0.0.1}:${MB_PORT_WEB:-7681}:7681"
     environment:
       MB_GRAINE: "${MB_GRAINE:-}"
     volumes:
