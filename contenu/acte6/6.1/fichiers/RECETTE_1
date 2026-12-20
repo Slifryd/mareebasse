@@ -1,0 +1,39 @@
+BOÎTE À OUTILS — cahier de recette n°1 : bonjour_quart.sh
+
+QU'EST-CE QU'UN SCRIPT ?
+  Un fichier texte qui contient des commandes, exécutées l'une après
+  l'autre. Par convention il porte l'extension de son shell : .sh
+      #! /bin/bash          1re ligne : l'interpréteur à utiliser
+      # ...                 commentaire
+      echo "coucou $1 !"    $1 est le premier argument
+
+TROIS FAÇONS DE LE LANCER
+  bash monscript.sh arg     l'interpréteur lit le fichier (mise au point)
+  ./monscript.sh arg        le fichier est lancé lui-même : il lui faut le
+                            droit d'exécution (chmod +x monscript.sh)
+  monscript.sh arg          sans ./ : possible si son répertoire est dans PATH
+  Dans les trois cas, le script tourne dans un NOUVEAU processus, un shell
+  fils. Vérifie-le : fais-lui afficher $$ (son PID) et compare avec  echo $$ .
+
+VARIABLES ET PROCESSUS FILS
+  Une variable ordinaire reste dans le shell qui l'a créée (par convention,
+  on l'écrit en minuscules). Une variable exportée est transmise aux
+  processus fils (on l'écrit en majuscules) :   export MODE=nuit
+  On peut aussi la donner pour un seul appel :   MODE=nuit ./monscript.sh
+  L'inverse est impossible : un script ne peut pas modifier les variables
+  du shell qui l'a lancé... sauf si on l'exécute DANS ce shell :
+      source fichier        ou, en abrégé :      . fichier
+  C'est ainsi qu'on charge un fichier de configuration.
+
+CE QUE DOIT FAIRE bonjour_quart.sh <nom>
+  1. Charger le fichier ~/outils/config_quart.sh (il définit STATION).
+     Ne recopie pas sa valeur : elle peut changer.
+  2. Afficher exactement, sur une ligne :
+         Bonjour, <nom> ! Station : <STATION>. Mode : <MODE>.
+     où <nom> est le premier argument, et <MODE> la valeur de la variable
+     d'environnement MODE, ou « normal » si elle est vide ou absente.
+  3. Fonctionner quel que soit le répertoire d'où on le lance, et de
+     chacune des trois façons ci-dessus.
+  Le fichier doit commencer par la ligne  #! /bin/bash  et être exécutable.
+
+Quand il est prêt :  verifier_etape

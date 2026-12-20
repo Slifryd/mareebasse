@@ -1,0 +1,3 @@
+Trois petits outils de calcul sont à réécrire dans ~/outils : moyenne.sh,
+decompte.sh et tirage.sh. Ils font travailler les nombres, les boucles et
+le hasard. Le cahier de recette est ~/outils/RECETTE_4.

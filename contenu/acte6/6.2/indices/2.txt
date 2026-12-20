@@ -1,0 +1,6 @@
+    $#   $1 ... $9   ${10}   "$@"   $0   $?   $$
+    shift          décale d'un cran ;  shift 3  de trois
+    ${!n}          la valeur de l'argument dont le numéro est dans n
+    if [ $# -eq 0 ]; then echo "usage : ..." 1>&2; exit 1; fi
+    echo "$1" | grep -Eq '^[1-9][0-9]*$'      vrai si $1 est un entier positif
+    exit 0         fin normale ;  exit 2  fin en erreur, code 2

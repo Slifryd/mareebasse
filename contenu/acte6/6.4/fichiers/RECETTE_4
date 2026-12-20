@@ -1,0 +1,43 @@
+BOÎTE À OUTILS — cahier de recette n°4 : moyenne.sh, decompte.sh, tirage.sh
+
+NOMBRES
+  Comparer :   [ $a -eq $b ]   -ne  -gt  -ge  -lt  -le
+  Calculer :   expr 7 + 2     expr 7 \* 2     expr 7 / 2 (entier)    expr 7 % 2
+               r=$(expr $a + $b)
+  Décimaux :   echo "scale=2; 7 / 2" | bc        affiche 3.50
+
+BOUCLES
+    for x in a b c; do ... ; done          sur une liste de mots
+    for x in "$@"; do ... ; done           sur les arguments
+    for ((i = 1; i <= 10; i++)); do ... ; done
+    while <condition>; do ... ; done       tant que la condition est vraie
+    until <condition>; do ... ; done       jusqu'à ce qu'elle le devienne
+    while : ; do ... ; done                boucle sans fin (en sortir par exit ou break)
+
+HASARD ET TRACES
+  $RANDOM vaut un entier entre 0 et 32767, différent à chaque lecture.
+  Mode verbeux : par convention, si la variable d'environnement V vaut 1,
+  l'outil écrit ce qu'il fait SUR LA SORTIE D'ERREUR, pour ne pas polluer
+  son résultat.     V=1 ./moyenne.sh 3 4 5
+  Mesurer une durée :  time ./decompte.sh 500
+
+À ÉCRIRE dans ~/outils
+
+  moyenne.sh <entier>...
+      Affiche trois lignes :
+          nombre : <combien d'entiers>
+          somme : <leur somme>
+          moyenne : <la moyenne avec deux décimales>      (bc, scale=2)
+      Si V vaut 1, écrit en plus sur la sortie d'erreur une ligne par
+      entier traité. Sinon, rien sur la sortie d'erreur.
+      Sans argument : usage sur la sortie d'erreur, code 1.
+
+  decompte.sh <n>
+      Affiche n, n-1, ..., 1, un nombre par ligne, puis le mot  partez .
+      Avec n = 0, affiche seulement  partez .
+
+  tirage.sh <min> <max>
+      Affiche un entier tiré au hasard entre min et max, bornes COMPRISES.
+      Si min est plus grand que max : message sur la sortie d'erreur, code 2.
+
+Quand ils sont prêts :  verifier_etape

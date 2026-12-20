@@ -1,0 +1,7 @@
+    nom() { commandes; }           définir une fonction (avant de l'utiliser)
+    nom arg1 arg2                  l'appeler ; dedans, $1 vaut arg1
+    local x                        variable propre à la fonction
+    return 1                       statut de la fonction (0 = vrai)
+    r=$(nom 5)                     récupérer ce qu'elle affiche
+    echo "$*" 1>&2                 écrire tous ses arguments sur la sortie d'erreur
+    . "$HOME/outils/libtrace.sh"   charger la librairie

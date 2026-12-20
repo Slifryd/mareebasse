@@ -1,0 +1,8 @@
+    s=$(expr $s + $x)        addition ; aussi - \* / %   (le * doit être protégé)
+    [ $a -gt $b ]            -eq -ne -gt -ge -lt -le : comparaisons de nombres
+    echo "scale=2; 7 / 2" | bc       calcul décimal : 3.50
+    for x in "$@"; do ... done       pour chaque argument
+    for ((i = 1; i <= 5; i++)); do ... done
+    while [ $n -gt 0 ]; do ... done      until [ $n -eq 0 ]; do ... done
+    expr $RANDOM % 6         un entier entre 0 et 5
+    [ "$V" = "1" ] && echo "trace" 1>&2      mode verbeux

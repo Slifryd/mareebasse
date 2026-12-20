@@ -1,0 +1,4 @@
+Une condition, en shell, est une commande dont on regarde le code de
+retour. La commande test, qui s'écrit aussi [ ... ], sait interroger un
+fichier (existe-t-il ? est-ce un répertoire ?) et comparer des chaînes.
+L'ordre des questions compte : la recette le donne.

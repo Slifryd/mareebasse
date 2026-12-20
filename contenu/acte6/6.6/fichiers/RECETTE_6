@@ -1,0 +1,38 @@
+BOÎTE À OUTILS — cahier de recette n°6 : releve.sh
+
+LES OPTIONS : getopts
+    while getopts ":ab:" opt; do
+        case $opt in
+            a)  ... ;;                    option -a, sans valeur
+            b)  valeur=$OPTARG ;;         option -b <valeur>
+            \?) ... ;;                    option inconnue (son nom est dans OPTARG)
+            :)  ... ;;                    valeur manquante (idem)
+        esac
+    done
+  La chaîne ":ab:" déclare les options admises ; le deux-points APRÈS une
+  lettre dit qu'elle attend une valeur ; celui du DÉBUT demande à getopts
+  de te laisser gérer les erreurs toi-même.
+
+DEUX COMMANDES INTERNES À CONNAÎTRE
+    read var         lit une ligne sur l'entrée standard
+    exec commande    remplace le script par la commande : rien de ce qui
+                     suit exec n'est exécuté. Pratique en dernière ligne.
+
+CE QUE DOIT FAIRE releve.sh
+    releve.sh -f <fichier> -l <ligne> -c <colonne> [-s <séparateur>] [-v]
+  Affiche le champ numéro <colonne> de la ligne numéro <ligne> du fichier.
+  Le séparateur vaut « : » par défaut.
+  Avec -v, écrit en plus sur la sortie d'erreur ce qu'il fait (au moins
+  une ligne) ; sans -v, rien sur la sortie d'erreur en cas de succès.
+  Les options peuvent arriver dans n'importe quel ordre.
+
+  Erreurs (message sur la sortie d'erreur, rien sur la sortie standard) :
+    code 1   -f, -l ou -c manque, ou le fichier n'existe pas
+    code 2   le fichier a moins de <ligne> lignes
+    code 3   la ligne a moins de <colonne> champs
+    code 4   option inconnue, ou option sans sa valeur
+
+  Charge ta librairie libtrace.sh et utilise err et debug pour les messages.
+  Essaie-le sur /srv/observatoire/mesures/releves_novembre.csv (séparateur ;).
+
+Quand il est prêt :  verifier_etape

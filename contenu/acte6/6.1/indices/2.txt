@@ -1,0 +1,8 @@
+    #! /bin/bash              première ligne du fichier
+    chmod +x script.sh        le rendre exécutable
+    ./script.sh arg           le lancer ;  bash script.sh arg  marche sans le droit x
+    $1                        premier argument
+    . fichier   ou   source fichier      exécute le fichier DANS le shell courant :
+                              ses variables restent disponibles ensuite
+    ${VAR:-defaut}            la valeur de VAR, ou « defaut » si elle est vide
+    VAR=valeur ./script.sh    passe une variable au script, pour cet appel seulement

@@ -1,0 +1,40 @@
+BOÎTE À OUTILS — cahier de recette n°2 : nieme.sh
+
+LES ARGUMENTS D'UN SCRIPT
+    $0            le nom du script            $#    le nombre d'arguments
+    $1 ... $9     les neuf premiers           ${10} le dixième (accolades !)
+    "$@"          tous, chacun protégé        "$*"  tous, en un seul mot
+    shift [n]     décale les arguments de n crans (1 par défaut) ; $0 ne bouge pas
+    ${!n}         indirection : l'argument dont le numéro est dans la variable n
+    set a b c     redéfinit les arguments : $1 vaut a, $2 vaut b, $3 vaut c
+  Autres variables utiles : $$ (PID du script), $! (PID de la dernière
+  commande lancée en arrière-plan), $? (code de retour de la dernière commande).
+
+LE CODE DE RETOUR
+  Toute commande rend un nombre : 0 si tout s'est bien passé, autre chose
+  sinon. Un script le fixe avec  exit <n> . C'est lui que testent if, && et ||.
+  Les messages d'erreur vont sur la sortie d'erreur :   echo "..." 1>&2
+  Un bon outil vérifie ses arguments avant de travailler, et reste sobre.
+
+MISE EN GARDE : eval
+  eval exécute une chaîne de caractères comme si on l'avait tapée. La
+  version de Roussel, abime/nieme_ltm.sh, s'en sert pour lire l'argument n.
+  Essaie :   abime/nieme_ltm.sh '1}; date; echo ${1' a b c
+  La commande date s'exécute : n'importe quel argument peut injecter du code.
+  N'utilise jamais eval sur une donnée que tu ne maîtrises pas.
+
+CE QUE DOIT FAIRE nieme.sh <n> <élément>...
+  Afficher le n-ième élément de la liste (le 1er élément est celui qui
+  suit n). Exemple :  nieme.sh 2 toto titi tutu   affiche  titi
+  Contrôles, dans cet ordre :
+    - aucun argument : message d'usage sur la sortie d'erreur, code 1 ;
+    - n n'est pas un entier strictement positif : message sur la sortie
+      d'erreur, code 3 ;
+    - la liste compte moins de n éléments : message sur la sortie
+      d'erreur, code 2.
+  En cas d'erreur, rien sur la sortie standard. En cas de succès, rien
+  sur la sortie d'erreur, code 0.
+  Il doit marcher au-delà de neuf éléments, et avec des éléments contenant
+  des espaces.
+
+Quand il est prêt :  verifier_etape

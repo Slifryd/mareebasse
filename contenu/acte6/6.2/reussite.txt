@@ -1,0 +1,2 @@
+Arguments contrôlés, erreurs sur le bon canal, codes de retour parlants :
+c'est ce qui sépare un outil d'un brouillon.
