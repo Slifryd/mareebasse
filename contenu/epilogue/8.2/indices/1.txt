@@ -1,0 +1,5 @@
+Tout a déjà été fait une fois : installer un fichier .deb (7.1), lire une
+page de manuel et reconstruire l'index (1.2), écrire un makefile (7.5),
+lier un programme à une librairie dynamique (7.6). La seule différence :
+la librairie est maintenant dans /usr/lib, plus besoin de -I, de -L ni de
+LD_LIBRARY_PATH.

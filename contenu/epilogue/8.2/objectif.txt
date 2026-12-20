@@ -1,0 +1,4 @@
+La librairie julius est désormais livrée en paquets, avec sa page de
+manuel. Installe-les, trouve dans le manuel le décalage convenu pour les
+passations, compile l'outil de chiffrement contre la librairie du système
+et chiffre les consignes de Solenn. Cahier des charges : ~/passation/CAHIER.

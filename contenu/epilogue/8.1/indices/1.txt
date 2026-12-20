@@ -1,0 +1,4 @@
+Trois temps : sortir le contenu de l'image (comme au niveau 5.3), compter
+les mesures par capteur dans TOUS les fichiers (comme à l'acte 4 et à
+l'acte 5), fabriquer un système de fichiers (comme au niveau 5.4). Relis
+les fiches :  aide disques ,  aide recherche ,  aide filtres ,  aide archives

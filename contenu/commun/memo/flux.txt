@@ -1,0 +1,24 @@
+Flux et redirections
+=====================
+
+Trois canaux par programme :  0 entrée standard   1 sortie standard
+                              2 sortie d'erreur
+
+  cmd > f        canal 1 vers f (créé ou écrasé)
+  cmd >> f       canal 1 ajouté à la fin de f
+  cmd 2> f       canal 2 vers f
+  cmd < f        canal 0 depuis f
+  cmd > f 2>&1   canal 2 au même endroit que le canal 1 (dans cet ordre)
+  cmd 1>&2       canal 1 vers le canal 2
+  cmd &> f       les deux vers f (bash)
+  cmd 2> /dev/null     jeter les erreurs
+
+  cmd1 ; cmd2    l'une après l'autre
+  cmd1 | cmd2    la sortie de cmd1 devient l'entrée de cmd2
+
+  > f            vide f sans le supprimer
+  cmd f > f      PIÈGE : f est vidé avant d'être lu
+
+echo texte       affiche ;  -n sans saut de ligne ;  -e interprète \t \n
+wc f             lignes, mots, octets ;  wc -l  lignes seulement
+Ctrl+D           fin de saisie quand un programme lit le clavier

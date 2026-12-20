@@ -1,0 +1,7 @@
+    sudo dpkg -i <paquet.deb> <autre.deb>      dpkg -L libjulius-dev
+    sudo mandb ; apropos julius ; man 3 julius_decale
+    (sans man :  zcat /usr/share/man/man3/julius_decale.3.gz)
+    gcc -Wall -c src/chiffre.c -o build/chiffre.o
+    gcc build/chiffre.o -ljulius -o bin/chiffre
+    ldd bin/chiffre
+    bin/chiffre <décalage> < consignes.txt > message.chiffre

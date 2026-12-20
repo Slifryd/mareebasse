@@ -1,0 +1,12 @@
+ARCHIVES ET COMPRESSION — fiche réflexe
+
+  file <fichier>             dit la vraie nature d'un fichier (l'extension peut mentir)
+  tar -cf a.tar rep/         crée ;  tar -tf a.tar  liste ;  tar -xf a.tar  extrait
+  tar -czf a.tar.gz rep/     avec gzip (z) ;  -j  bzip2 ;  -v  bavard ;  -C <rép>  ailleurs
+  gzip f / gunzip f.gz       compresse / décompresse (remplace le fichier)
+  bzip2 f / bunzip2 f.bz2    idem, plus lent et plus serré
+  zcat f.gz ; bzcat f.bz2    lit sans décompresser sur le disque
+  zip -r a.zip rep/          unzip a.zip ;  unzip -l a.zip  liste
+  compress f / uncompress f.Z      ancien format
+  uuencode f nom > f.uu      transforme un binaire en texte ;  uudecode f.uu
+  dos2unix f / unix2dos f    fins de ligne Windows <-> Unix

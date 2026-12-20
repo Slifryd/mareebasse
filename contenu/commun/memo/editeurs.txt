@@ -1,0 +1,22 @@
+Éditeurs de texte : vi, emacs, nano
+====================================
+
+vi (ou vim) — présent partout. Deux modes ; Échap revient au mode commande.
+  i a o          insérer ici / après / sur une nouvelle ligne
+  /mot   n       chercher, occurrence suivante
+  x   dd         supprimer un caractère / la ligne (dd coupe)
+  yy  3yy  p     copier une ligne / trois lignes ; coller dessous
+  G   1G         dernière / première ligne
+  :r fichier     insérer un fichier        :! commande   lancer une commande
+  :w  :q  :wq    enregistrer, quitter      :q!   quitter sans enregistrer
+  Entraînement : vimtutor
+
+emacs — C = Ctrl, M = Alt (ou Échap puis la touche)
+  C-x C-f  ouvrir        C-x C-s  enregistrer     C-x C-w  enregistrer sous
+  C-x C-c  quitter       C-g      annuler la commande en cours
+  C-espace marquer   C-w couper   M-w copier   C-y coller
+  C-a / C-e / C-k        comme dans le shell
+  C-h t    tutoriel
+
+nano — les raccourcis sont affichés en bas de l'écran (^ = Ctrl)
+  ^O enregistrer    ^X quitter    ^W chercher    ^K couper    ^U coller

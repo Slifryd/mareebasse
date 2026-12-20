@@ -1,0 +1,4 @@
+Une mesure est une ligne qui commence par MG-. Rassemble-les toutes en un
+seul flux (cat pour les fichiers ordinaires, zcat pour le .gz), puis :
+    ... | cut -d';' -f1 | sort | uniq -c | sort -k1,1nr -k2,2 | awk '{ print $2, $1 }'
+Pour le coffre :  truncate -s 8M secours.img ; mkfs.ext2 -j secours.img

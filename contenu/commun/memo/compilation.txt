@@ -1,0 +1,23 @@
+COMPILATION — fiche réflexe
+
+  gcc f.c -o prog            compile et lie d'un coup
+  gcc -E  précompile    -S  assembleur    -c  fichier objet (.o)
+  gcc -Wall                  tous les avertissements
+  gcc -DNOM  -DNOM=valeur    définit une constante du préprocesseur
+  gcc -I<rép>                où chercher les .h
+  gcc -L<rép> -l<nom>        lie avec lib<nom>.so (à défaut lib<nom>.a)
+  file  nm  strings  ldd  strip      inspecter un objet ou un programme
+
+  EN-TÊTE PROTÉGÉ
+  #ifndef X_H / #define X_H / ... / #endif
+
+  MAKEFILE
+  cible : dépendances
+  <TAB>commande              une tabulation, jamais des espaces
+  VAR = valeur   $(VAR)   $@ la cible   $^ les dépendances   @cmd  silencieux
+  make   make <cible>   make -k   make -q   make VAR=valeur
+
+  LIBRAIRIES
+  ar qvs libx.a a.o b.o                    statique
+  gcc -c -fPIC a.c ; gcc -shared a.o -o libx.so      dynamique
+  export LD_LIBRARY_PATH=<rép>             où trouver les .so à l'exécution

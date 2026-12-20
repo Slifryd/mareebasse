@@ -1,0 +1,23 @@
+Droits d'accès
+===============
+
+  -rwxr-x---  propriétaire (u) / groupe (g) / autres (o)
+
+            sur un fichier          sur un répertoire
+  r   4     lire                    lister les noms
+  w   2     modifier                créer, renommer, supprimer dedans
+  x   1     exécuter                traverser, atteindre le contenu
+
+Décision du noyau, dans l'ordre, on s'arrête à la première ligne vraie :
+  UID 0 → tout ;  propriétaire → droits u ;  membre du groupe → droits g ;
+  sinon → droits o.   (Les droits ne se cumulent pas.)
+
+chmod 640 f          octal : un chiffre par jeu (rw- r-- ---)
+chmod u+x,g-w,o= f   symbolique : qui, + - =, quoi
+umask                masque des droits retirés à la création
+                     (fichiers : 666 - masque ; répertoires : 777 - masque)
+                     022 → 644 / 755     027 → 640 / 750     077 → 600 / 700
+chgrp groupe f       changer le groupe (en être membre)
+chown compte[:groupe] f   changer le propriétaire (root seulement)
+
+Supprimer un fichier dépend des droits du RÉPERTOIRE, pas du fichier.

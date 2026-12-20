@@ -1,0 +1,24 @@
+Comptes et groupes
+===================
+
+id [compte]        UID, groupe principal (GID), groupes secondaires
+
+/etc/passwd   nom:x:UID:GID:commentaire (GECOS):répertoire:commande
+/etc/group    nom:x:GID:membre1,membre2
+UID 0 = super-utilisateur, quel que soit le nom.      man 5 passwd
+
+su [compte]        devenir ce compte (son mot de passe) ; su seul : root
+sudo commande      une commande en tant que root (ton mot de passe ;
+                   il faut y être autorisé)
+
+Avec sudo, sur Debian :
+  adduser compte           créer un compte
+  addgroup groupe          créer un groupe
+  passwd compte            fixer un mot de passe
+  adduser compte groupe    ajouter à un groupe (ou : gpasswd -a compte groupe)
+  gpasswd -A compte groupe nommer un administrateur de groupe (/etc/gshadow)
+  deluser compte ; delgroup groupe
+
+newgrp groupe      shell dont ce groupe est le groupe principal (exit pour
+                   en sortir). Une appartenance toute neuve n'est visible
+                   que dans une nouvelle session.

@@ -1,0 +1,9 @@
+    PATH=$PATH:/usr/sbin
+    debugfs -R "ls -l /" <image>             regarder sans monter
+    debugfs -R "rdump / <répertoire>" <image>     tout recopier dans un répertoire existant
+    find <répertoire> -type f                tous les fichiers, cachés compris
+    file <fichier>                           sa vraie nature
+    zcat fichier.gz                          lire un fichier compressé
+    grep -h '^MG-' fichiers... | cut -d';' -f1 | sort | uniq -c
+    sort -k1,1nr -k2,2                       tri par nombre décroissant, puis par nom
+    dumpe2fs -h <image> | grep -i 'inode count'

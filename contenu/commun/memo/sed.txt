@@ -1,0 +1,21 @@
+sed
+====
+
+sed [-n] [-E] 'commandes' fichier        sed -f commandes.sed fichier
+Le fichier d'origine n'est pas modifié.
+
+s/motif/remplacement/      première occurrence de chaque ligne
+s/motif/remplacement/g     toutes
+   -E : expressions étendues     \1 : ce qu'a reconnu la 1re parenthèse
+   & : tout le texte reconnu     \& : un & littéral
+   séparateur libre :  s#/usr#/opt#
+/motif/d                   supprimer les lignes qui contiennent le motif
+/debut/,/fin/d             supprimer une plage
+-n '/debut/,/fin/p'        n'afficher qu'une plage
+N ; s/\n/ /                joindre la ligne suivante à la ligne courante
+
+Exemples :
+  sed 's/^/# /' f                     commenter toutes les lignes
+  sed -E 's/<[^>]*>//g' page.html     retirer les balises
+  sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' page.html     protéger du HTML
+  tr -d '\n' < f | sed 's/;/\n/g'     une ligne par point-virgule

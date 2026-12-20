@@ -1,0 +1,17 @@
+PLANIFICATION — fiche réflexe
+
+  CRON : répéter
+  crontab -l   lister     crontab -e   éditer     crontab -r   tout effacer
+  crontab <fichier>       remplace sa table par ce fichier
+  minute  heure  jour-du-mois  mois  jour-de-semaine  commande
+  30 2 * * *     cmd      tous les jours à 2 h 30
+  0 17 * * 1-5   cmd      du lundi au vendredi à 17 h
+  0,30 * * * *   cmd      toutes les demi-heures
+  (0 ou 7 = dimanche ; man 5 crontab)
+
+  AT : une seule fois
+  echo "cmd" | at 15:00          at now + 10 minutes < fichier
+  atq    la file       at -c <n>   le contenu       atrm <n>   annuler
+
+  BATCH : dès que la machine est calme
+  echo "cmd" | batch

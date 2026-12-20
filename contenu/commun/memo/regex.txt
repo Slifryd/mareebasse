@@ -1,0 +1,25 @@
+Expressions régulières et grep
+===============================
+
+  abc      la suite abc            .       un caractère quelconque
+  [abc]    un parmi a b c          [^abc]  un qui n'est pas a b c
+  [a-z0-9] intervalles             \.  \[  \\   caractères littéraux
+  ^        début de ligne          $       fin de ligne
+  \b       bord de mot             \w  lettre/chiffre/_      \s  blanc
+  [[:digit:]] [[:alpha:]] [[:alnum:]] [[:upper:]] [[:lower:]] [[:space:]]
+
+Étendues (grep -E) :
+  x*  zéro ou plus     x+  un ou plus     x?  zéro ou un
+  x{4}  x{2,}  x{2,5}  nombre de répétitions
+  a|b   l'un ou l'autre      (..)  groupe ;  \1 \2  ce que le groupe a reconnu
+
+grep motif fichiers     toujours le motif entre apostrophes
+  -c compter   -n numéroter   -i ignorer la casse   -v inverser
+  -w mot entier   -l noms des fichiers seulement   -E étendues
+
+  grep -Ev '^\s*(#|$)' f                 ni commentaires ni lignes blanches
+  grep -E '^[^:]*:[^:]*:([0-9]+):\1:' /etc/passwd      UID égal au GID
+  grep -E '^[^:]*:[^:]*:[0-9]{4}:' /etc/passwd         UID à quatre chiffres
+
+Invisibles :  cat -A f   (^I tabulation, ^M retour chariot, $ fin de ligne)
+Ne pas confondre avec les jokers du shell (aide jokers).

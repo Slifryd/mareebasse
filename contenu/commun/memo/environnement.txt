@@ -1,0 +1,26 @@
+Environnement du shell
+=======================
+
+type nom               alias, fonction, interne ou programme ?
+file chemin            nature d'un fichier
+alias                  lister ;  alias ll='ls -l'  créer ;  unalias ll  retirer
+\nom                   ignorer un alias une fois
+
+NOM=valeur             variable du shell         echo $NOM
+export NOM             la transmettre aux programmes        env    les lister
+unset NOM              la détruire               readonly NOM    la figer
+Non transmises par su et sudo.
+
+HOME USER PWD SHELL TERM DISPLAY PATH PS1
+PATH=$PATH:/chemin     ajouter un répertoire de recherche
+PS1='[\u@\h \A \w]\$ ' invite : utilisateur, machine, heure, répertoire
+
+"..."  $VAR et $(cmd) sont remplacés      '...'  rien n'est remplacé
+$(cmd) ou `cmd`        résultat d'une commande ;  $(< f)  contenu de f
+
+Démarrage de bash : /etc/profile, ~/.profile (connexion) ; ~/.bashrc (chaque
+shell interactif), qui charge souvent ~/.bash_aliases.
+Autres shells : sh, ksh, csh/tcsh (~/.cshrc), zsh (~/.zshrc). Liste : /etc/shells
+chsh  changer de shell      chfn  son nom complet      finger compte
+
+history   !!   !42   !-2   !mot   !?mot   ^faux^juste

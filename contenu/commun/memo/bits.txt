@@ -1,0 +1,18 @@
+Bits spéciaux : suid, sgid, sticky
+===================================
+
+suid   4000   chmod u+s prog    le programme s'exécute avec l'identité de son
+              -rwsr-xr-x        propriétaire (exemple : /usr/bin/passwd)
+sgid   2000   chmod g+s         programme : avec le groupe du fichier
+              drwxrwsr-x        répertoire : les nouveaux fichiers héritent
+                                du groupe du répertoire
+sticky 1000   chmod +t rep      répertoire partagé : on ne supprime ou
+              drwxrwxrwt        renomme que ses propres fichiers (ex. /tmp)
+
+En octal, devant les trois autres chiffres :  chmod 2775 rep   chmod 1777 rep
+Un S ou un T majuscule dans ls -l : le bit est posé mais le x manque dessous.
+
+Identité réelle (qui a lancé) et effective (qui sert aux contrôles) :
+    ps -U compte   réelle        ps -u compte   effective
+Chercher les programmes suid :  find / -type f -perm -4000 2> /dev/null
+Le bit suid est sans effet sur un script shell.

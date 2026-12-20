@@ -1,0 +1,22 @@
+Chercher des fichiers : find, xargs, tee
+=========================================
+
+find <rep> <critères> <action>
+  -name '*.log'     nom (jokers entre apostrophes)   -iname  sans la casse
+  -type f|d|l       type                 -user compte   propriétaire
+  -size +100k       plus de 100 Ko       -mtime -3      modifié depuis < 3 jours
+  -cmin -60         depuis < 60 minutes  -perm -4000    bit suid présent
+  \( A -o B \)      A ou B               ! A            pas A
+  -print            afficher (défaut)    -exec cmd {} \;   exécuter pour chacun
+  2> /dev/null      faire taire les « Permission non accordée »
+
+  find / -type f -perm -4000 2> /dev/null          les programmes suid
+  find ~ -type f -mmin -60                          modifiés depuis une heure
+
+xargs : la liste reçue devient des arguments
+  liste | xargs cmd          tout d'un coup      -n 1   un par un
+  xargs -I{} cmd {} fin      place choisie       -p     confirmer chaque commande
+  xargs -d '\n'              un argument par ligne (noms à espaces)
+  find ... -print0 | xargs -0 cmd                  le plus sûr
+
+tee : cmd | tee fichier | suite      copie le flux dans un fichier au passage

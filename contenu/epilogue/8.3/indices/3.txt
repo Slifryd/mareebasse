@@ -1,0 +1,6 @@
+Si curl répond 403, le serveur web n'a pas le droit de lire le fichier :
+regarde ses droits (ls -l) et ceux du répertoire ; « les autres » doivent
+pouvoir lire. S'il répond 404, le site n'est pas activé ou l'Alias est
+faux : regarde /var/log/apache2/error.log.
+Crontab : chaque lundi à 7 h →   0 7 * * 1 /home/permanence/lundi/releve.sh
+Tâche unique :   echo ~/lundi/releve.sh | at 23:00

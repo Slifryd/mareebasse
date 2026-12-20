@@ -1,0 +1,22 @@
+LE PAQUET DE PASSATION — cahier des charges
+
+Les paquets :  /srv/observatoire/passation/paquets/
+    libjulius_1.0_*.deb        la librairie dynamique
+    libjulius-dev_1.0_*.deb    la librairie statique, l'en-tête, le manuel
+
+À FAIRE
+  1. Installe les deux paquets. Regarde ce que chacun a posé, et où.
+  2. Reconstruis l'index du manuel, puis lis la page de la fonction
+     fournie par la librairie. Elle indique le décalage convenu à
+     l'Observatoire pour les messages de passation.
+  3. Dans ~/passation, écris un makefile tel que :
+       « make »        fabrique  bin/chiffre  à partir de  src/chiffre.c ,
+                       lié DYNAMIQUEMENT à la librairie julius du système
+                       (celle du paquet : ni copie des sources, ni -L) ;
+       « make »        relancé aussitôt ne refait rien ;
+       « make clean »  supprime bin/chiffre et les fichiers objets.
+     Usage du programme :  bin/chiffre <décalage> < texte clair
+  4. Chiffre  consignes.txt  avec le décalage de passation, dans
+     ~/passation/message.chiffre .
+
+Puis :  verifier_etape

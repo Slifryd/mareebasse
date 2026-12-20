@@ -1,0 +1,12 @@
+    date +%F
+    awk -F: '$3 >= 1000 && $3 <= 59999' /etc/passwd | wc -l
+    awk -F: '$3 == 0 { print $1 }' /etc/passwd | paste -sd,
+    dpkg -l | grep -c '^ii'
+    ls /etc/apache2/sites-enabled | sed 's/\.conf$//' | sort | paste -sd,
+  Dans passation.conf :
+    Alias /passation "/srv/observatoire/passation"
+    <Directory "/srv/observatoire/passation">
+        Require all granted
+    </Directory>
+    sudo a2ensite passation ; sudo service apache2 restart ; sudo update-rc.d apache2 enable
+    curl http://localhost/passation/etat.txt

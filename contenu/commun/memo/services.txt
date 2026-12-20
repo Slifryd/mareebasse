@@ -1,0 +1,16 @@
+SERVICES — fiche réflexe
+
+  ps x ; ps -ef              les démons tournent sans terminal
+  sudo service <nom> status | start | stop | restart | reload
+  /etc/init.d/<nom>          le script qui fait ce travail (un grand case)
+  runlevel                   niveau de démarrage courant (souvent 2)
+  ls /etc/rc2.d              S<nn><nom> : lancé ; K<nn><nom> : arrêté
+  sudo update-rc.d <nom> defaults | enable | disable | remove
+
+  APACHE (/etc/apache2)
+  sites-available/<site>.conf   site préparé ;  sites-enabled/  sites actifs
+  sudo a2ensite <site>   sudo a2dissite <site>   puis  sudo service apache2 reload
+  DocumentRoot /chemin          Alias /adresse "/chemin"
+  /var/log/apache2/error.log    access.log
+  tail -f <journal>             suivre en direct
+  curl http://localhost/        interroger le serveur

@@ -1,0 +1,25 @@
+LA CLÉ DE SECOURS — cahier des charges
+
+L'image de la clé :  /srv/observatoire/scelles/cle_secours.img  (ext2)
+@VARIANTE@
+
+À RENDRE
+
+  1. ~/secours/inventaire.txt
+     Le nombre de mesures par capteur, sur TOUS les fichiers de la clé :
+     dans tous les répertoires, fichiers cachés et fichiers compressés
+     compris. Une mesure est une ligne qui commence par « MG- ».
+     Une ligne par capteur, « capteur nombre », du plus grand nombre de
+     mesures au plus petit ; à égalité, dans l'ordre alphabétique :
+         MG-0412-NO 57
+         MG-0388-SE 41
+
+  2. ~/secours/reponses.txt , deux lignes :
+         inodes=<nombre total d'inodes du système de fichiers de la clé>
+         fichiers=<nombre de fichiers ordinaires qu'elle contient>
+
+  3. ~/coffre/secours.img
+     Un fichier de 8 Mo portant un système de fichiers ext2 journalisé,
+     qui passe le contrôle de fsck sans erreur.
+
+Puis :  verifier_etape

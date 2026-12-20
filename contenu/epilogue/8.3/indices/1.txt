@@ -1,0 +1,3 @@
+Quatre chantiers indépendants : le script (acte 6), le site (7.3), la
+planification (7.4), les droits des fichiers publiés (acte 2). Commence
+par le script et fais-le tourner à la main ; le reste se branche dessus.

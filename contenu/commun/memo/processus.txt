@@ -1,0 +1,26 @@
+Processus
+==========
+
+who  w  users          qui est connecté
+uptime  free -h  top   charge, mémoire, tableau vivant (q pour quitter)
+
+ps                     mes processus dans ce terminal
+ps -ef                 tous : UID PID PPID commande
+ps -el                 format long ; colonne S : R actif, S endormi,
+                       T stoppé, Z zombi
+ps -u compte           ceux d'un compte (identité effective) ; -U identité réelle
+ps -o pid,ppid,user,stat,ni,comm,args [-p PID]     colonnes au choix
+pstree -p [PID]        arbre avec les PID          pidof nom   PID d'un programme
+
+cmd &                  arrière-plan       jobs    mes tâches
+Ctrl+Z                 suspendre          bg %1 / fg %1   reprendre derrière / devant
+Ctrl+C                 interrompre
+
+kill -l                liste des signaux
+kill PID               TERM (15) : terminer     kill -9 PID    KILL : sans appel
+kill -STOP PID (19)    figer       kill -CONT PID (18)   reprendre
+kill -n %1             par numéro de tâche       kill -n -1   à tous mes processus
+
+nice -n 10 cmd         lancer avec une gentillesse de 10 (-20 à +19)
+renice 10 -p PID       la changer en cours de route
+time cmd               mesurer la durée d'une commande

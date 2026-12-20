@@ -1,0 +1,10 @@
+Le décalage est écrit dans la section NOTES de la page de manuel de
+julius_decale. Makefile minimal :
+    bin/chiffre : build/chiffre.o
+    	gcc build/chiffre.o -ljulius -o bin/chiffre
+    build/chiffre.o : src/chiffre.c
+    	gcc $(CFLAGS) -c src/chiffre.c -o build/chiffre.o
+    clean :
+    	rm -f build/*.o bin/chiffre
+(les répertoires build et bin doivent exister ; les lignes de commande
+commencent par une tabulation.)

@@ -1,0 +1,19 @@
+PAQUETS — fiche réflexe
+
+  dpkg -l                    paquets installés          dpkg -l | grep <mot>
+  dpkg -L <paquet>           fichiers installés par un paquet
+  dpkg -S <fichier>          à quel paquet appartient ce fichier ?
+  dpkg -s <paquet>           état et description d'un paquet installé
+  dpkg -I <fichier.deb>      informations d'un fichier .deb ;  dpkg -c  son contenu
+  sudo dpkg -i <fichier.deb> installe un fichier .deb
+  sudo dpkg -r <paquet>      retire ;  -P  retire aussi la configuration (purge)
+
+  apt-cache search <mot>     cherche dans les dépôts
+  apt-cache show <paquet>    description ;  apt-cache policy <paquet>  versions
+  sudo apt-get update        relit la liste des dépôts (/etc/apt/sources.list)
+  sudo apt-get install <paquet>     installe avec ses dépendances
+  sudo apt-get remove | purge <paquet>
+  sudo apt-get upgrade       met à jour ce qui est installé
+
+  Un paquet = des fichiers + des dépendances + des scripts d'installation.
+  apt télécharge et résout les dépendances ; dpkg installe un fichier .deb.

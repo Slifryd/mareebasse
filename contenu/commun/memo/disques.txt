@@ -1,0 +1,26 @@
+Disques, inodes, liens, montages
+=================================
+
+Inode : la fiche d'un fichier (droits, propriétaire, taille, dates, adresses
+des blocs). Le nom n'y est pas : il est dans le répertoire.
+    ls -i f      numéro d'inode        stat f      contenu de l'inode
+    ls -li       2e colonne : nombre de noms (liens physiques)
+
+ln cible nom         lien physique : un nom de plus pour le même inode
+                     (même partition seulement, pas sur un répertoire)
+ln -s cible nom      lien symbolique : un fichier qui contient un chemin
+                     (peut être cassé ; ls -l montre la cible)
+find rep -samefile f     les autres noms de f      find rep -xtype l   liens cassés
+
+/dev : périphériques. Type b (blocs) ou c (caractères) ; « majeur, mineur ».
+    sda, sdb : disques ; sda1 : partition ; logiques à partir de 5.
+    /dev/null avale tout ; /dev/zero fournit des zéros.
+
+fdisk -l disque      table de partitions MBR      gdisk -l disque   table GPT
+mkfs.ext2 -j part    formater en ext2 journalisé (ext3)    mkfs.vfat part   en FAT
+fsck part            contrôler             dumpe2fs -h part    caractéristiques
+mount -t type périph point     monter     umount point    démonter
+df -h   du -sh rep   findmnt   lsof point      /etc/fstab   /etc/mtab
+debugfs -R "cat /fichier" image    lire dans une image ext sans la monter
+
+fstab : périphérique  point  type  options  sauvegarde  ordre-fsck

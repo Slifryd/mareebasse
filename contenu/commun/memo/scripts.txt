@@ -1,0 +1,29 @@
+Scripts shell
+==============
+
+#! /bin/bash          1re ligne            chmod +x s.sh ; ./s.sh
+bash s.sh             sans le droit x      . s.sh  (source) : dans le shell courant
+
+$0 nom   $1..$9  ${10}   $# nombre   "$@" tous   $? code de retour
+$$ PID du script   $! PID du dernier processus en arrière-plan
+shift [n]   set a b c   ${!n} (indirection)   ${VAR:-defaut}
+VAR=x ./s.sh          variable pour un seul appel      export VAR
+
+exit n                0 = succès           echo "..." 1>&2     message d'erreur
+
+[ ... ] (des espaces partout)
+  nombres : -eq -ne -gt -ge -lt -le        chaînes : = != -z -n
+  fichiers : -e -f -d -L -s -r -w -x -u -g -k -O
+  ! non     -a et     -o ou
+
+if c; then ...; elif c; then ...; else ...; fi
+case $x in  a) ... ;;  b|c) ... ;;  *) ... ;;  esac
+for x in liste; do ...; done          for ((i = 1; i <= n; i++)); do ...; done
+while c; do ...; done    until c; do ...; done    while :; do ...; done
+
+expr 3 + 4   expr 3 \* 4   expr $a % $b        echo "scale=2; 7/2" | bc
+expr "$s" : 'motif\(extrait\)'    expr length "$s"    $RANDOM
+read var     eval (dangereux)     exec cmd     cat << FIN ... FIN
+
+nom() { local v=$1; ...; return 0; }      r=$(nom arg)
+while getopts ":f:v" opt; do case $opt in f) x=$OPTARG ;; v) V=1 ;; \?) ... ;; :) ... ;; esac; done

@@ -1,0 +1,6 @@
+Consignes de passation, par S. Kerbrat.
+Un : le compte maree n'a rien a faire dans /etc/passwd. S'il revient, alerte.
+Deux : compare chaque matin les mesures recues au releve de l'echelle.
+Trois : le modele se recompile avec make, sans aucune option BIAIS.
+Quatre : la cle de secours est dans le coffre. Fais-en une copie par mois.
+Cinq : en cas de doute, monte au phare. On y voit la mer telle qu'elle est.

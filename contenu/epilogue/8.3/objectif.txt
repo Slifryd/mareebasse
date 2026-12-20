@@ -1,0 +1,4 @@
+Dernier quart. Laisse au suivant un serveur qui parle de lui-même : un
+relevé d'état écrit par un script, publié par le serveur web, relancé
+chaque lundi par cron, et un mot de ta main. Cahier des charges :
+~/lundi/CAHIER.

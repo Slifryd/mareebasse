@@ -1,0 +1,24 @@
+Filtres de texte
+=================
+
+cat  less  nl          afficher, paginer, numéroter
+od -c f                octet par octet           reset   terminal déréglé
+wc -l / -w / -c        lignes, mots, octets
+head -n N              N premières lignes        tail -n N   N dernières
+tail -n +N             à partir de la ligne N
+head -n N f | tail -n 1    la ligne N
+
+sort                   -n numérique  -r inverse  -t: séparateur  -k2 2e champ
+uniq                   doublons consécutifs ; -d les doublons, -u les uniques
+comm -12 a b           lignes communes à deux fichiers triés (-1 -2 -3 masquent
+                       une colonne : propres à a, propres à b, communes)
+cut -d: -f1,5          champs 1 et 5 ;  cut -c1-4  caractères 1 à 4
+
+cat a b                bout à bout        split -l 100 f   découper
+paste -d: a b          lignes côte à côte
+join -t: a b           rapprocher sur le 1er champ (fichiers triés)
+diff a b               différences        patch a rustine   appliquer
+tr 'a-z' 'A-Z'         transcoder ; -d supprimer ; -s réduire les répétitions
+cat -A f               caractères invisibles (^M = \r)     dos2unix f
+rev   tac              retourner chaque ligne / l'ordre des lignes
+basename c   dirname c nom seul / répertoire d'un chemin

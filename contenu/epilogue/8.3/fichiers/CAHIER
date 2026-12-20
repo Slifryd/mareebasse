@@ -1,0 +1,28 @@
+LE SERVEUR DU LUNDI — cahier des charges
+
+1. LE SCRIPT  ~/lundi/releve.sh
+   Lancé sans argument, de n'importe où, il écrit (en le remplaçant) le
+   fichier  /srv/observatoire/passation/etat.txt , cinq lignes exactement :
+       date=<date du jour, AAAA-MM-JJ>
+       comptes=<nombre de comptes de /etc/passwd dont l'UID va de 1000 à 59999>
+       uid0=<noms des comptes d'UID 0, dans l'ordre de /etc/passwd, séparés par des virgules>
+       paquets=<nombre de paquets installés (lignes « ii » de dpkg -l)>
+       sites=<noms des sites activés d'apache, sans « .conf », triés, séparés par des virgules>
+   (« sites=aucun » s'il n'y en a aucun.) Code de retour 0.
+   Le fichier doit être lisible par tout le monde, serveur web compris.
+
+2. LE MOT  /srv/observatoire/passation/LISEZ-MOI.txt
+   Cinq lignes au moins, de ta main, pour la personne qui prendra la
+   suite : ce qu'il faut savoir de ce serveur. Lisible par tous.
+
+3. LE SITE
+   /etc/apache2/sites-available/passation.conf  t'est ouvert en écriture.
+   Fais en sorte que le répertoire /srv/observatoire/passation soit publié
+   à l'adresse  http://localhost/passation/ , active le site, et inscris
+   apache au démarrage du serveur.
+
+4. L'HORLOGE
+   Ta crontab lance releve.sh chaque lundi à 7 heures.
+   Une tâche at relance le relevé une fois, ce soir à 23 heures.
+
+Puis :  verifier_etape
