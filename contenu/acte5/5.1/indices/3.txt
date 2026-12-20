@@ -1,0 +1,4 @@
+Exemple : si  ls -i rapport.txt  affiche 131842, alors
+    find /srv/archives -inum 131842
+liste tous les noms de ce fichier dans /srv/archives. Et  ls -li | sort -n
+regroupe côte à côte les lignes de même inode.

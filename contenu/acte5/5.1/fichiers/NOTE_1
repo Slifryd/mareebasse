@@ -1,0 +1,28 @@
+DEUX NOMS, UN FICHIER — carnet de S. Kerbrat
+
+Sur le disque, un fichier, c'est un INODE : une fiche numérotée qui contient
+ses droits, son propriétaire, sa taille, ses dates et l'adresse de ses
+données. Tout, sauf une chose : son nom.
+Le nom est rangé ailleurs, dans le répertoire, qui n'est qu'une liste de
+couples (nom, numéro d'inode). D'où trois conséquences :
+
+  - un même inode peut avoir plusieurs noms : ce sont des LIENS PHYSIQUES.
+        ln fichier autre_nom
+    Aucun n'est « l'original » ; le fichier disparaît quand son dernier
+    nom est supprimé. La 2e colonne de ls -l compte ces noms.
+  - un lien physique ne peut pas sortir de sa partition (les numéros
+    d'inode n'ont de sens qu'à l'intérieur d'une partition), et on ne peut
+    pas en créer vers un répertoire ;
+  - un répertoire tout neuf a déjà 2 liens : son nom chez son parent, et
+    le « . » qu'il contient. Chaque sous-répertoire lui en ajoute un (son « .. »).
+
+    ls -i          numéro d'inode          ls -li    avec le listage long
+    stat fichier   le contenu de l'inode
+
+TON EXERCICE — dans /srv/observatoire/classement
+  piece_connue.txt porte trois noms en tout. Trouve les deux autres : ils
+  sont quelque part parmi les fiches, qui ont toutes le même contenu.
+  Chacun s'appelle fiche_xxx.txt. La balise s'écrit MB-5.1- suivi des deux
+  xxx, dans l'ordre alphabétique.
+  (Essaie aussi :  ln /srv/observatoire/classement/piece_connue.txt ~/essai
+   et lis bien le message d'erreur.)

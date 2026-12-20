@@ -1,0 +1,4 @@
+Exemple : transformer <li>pomme</li><li>poire</li> en lignes séparées
+    echo '<ul><li>pomme</li><li>poire</li></ul>' | sed -E 's/<\/li>/\n/g; s/<[^>]*>//g'
+Dans la partie droite, \n insère un saut de ligne ; dans la partie
+gauche, une barre oblique littérale s'écrit \/ .

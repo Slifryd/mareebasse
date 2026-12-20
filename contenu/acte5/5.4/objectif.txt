@@ -1,0 +1,4 @@
+Les pièces doivent être scellées sur un support propre. Fabrique dans
+~/coffre deux images vierges, formate l'une en ext2 journalisé et l'autre
+en vfat, contrôle-les et relève leurs caractéristiques. La marche à suivre
+est dans ~/surface/NOTE_4.

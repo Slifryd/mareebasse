@@ -1,0 +1,4 @@
+Un nom de fichier n'est qu'une étiquette posée sur un numéro : l'inode.
+Plusieurs étiquettes peuvent désigner le même inode ; ce sont des liens
+physiques. ls sait afficher ce numéro, et le listage long indique combien
+de noms porte chaque fichier.

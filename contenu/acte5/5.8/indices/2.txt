@@ -1,0 +1,5 @@
+Si un bloc contient n adresses, le fichier le plus gros occupe
+    directs + n + n*n + n*n*n   blocs.
+La commande  echo $(( 10 + 128 + 128*128 + 128*128*128 ))  fait le calcul.
+Pour la FAT : nombre de blocs = taille du disque / taille d'un bloc ; la
+table contient une entrée de 4 octets par bloc.

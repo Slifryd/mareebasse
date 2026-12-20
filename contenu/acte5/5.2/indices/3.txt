@@ -1,0 +1,3 @@
+Exemple : si  ls -l  montre   raccourci -> notes_2025.txt   alors que seul
+notes_2026.txt existe, la réparation s'écrit :
+    ln -sf notes_2026.txt raccourci

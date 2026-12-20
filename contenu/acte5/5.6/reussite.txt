@@ -1,0 +1,2 @@
+Le rapport tombe, le même à chaque exécution, quel que soit le fichier.
+C'est cela, une preuve reproductible.

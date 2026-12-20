@@ -1,0 +1,8 @@
+    sed 's/ancien/nouveau/' f       première occurrence de chaque ligne
+    sed 's/ancien/nouveau/g' f      toutes les occurrences
+    sed -E 's/<[^>]*>//g' f         expressions étendues ; ici : retire les balises
+    sed '/DEBUT/,/FIN/d' f          supprime de la ligne DEBUT à la ligne FIN
+    sed -n '/DEBUT/,/FIN/p' f       n'affiche QUE cette plage
+    sed 'N;s/\n/ /' f               N ajoute la ligne suivante : on les joint
+    sed -f commandes.sed f          commandes rangées dans un fichier (# = commentaire)
+    s#/chemin#/autre#               tout caractère peut servir de séparateur

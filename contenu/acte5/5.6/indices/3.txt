@@ -1,0 +1,7 @@
+Squelette d'un fichier de commandes qui compte les comptes « humains » :
+    BEGIN { n = 0 }
+    NF != 7 { printf "ligne %d ignoree\n", NR > "/dev/stderr"; next }
+    $3 >= 1000 { n++; printf "%d) ", NR
+                 for (i = 1; i <= NF; i++) printf "%s%s", $i, (i < NF ? " | " : "\n") }
+    END { printf "comptes : %d\n", n }
+Appel :  awk -F: -f comptes.awk /etc/passwd

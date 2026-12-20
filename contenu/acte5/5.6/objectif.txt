@@ -1,0 +1,4 @@
+La cellule veut un rapport d'anomalies reproductible, pas une commande
+tapée à la main. Écris un fichier de commandes awk, ~/chiffres/anomalies.awk,
+qui respecte le cahier des charges de ~/chiffres/NOTE_6. Le banc d'essai le
+lancera sur plusieurs fichiers, avec des seuils différents.

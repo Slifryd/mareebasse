@@ -1,0 +1,43 @@
+REMETTRE D'APLOMB — l'éditeur de flux sed
+
+sed [options] '<commandes>' <fichier>      ou      sed [options] -f <fichier.sed> <fichier>
+  sed n'ouvre pas d'écran : il lit, transforme, affiche. Le fichier
+  d'origine n'est pas modifié ; on redirige la sortie si on veut la garder.
+
+  s/motif/remplacement/     substitue la première occurrence de chaque ligne
+  s/motif/remplacement/g    toutes les occurrences
+      Le motif est une expression régulière ; -E active les étendues.
+      \1 dans le remplacement rappelle ce qu'a reconnu la 1re parenthèse.
+      & dans le remplacement désigne tout le texte reconnu ; \& un vrai &.
+      Le séparateur est libre :  s#/usr#/opt#
+  /motif/d                  supprime les lignes qui contiennent le motif
+  /debut/,/fin/d            supprime de la ligne « debut » à la ligne « fin »
+  -n  ...  /debut/,/fin/p   avec -n, sed n'affiche rien de lui-même : p
+                            affiche seulement la plage voulue
+  N                         ajoute la ligne suivante à la ligne courante ;
+                            les deux sont alors séparées par \n
+
+  Fichier de commandes : une commande par ligne, # pour les commentaires.
+
+À ÉCRIRE dans ~/aplomb — les pièces sont dans /srv/observatoire/publication
+
+  html2csv.sed   Transforme le tableau HTML de prevision.html en lignes de
+                 champs séparés par des deux-points. Il sera appelé ainsi :
+                     tr -d '\n\t' < prevision.html | sed -E -f html2csv.sed
+                 (tr met d'abord tout le fichier sur une seule ligne.)
+                 Résultat attendu, lignes vides non comptées :
+                     heure:hauteur:coefficient
+                     00h30:498:71
+                     ...
+  bloc.sed       Appelé par  sed -n -f bloc.sed rejeu.conf  , n'affiche que
+                 les lignes allant de « # DEBUT REJEU » à « # FIN REJEU »,
+                 ces deux lignes comprises.
+  menage.sed     Appelé par  sed -f menage.sed rejeu.conf  , affiche le
+                 fichier sans le bloc « # DEBUT OBSOLETE » ... « # FIN OBSOLETE »
+                 et en remplaçant partout 9999 par 600.
+  paires.sed     paires.txt alterne une ligne de nom et une ligne de valeur.
+                 Appelé par  sed -f paires.sed paires.txt  , affiche une
+                 ligne  nom=valeur  par paire.
+
+  Puis :  verifier_etape   (il essaie tes fichiers sur d'autres données
+  de même forme que celles-ci).

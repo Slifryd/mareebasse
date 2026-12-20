@@ -1,0 +1,4 @@
+La page publiée à 1 h 30 est la seule trace de ce que le modèle a prédit,
+et la configuration du rejeu a été brouillée. Quatre petits fichiers de
+commandes sed, à écrire dans ~/aplomb, remettront ces pièces en état. Le
+cahier des charges est dans ~/aplomb/NOTE_7.

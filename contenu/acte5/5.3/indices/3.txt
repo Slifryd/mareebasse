@@ -1,0 +1,6 @@
+Exemple : pour une image essai.img contenant un fichier /notes.txt,
+    debugfs -R "ls -l" essai.img
+    debugfs -R "cat /notes.txt" essai.img
+ou bien, avec montage :
+    sudo mount -o loop,ro essai.img /mnt/cle ; cat /mnt/cle/notes.txt ; sudo umount /mnt/cle
+Si umount répond « cible occupée » :  lsof /mnt/cle  dit quel processus s'y trouve.

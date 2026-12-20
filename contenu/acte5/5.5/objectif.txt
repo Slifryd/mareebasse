@@ -1,0 +1,4 @@
+Le fichier /srv/observatoire/mesures/releves_novembre.csv contient un mois
+de mesures, champs séparés par des points-virgules. Trois questions, dans
+~/chiffres/NOTE_5, se résolvent chacune par une ligne d'awk.
+Réponse :  valider 5.5 N1-N2-N3

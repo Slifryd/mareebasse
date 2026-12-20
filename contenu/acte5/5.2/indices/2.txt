@@ -1,0 +1,5 @@
+    ls -l                    affiche  lien -> cible  pour chaque lien
+    ln -s cible nom          crée un lien symbolique
+    ln -sf cible nom         remplace un lien existant
+    find . -xtype l          liste les liens cassés
+    cat lien                 lit le fichier au bout de la chaîne

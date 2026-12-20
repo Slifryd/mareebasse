@@ -1,0 +1,3 @@
+Formater, c'est écrire dans une partition la structure d'un système de
+fichiers. Les outils mkfs le font aussi bien sur un fichier ordinaire que
+sur un vrai disque : c'est ainsi qu'on fabrique une image.

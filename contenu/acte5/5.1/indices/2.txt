@@ -1,0 +1,6 @@
+    ls -i fichier           son numéro d'inode
+    ls -li                  inode, puis listage long (2e colonne : nombre de liens)
+    stat fichier            tout ce que l'inode contient
+    find <rep> -inum <n>    les fichiers qui portent cet inode
+    find <rep> -samefile <fichier>     les autres noms d'un fichier
+    ln cible nouveau_nom    crée un lien physique

@@ -1,0 +1,2 @@
+/^# DEBUT OBSOLETE/,/^# FIN OBSOLETE/d
+s/9999/600/g

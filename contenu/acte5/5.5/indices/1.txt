@@ -1,0 +1,3 @@
+awk lit un fichier ligne par ligne, la découpe en champs ($1, $2...), et
+exécute une action sur les lignes qui remplissent une condition. La
+condition peut porter sur un champ précis, ce que grep ne sait pas faire.

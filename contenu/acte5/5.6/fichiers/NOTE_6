@@ -1,0 +1,47 @@
+LE RAPPORT D'ANOMALIES — cahier des charges
+
+FICHIER DE COMMANDES AWK
+  Au lieu d'écrire le programme sur la ligne de commande, on le range dans
+  un fichier :   awk -F';' -f anomalies.awk <fichier de mesures>
+  Il contient des règles  condition { action } , une par ligne ou plus.
+  Pour chaque ligne lue, TOUTES les règles sont essayées, dans l'ordre.
+      BEGIN { ... }      exécuté une fois, avant la première ligne
+      END   { ... }      exécuté une fois, après la dernière
+      # ...              commentaire
+
+  Variables toutes faites
+      NR  numéro de la ligne courante     NF  son nombre de champs
+      FS  le séparateur                   FILENAME  le fichier lu
+      ENVIRON["NOM"]     la variable d'environnement NOM
+  Variables à toi : pas de déclaration ;  n = 0 ;  n++ ;  s = "a" "b" (concaténation)
+  Structures :  if (cond) {...} else {...}     for (i = 1; i <= NF; i++) {...}
+                next   (abandonne la ligne courante et passe à la suivante)
+  Lire autre chose que le fichier :
+      "whoami" | getline nom        première ligne produite par une commande
+      getline v < "fichier"         une ligne d'un fichier ;  < "-"  le clavier
+  Écrire sur la sortie d'erreur :   printf "..." > "/dev/stderr"
+
+CE QUE DOIT PRODUIRE anomalies.awk (séparateur donné à l'appel : -F';')
+  Avant la première ligne, deux lignes :
+        RAPPORT D'ANOMALIES
+        analyste : <nom du compte qui lance le programme>
+    Le nom doit être obtenu par le programme lui-même (commande whoami).
+  Le seuil est lu dans la variable d'environnement SEUIL. Si elle est vide
+  ou absente, le seuil vaut 600.
+  Pour chaque ligne du fichier :
+    - si elle n'a pas exactement 7 champs, écrire SUR LA SORTIE D'ERREUR
+          ligne <numéro> ignoree : <nombre de champs> champs
+      et ne pas la compter ;
+    - sinon c'est une mesure. Si sa hauteur (4e champ) dépasse strictement
+      le seuil, c'est une anomalie : afficher son numéro de ligne, une
+      parenthèse fermante, une espace, puis tous ses champs séparés par
+      « espace barre espace ». Exemple :
+          42) MG-0412-NO | 2026-11-14 | 23h10 | 612 | 987 | 125 | B
+  Après la dernière ligne, trois lignes :
+        mesures : <nombre de mesures valides>
+        anomalies : <nombre d'anomalies>
+        fichier : <nom du fichier traité>
+
+  Essaie-le sur /srv/observatoire/mesures/releves_novembre.csv, par exemple
+      SEUIL=670 awk -F';' -f anomalies.awk /srv/observatoire/mesures/releves_novembre.csv
+  puis :  verifier_etape

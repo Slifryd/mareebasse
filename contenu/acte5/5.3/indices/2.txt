@@ -1,0 +1,7 @@
+    fdisk -l image            table de partitions (format DOS/MBR)
+    gdisk -l image            table de partitions GPT
+    ls -l /dev/zero           type (c ou b), puis « majeur, mineur » à la place de la taille
+    sudo mount -o loop,ro image /mnt/cle      monter une image (si le serveur le permet)
+    df -h ; findmnt /mnt/cle                  vérifier ;  sudo umount /mnt/cle  démonter
+    debugfs -R "ls -l" image                  lister sans monter
+    debugfs -R "cat /chemin/fichier" image    lire un fichier sans monter

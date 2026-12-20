@@ -1,0 +1,3 @@
+Facultatif. Un vieux classeur de Solenn, /usr/share/doc/observatoire/disques,
+explique comment un disque est organisé. Trois calculs, posés dans
+~/surface/CALCULS, en découlent. Réponse :  valider 5.8 A-B-C

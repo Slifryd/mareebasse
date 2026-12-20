@@ -1,0 +1,5 @@
+Une image disque est un fichier qui contient, octet pour octet, ce qu'il y
+avait sur le disque : table de partitions, puis système de fichiers. Les
+outils de partitionnement savent la lire comme un vrai disque, sans rien
+monter. Pour lire les fichiers qu'elle contient, il faut la monter, ou
+l'interroger avec debugfs.

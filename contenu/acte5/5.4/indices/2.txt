@@ -1,0 +1,7 @@
+    truncate -s 8M coffre.img         crée un fichier vide de 8 Mo
+    mkfs.ext2 -j coffre.img           formate en ext2 avec journal (= ext3)
+    mkfs.vfat echange.img             formate en FAT
+    fsck -f coffre.img                contrôle un système ext ;  dosfsck  un FAT
+    dumpe2fs -h coffre.img            caractéristiques : cherche « Block size »
+                                      et « Inode size »
+    man 5 fstab                       les six colonnes d'une ligne de /etc/fstab

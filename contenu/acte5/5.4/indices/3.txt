@@ -1,0 +1,5 @@
+Exemple de ligne fstab pour une image montée en boucle, à la demande :
+    /home/alice/disque.img  /mnt/disque  ext3  loop,noauto  0  0
+(périphérique, point de montage, type, options, sauvegarde, ordre de contrôle)
+Si mkfs demande « Proceed anyway? », c'est qu'il a remarqué que ce n'est
+pas un vrai disque : réponds y, ou relance-le avec -F.

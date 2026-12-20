@@ -1,0 +1,3 @@
+Un lien symbolique est un petit fichier qui contient un chemin. ls -l
+montre ce chemin après une flèche. Si le chemin ne mène nulle part, le
+lien est « cassé » : il existe, mais l'ouvrir échoue.

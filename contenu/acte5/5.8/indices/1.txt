@@ -1,0 +1,4 @@
+Un inode contient quelques adresses directes de blocs, puis une adresse
+vers un bloc rempli d'adresses (indirection simple), une vers un bloc
+d'adresses de blocs d'adresses (double), et une triple. Tout dépend du
+nombre d'adresses qui tiennent dans un bloc : taille du bloc / taille d'une adresse.

@@ -1,0 +1,44 @@
+LE DISQUE, DE BAS EN HAUT
+
+GÉOMÉTRIE
+  Un disque dur est fait de plateaux qui tournent sous des têtes de
+  lecture. On y repère une donnée par cylindre, tête et secteur. Le
+  secteur, ou bloc physique, fait 512 octets. Le système de fichiers
+  regroupe plusieurs secteurs en un bloc logique (ou « cluster ») : c'est
+  la plus petite place qu'un fichier puisse occuper.
+
+DEUX GASPILLAGES
+  Fragmentation interne : un fichier de 1 octet occupe quand même un bloc
+  entier ; plus les blocs sont gros, plus on gaspille.
+  Fragmentation externe : les blocs d'un fichier sont éparpillés, et les
+  têtes de lecture passent leur temps à se déplacer.
+  Ranger chaque fichier dans des blocs consécutifs évite le second, mais
+  laisse des trous à chaque suppression et empêche un fichier de grandir :
+  on ne fait cela que sur les supports qu'on n'écrit qu'une fois (CD-ROM).
+
+LA FAT
+  La table d'allocation contient une entrée par bloc du disque. Chaque
+  entrée donne le numéro du bloc suivant du même fichier : c'est une liste
+  chaînée, sortie des blocs eux-mêmes pour être parcourue vite.
+  FAT16 : numéros de blocs sur 16 bits, donc de gros blocs sur les gros
+  disques, donc du gaspillage. FAT32 : 2^28 blocs de 4 Ko, soit une
+  partition d'environ 1 To ; un fichier ne dépasse pas 4 Go. Ni droits, ni
+  propriétaires, ni protection contre les pannes. Et la table doit tenir en
+  mémoire : une entrée de 4 octets par bloc.
+
+LES INODES
+  Sous Unix, chaque fichier a un inode. Il contient ses attributs et les
+  adresses de ses blocs : quelques adresses directes, puis une adresse
+  « indirecte simple » (un bloc rempli d'adresses), une « double » (un
+  bloc d'adresses de blocs d'adresses) et une « triple ».
+  Pour connaître les blocs d'un fichier, il suffit de charger son inode.
+
+PARTITIONNER
+  Un seul disque, plusieurs partitions : si un système de fichiers est
+  corrompu, les autres survivent ; si /var se remplit, la racine continue
+  de fonctionner. Ordres de grandeur classiques : la racine avec /etc, /bin,
+  /sbin, /lib, /dev ; /usr pour les programmes (la plus gourmande) ; /home
+  selon le nombre d'utilisateurs ; /var pour ce qui grossit ; /tmp ; et le
+  swap, espace de travail du système, un peu plus grand que la mémoire
+  quand celle-ci est petite. Le seul vrai problème : connaître ses besoins
+  à l'avance.

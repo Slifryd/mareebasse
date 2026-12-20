@@ -1,0 +1,4 @@
+Dans ~/surface/fil, une chaîne de liens symboliques menait au journal de
+bord de Solenn : depart pointe sur un maillon, qui pointe sur le suivant...
+Un maillon pointe dans le vide. Répare-le et lis le journal à travers
+« depart » : la balise y est. Explications dans ~/surface/NOTE_2.

@@ -1,0 +1,19 @@
+LE FIL CASSÉ — carnet de S. Kerbrat
+
+Un LIEN SYMBOLIQUE est un fichier à part entière (il a son propre inode)
+dont le contenu est un chemin vers un autre fichier.
+    ln -s cible nom_du_lien
+Contrairement au lien physique :
+  - il peut traverser les partitions et pointer sur un répertoire ;
+  - il peut pointer sur quelque chose qui n'existe pas, ou plus : supprimer
+    la cible ne prévient pas le lien, qui reste là, cassé ;
+  - ses droits affichés (lrwxrwxrwx) ne comptent pas : ce sont ceux de la
+    cible qui décident.
+ls -l montre la cible après la flèche. Un chemin relatif dans un lien se
+lit depuis le répertoire où se trouve le LIEN.
+
+TON EXERCICE — dans ~/surface/fil
+  depart -> maillon_1 -> maillon_2 -> ... -> le journal de bord.
+  Suis la chaîne avec ls -l. Un maillon pointe sur un nom qui n'existe pas,
+  alors que le maillon suivant, lui, est bien là. Refais ce lien, puis :
+      cat depart

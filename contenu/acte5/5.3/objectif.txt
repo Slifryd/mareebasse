@@ -1,0 +1,4 @@
+La clé USB de Solenn a été saisie. Trois images en ont été tirées, dans
+/srv/observatoire/scelles : le disque entier, sa première partition, et un
+second disque trouvé avec elle. ~/surface/NOTE_3 pose quatre questions.
+Réponse :  valider 5.3 A-B-C-D

@@ -1,0 +1,4 @@
+sed lit un texte ligne par ligne, applique à chacune une liste de
+commandes, et affiche le résultat. Trois commandes suffisent ici :
+s (substituer), d (supprimer la ligne), p (l'afficher). Devant une
+commande, une adresse /debut/,/fin/ la limite à une plage de lignes.

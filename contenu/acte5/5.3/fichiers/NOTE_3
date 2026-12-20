@@ -1,0 +1,44 @@
+LA CLÉ DE SOLENN — carnet de S. Kerbrat (suite)
+
+UN DISQUE, VU PAR LE SYSTÈME
+  - Chaque périphérique est un fichier de /dev. Son type est b (accès par
+    blocs : disques) ou c (accès caractère par caractère : terminaux,
+    /dev/null, /dev/zero). À la place de la taille, ls -l affiche deux
+    numéros : le majeur (quel pilote) et le mineur (quel exemplaire).
+  - Un disque s'appelle sda, sdb... ; ses partitions sda1, sda2...
+  - Le premier secteur d'un disque « à l'ancienne » est le MBR : un peu de
+    code de démarrage et une table de quatre partitions primaires au plus,
+    dont l'une peut être « étendue » et contenir des partitions logiques,
+    numérotées à partir de 5. Le format moderne s'appelle GPT.
+        fdisk -l <disque>      lit une table MBR (ou GPT)
+        gdisk -l <disque>      lit une table GPT
+
+MONTER
+  Pour accéder aux fichiers d'une partition, on la « monte » sur un
+  répertoire vide, le point de montage :
+        mount -t <type> <périphérique> <point de montage>
+        umount <point de montage>          TOUJOURS avant de retirer une clé
+  Les montages en cours :  df -h ,  findmnt , ou le fichier /etc/mtab.
+  Ceux qui se font au démarrage sont décrits dans /etc/fstab (man 5 fstab).
+  Si umount répond « cible occupée » :  lsof <point de montage>  nomme les
+  processus qui l'occupent (souvent ton propre shell : sors du répertoire).
+
+OÙ SONT CES OUTILS ?
+  fdisk, gdisk, mkfs, fsck, debugfs, dumpe2fs sont des commandes
+  d'administration, rangées dans /usr/sbin. Ce répertoire n'est pas dans
+  le PATH d'un simple utilisateur : « commande introuvable » ne veut pas
+  dire « absente ». Tu sais y remédier depuis l'acte 3 :
+        PATH=$PATH:/usr/sbin
+  Lire une image disque qui t'est accessible ne demande aucun privilège.
+
+SUR CE SERVEUR
+@VARIANTE@
+
+TON EXERCICE — images dans /srv/observatoire/scelles
+  A  Nombre de partitions décrites par la table de  cle_solenn.img .
+  B  Nombre de partitions décrites par la table GPT de  disque_annexe.img .
+  C  Numéros majeur et mineur de /dev/zero, séparés par une virgule sans
+     espace (exemple de forme : 8,16).
+  D  Contenu du fichier  scelle.txt  rangé à la racine de la partition
+     cle_solenn_partition1.img  (une image de système de fichiers ext2).
+  Réponse :  valider 5.3 A-B-C-D

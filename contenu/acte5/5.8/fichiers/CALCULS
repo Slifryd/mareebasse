@@ -1,0 +1,14 @@
+QUART LIBRE — la règle à calcul (facultatif)
+
+Lis d'abord le classeur : /usr/share/doc/observatoire/disques
+
+ A  Unix d'origine : blocs de 512 octets, adresses de 4 octets, inode à
+    10 adresses directes et 3 adresses indirectes (simple, double, triple).
+    Combien de BLOCS de données peut occuper le plus gros fichier possible ?
+ B  ext2 : blocs de 1 Ko (1024 octets), adresses de 4 octets, 12 adresses
+    directes et 3 indirectes. Même question, en blocs.
+ C  Un disque de 40 Gio formaté en FAT32 avec des blocs (clusters) de
+    4 Ko. Chaque entrée de la table occupe 4 octets. Combien de Mio la
+    table occupe-t-elle en mémoire ?
+
+Réponse :  valider 5.8 A-B-C      (trois nombres entiers)

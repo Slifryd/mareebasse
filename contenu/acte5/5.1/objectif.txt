@@ -1,0 +1,4 @@
+Solenn a caché une pièce « sous d'autres noms, au même endroit du disque ».
+Dans /srv/observatoire/classement, deux cents fiches ont exactement le même
+contenu. Deux d'entre elles ne sont pourtant pas des copies de
+piece_connue.txt : elles SONT ce fichier. Voir ~/surface/NOTE_1.

@@ -1,0 +1,4 @@
+Un fichier de commandes awk contient plusieurs règles « condition { action } »,
+essayées dans l'ordre pour chaque ligne. Deux conditions spéciales : BEGIN
+(avant la première ligne) et END (après la dernière). Construis le fichier
+règle par règle, en le testant à chaque ajout sur un petit fichier.

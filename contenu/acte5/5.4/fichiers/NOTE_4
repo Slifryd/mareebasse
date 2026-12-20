@@ -1,0 +1,38 @@
+COFFRE NEUF — carnet de S. Kerbrat (fin)
+
+LES SYSTÈMES DE FICHIERS
+  FAT (vfat)  Simple, lu partout : c'est le format des clés USB. Une table
+              unique dit, pour chaque bloc, quel est le suivant. Pas de
+              propriétaires ni de droits, fichiers limités à 4 Go en FAT32.
+  ext2        Le système historique de Linux. Les fichiers sont décrits
+              par des inodes (128 octets ou plus), qui contiennent 12
+              adresses de blocs directes et 3 adresses indirectes.
+  ext3        ext2 plus un JOURNAL : après une coupure de courant, le
+              système se remet d'aplomb en relisant le journal.
+  ext4        ext3 plus l'allocation par « extents » (plages de blocs).
+
+LES COMMANDES
+    fdisk <disque>             créer des partitions
+    mkfs.ext2 -j <partition>   formater en ext2 journalisé
+    mkfs.vfat <partition>      formater en FAT
+    fsck <partition>           contrôler (dosfsck pour une FAT)
+    dumpe2fs -h <partition>    lire les caractéristiques d'un système ext
+  Toutes acceptent un fichier image à la place d'une partition.
+  Elles sont dans /usr/sbin :  PATH=$PATH:/usr/sbin  si ce n'est déjà fait.
+
+/etc/fstab : une ligne par montage, six colonnes
+    <périphérique> <point de montage> <type> <options> <sauvegarde> <ordre fsck>
+    /dev/sda2      /                  ext3   defaults  0            1
+
+À FAIRE — dans un répertoire ~/coffre que tu crées
+  1. coffre.img : un fichier de 8 Mo, formaté en ext2 journalisé.
+  2. echange.img : un fichier de 8 Mo, formaté en vfat.
+  3. Contrôle les deux (fsck, dosfsck).
+  4. reponses.txt : deux lignes,
+         bloc=<taille d'un bloc de coffre.img, en octets>
+         inode=<taille d'un inode de coffre.img, en octets>
+  5. fstab.ligne : la ligne qu'il faudrait ajouter à /etc/fstab pour monter
+     coffre.img sur /mnt/coffre, en ext3, avec les options loop et noauto,
+     sans sauvegarde ni contrôle au démarrage.
+@VARIANTE@
+  Quand c'est fait :  verifier_etape

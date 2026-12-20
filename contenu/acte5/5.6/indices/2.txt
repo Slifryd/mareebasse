@@ -1,0 +1,9 @@
+    awk -F';' -f anomalies.awk fichier        exécuter un fichier de commandes
+    BEGIN { ... }     END { ... }
+    NR  numéro de la ligne    NF  nombre de champs    FILENAME  nom du fichier
+    ENVIRON["SEUIL"]          une variable d'environnement
+    "whoami" | getline nom    le résultat d'une commande dans une variable
+    n++                       un compteur
+    for (i = 1; i <= NF; i++) { ... }         une boucle sur les champs
+    if (cond) { ... } else { ... }      next   passe à la ligne suivante
+    printf "..." > "/dev/stderr"              écrire sur la sortie d'erreur

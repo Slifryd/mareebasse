@@ -1,0 +1,2 @@
+Un coffre journalisé pour l'observatoire, un support FAT pour le poste
+Windows du directeur : chaque système de fichiers a son usage.
