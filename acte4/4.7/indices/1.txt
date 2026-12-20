@@ -1,0 +1,4 @@
+Un shell de connexion se reconnaît dans ps : sa ligne de commande commence
+par un tiret (-bash). Il faut donc lister tes processus avec leur PID et
+leur ligne de commande, puis retirer les lignes dont la commande commence
+par un tiret : une affaire de ps, de tube et de grep -v.

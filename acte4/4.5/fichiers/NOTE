@@ -1,0 +1,28 @@
+TRAITEMENT PAR LOTS — notes d'analyse de S. Kerbrat
+
+xargs : FABRIQUER DES COMMANDES À PARTIR D'UNE LISTE
+    liste | xargs cmd            cmd reçoit toute la liste en arguments
+    xargs -n 2 cmd               deux arguments à la fois
+    xargs -I{} cmd ... {} ...    un par un, {} marque sa place
+    xargs -p cmd                 montre chaque commande et demande confirmation
+    xargs -d '\n' cmd            un argument par LIGNE (les espaces ne coupent plus)
+    find ... -print0 | xargs -0  séparation par un octet nul : résiste à tout
+  Exemple :  echo "1 2 3" | xargs -n 1 echo "numéro"
+  Souvent, find -exec ferait aussi bien. À toi de voir lequel se lit le mieux.
+
+tee : LE DOUBLE CANAL
+    cmd | tee fichier | suite    écrit le flux dans le fichier ET le passe à la suite
+
+UN OUTIL MAISON :  replace
+  Il est rangé avec sceau, dans /usr/local/lib/observatoire/outils.
+      replace <ancien> <nouveau>      remplace dans ce qu'il lit sur son entrée
+  Essaie :  ls | xargs -I{} echo "pièce {}" | replace pièce bordereau
+
+TON EXERCICE — dans /srv/observatoire/lots
+  CODE    Un seul bordereau contient la mention REJEU-ACTIF, suivie de
+          code=xxxx. Trouve-le avec find, xargs et grep : c'est ce code.
+          (Son nom contient des espaces. C'est fait exprès.)
+  NOMBRE  Combien de bordereaux contiennent le mot  maintenance  ?
+          Enregistre leur liste dans ~/lots/liste.txt avec tee, dans la
+          même commande que celle qui les compte.
+  Réponse :  valider 4.5 CODE-NOMBRE

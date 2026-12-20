@@ -1,0 +1,6 @@
+    ps -u $USER -o pid,args        tes processus : PID puis ligne de commande
+    grep -Ev '^ *[0-9]+ -'         retire les lignes « PID -quelquechose »
+    alias nom='commande | autre'   un alias peut contenir un tube
+    kill $(commande)               tue les PID que la commande affiche
+Un alias défini au clavier disparaît avec le shell : pour qu'il dure, il
+doit être écrit dans ~/.bash_aliases ou ~/.bashrc.

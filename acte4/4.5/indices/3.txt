@@ -1,0 +1,4 @@
+Exemples voisins :
+    find /etc -name '*.conf' 2>/dev/null | xargs -d '\n' grep -l 'localhost'
+    ls | xargs -I{} echo "fichier : {}"
+    who | tee presents.txt | wc -l

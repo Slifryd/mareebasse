@@ -1,0 +1,6 @@
+    find rep -type f | xargs grep -l 'motif'          ne résiste pas aux espaces
+    find rep -type f | xargs -d '\n' grep -l 'motif'  un argument par ligne
+    find rep -type f -print0 | xargs -0 grep -l 'motif'    le plus sûr
+    xargs -n 1 cmd      un argument à la fois     xargs -I{} cmd avant {} après
+    xargs -p            demande confirmation avant chaque commande
+    cmd | tee trace.txt | wc -l      enregistre le flux ET le transmet

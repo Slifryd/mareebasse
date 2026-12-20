@@ -1,0 +1,6 @@
+    find / -type f -perm -4000 2> /dev/null     tous les programmes suid
+    ls -l <programme>          -rwsr-xr-x : le s est le bit suid
+    chmod g+s rep              bit sgid : les nouveaux fichiers héritent du groupe
+    chmod +t rep               sticky bit : on ne supprime que SES fichiers
+    chmod 3770 rep             les deux à la fois (2 = sgid, 1 = sticky), puis rwxrwx---
+    chgrp cellule rep          donner le répertoire au groupe

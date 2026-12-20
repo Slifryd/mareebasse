@@ -1,0 +1,4 @@
+Exemples voisins :
+    find /var/log -type f -user root -size +100k -mtime -2 2> /dev/null
+    find /etc \( -name '*.conf' -o -name '*.CONF' \) -exec ls -l {} \; 2> /dev/null
+    find ~ -name '*.txt' -exec cp {} /tmp/copies \;

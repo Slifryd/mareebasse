@@ -1,0 +1,4 @@
+Avant de changer de compte, la procédure veut qu'on arrête ses propres
+processus sans fermer sa session. Fabrique deux alias durables, décrits
+dans ~/coupure/NOTE : l'un liste tes processus sauf les shells de
+connexion, l'autre les tue. Aucune notion nouvelle : tout a déjà servi.
