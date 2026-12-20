@@ -20,7 +20,7 @@ id -nG "$JOUEUR" 2>/dev/null | tr ' ' '\n' | grep -qx "$MB_GROUPE_JOUEURS" ||
 # --- carnet -------------------------------------------------------------------
 
 cmd_carnet() {
-    local acte id rep titre courant total=0 faits=0 marque num facultatif
+    local acte id rep titre courant total=0 faits=0 marque num facultatif suivant
     courant=$(mb_niveau_courant "$JOUEUR") || courant=""
 
     echo "=== Marée basse — carnet d'enquête ==="
@@ -73,7 +73,14 @@ cmd_carnet() {
         echo "Indices consultés : $(mb_compter indice "$MB_ID") — tape « indice » si tu es bloqué, « aide » pour les fiches."
     else
         echo
-        echo "Rien à faire sous ce compte pour l'instant."
+        echo "Plus rien à faire sous ce compte."
+        for acte in $(mb_actes); do
+            [ "$(mb_lire_conf "$acte/acte.conf" MB_ACTE_COMPTE)" = "$JOUEUR" ] || continue
+            suivant=$(mb_lire_conf "$acte/acte.conf" MB_ACTE_SUIVANT)
+            [ -n "$suivant" ] && mb_acte_complet "$acte" || continue
+            echo "L'enquête continue sous le compte « $suivant » (mot de passe : $(mb_motdepasse "$suivant"))."
+            echo "Pour y passer : su - $suivant"
+        done
     fi
 }
 
@@ -172,7 +179,8 @@ cmd_essais() {
     local niveau
     niveau="${1:-}"
     if [ -z "$niveau" ]; then
-        niveau=$(mb_niveau_courant "$JOUEUR") || mb_mourir "Aucun niveau en cours sous ce compte."
+        niveau=$(mb_niveau_courant "$JOUEUR") ||
+            mb_mourir "Aucun niveau en cours sous ce compte. Pour revérifier un niveau déjà validé : verifier_etape <niveau>"
     fi
     [[ "$niveau" =~ ^[0-9]+\.[0-9]+$ ]] || mb_mourir "Numéro de niveau invalide : $niveau"
     mb_charger_niveau "$niveau" || mb_mourir "Niveau inconnu : $niveau"
@@ -191,6 +199,7 @@ cmd_essais() {
     MB_E="$MB_PUB/entrees"
     mkdir "$MB_E"
     : > "$MB_PUB/cas.tsv"
+    : > "$MB_PRIVE/cas.tsv"
     printf '%s\n' "$niveau" > "$MB_PRIVE/niveau"
     printf '%s\n' "$MB_PUB" > "$MB_PRIVE/pub"
     date +%s > "$MB_PRIVE/debut"

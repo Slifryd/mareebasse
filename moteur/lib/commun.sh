@@ -211,3 +211,25 @@ mb_preparer_niveau() {
         . "$MB_REP/preparer.sh"
     )
 }
+
+# mb_ecrire <destination> [mode] : écrit l'entrée standard dans un fichier du
+# compte, avec la même règle de conservation que mb_poser.
+mb_ecrire() {
+    local dst="$1" mode="${2:-640}"
+    if mb_comme_compte test -e "$dst" && [ "${MB_FORCER:-0}" != 1 ]; then
+        cat > /dev/null
+        return 0
+    fi
+    mb_comme_compte sh -c 'rm -f "$1" && cat > "$1" && chmod "$2" "$1"' sh "$dst" "$mode"
+}
+
+# mb_ecrire_sys <destination> [mode] : écrit l'entrée standard dans un fichier
+# système appartenant à root (jamais dans un répertoire inscriptible par un joueur).
+mb_ecrire_sys() { install -D -o root -g root -m "${2:-644}" /dev/stdin "$1"; }
+
+# mb_hex <n> <clé> : n caractères hexadécimaux déterministes (leurres)
+mb_hex() {
+    local h
+    h=$(mb_sha "$(mb_graine):hex:$2")
+    printf '%s' "${h:0:$1}"
+}

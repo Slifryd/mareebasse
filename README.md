@@ -1,8 +1,8 @@
 # Marée basse
 
 Jeu d'enquête en ligne de commande pour apprendre le shell Linux.
-État actuel : **lots 1 et 2** (socle Docker, moteur de jeu, deux niveaux témoins).
-Les actes 1 à 7 et l'épilogue arrivent dans les lots suivants.
+État actuel : **lots 1 à 3** (socle Docker, moteur de jeu, prologue, acte 1 et son quart libre : 9 niveaux).
+Les actes 2 à 7 et l'épilogue arrivent dans les lots suivants.
 
 ## Lancer le jeu
 
@@ -42,7 +42,21 @@ Une fois connecté, tapez `carnet`.
 | Tout effacer | `docker compose down -v` |
 | Voir le journal du conteneur | `docker compose logs semaphore` |
 
-Les ports se changent dans un fichier `.env` (voir `.env.exemple`).
+Les ports et l'adresse d'écoute se règlent dans un fichier `.env` (voir `.env.exemple`).
+
+## Jouer depuis un autre poste
+
+Par défaut, le jeu n'écoute que sur la machine qui l'héberge. Pour y accéder
+depuis le réseau, indiquez l'adresse de cette machine dans `.env` :
+
+```sh
+MB_ADRESSE=192.168.1.50
+MB_PORT_SSH=2223
+```
+
+puis `ssh -p 2223 -l stagiaire 192.168.1.50` ou `http://192.168.1.50:7681`.
+Le mot de passe du premier compte est public et le terminal web n'est pas
+chiffré : à réserver à un réseau de confiance, jamais à Internet.
 
 ## Montages réels (facultatif)
 
