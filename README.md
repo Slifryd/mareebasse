@@ -58,6 +58,49 @@ puis `ssh -p 2223 -l stagiaire 192.168.1.50` ou `http://192.168.1.50:7681`.
 Le mot de passe du premier compte est public et le terminal web n'est pas
 chiffré : à réserver à un réseau de confiance, jamais à Internet.
 
+## Jouer à plusieurs avec un seul lien
+
+Le mode multijoueur remplace le lancement standard. Chaque visiteur du
+terminal web choisit un pseudo et reçoit son propre serveur « semaphore » :
+un conteneur et deux volumes par joueur, sans rien de partagé.
+
+```sh
+docker compose -f docker-compose.multi.yml up --build -d     # ou : make multi
+```
+
+Tous les joueurs ouvrent la même adresse, `http://<adresse>:7681`. À la
+première visite, chacun choisit un pseudo et un code personnel ; ce couple
+lui permet de reprendre sa partie plus tard, depuis n'importe quel poste.
+Le serveur d'un joueur s'arrête quand il ferme son dernier onglet et
+redémarre à sa visite suivante.
+
+| Réglage (`.env`) | Rôle | Défaut |
+| --- | --- | --- |
+| `MB_ADRESSE` | Adresse d'écoute du portail | `127.0.0.1` |
+| `MB_CODE_ACCES` | Code commun demandé avant le pseudo | aucun |
+| `MB_JOUEURS_MAX` | Nombre maximal de joueurs | 30 |
+| `MB_MEMOIRE` | Mémoire maximale par joueur | `384m` |
+| `MB_MONTAGE` | `oui` pour les montages réels | `non` |
+
+| Besoin | Commande |
+| --- | --- |
+| Voir les joueurs | `make multi-joueurs` |
+| Tout arrêter, parties conservées | `make multi-arreter` |
+| Effacer toutes les parties | `make multi-purger` |
+
+À savoir avant de l'activer :
+
+- Le portail pilote Docker par son socket (`/var/run/docker.sock`). Ce
+  conteneur a donc les pleins pouvoirs sur le Docker de la machine hôte.
+  Les visiteurs n'y obtiennent jamais de shell, mais ce mode est à réserver
+  à un réseau de confiance, avec `MB_CODE_ACCES` renseigné.
+- L'accès SSH depuis l'extérieur n'existe pas dans ce mode : on joue par le
+  navigateur. `ssh` reste utilisable à l'intérieur de son propre serveur.
+- Les serveurs des joueurs n'ont pas de réseau : ils ne se voient pas entre
+  eux et ne sortent pas sur Internet.
+- Ne lancez pas ce mode en même temps que le lancement standard sur le
+  même port web.
+
 ## Montages réels (facultatif)
 
 Les niveaux 5.3, 5.4 et 8.1 montent des images disque. Sans option, ils se
@@ -81,6 +124,7 @@ make test             # jeu lancé : rejoue chaque niveau avec sa solution
 | `socle/` | Comptes, règles sudo, gardes, script d'entrée du conteneur |
 | `moteur/` | Commandes du jeu, exécutant `mb-moteur`, inspecteur, génération |
 | `contenu/` | Un répertoire par niveau : objectif, indices, préparation, vérification |
+| `portail/` | Portier du mode multijoueur |
 | `tests/` | Solutions de référence et parcours automatique (jamais dans l'image) |
 
 ## Dépannage

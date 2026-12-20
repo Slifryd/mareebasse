@@ -1,0 +1,33 @@
+# Marée basse — mode multijoueur : un seul lien, un serveur de jeu par joueur.
+#   docker compose -f docker-compose.multi.yml up --build -d
+# Le portail crée, démarre et arrête un conteneur par pseudo. Pour cela il
+# pilote Docker par son socket : ce conteneur a donc les pleins pouvoirs sur
+# le Docker de la machine hôte. À réserver à un réseau de confiance.
+services:
+  # Construit l'image du jeu, puis s'arrête : elle sert de modèle aux joueurs.
+  image-jeu:
+    build: .
+    image: maree-basse:latest
+    entrypoint: ["true"]
+    restart: "no"
+
+  portail:
+    build: ./portail
+    image: maree-basse-portail:latest
+    depends_on:
+      - image-jeu
+    restart: unless-stopped
+    ports:
+      - "${MB_ADRESSE:-127.0.0.1}:${MB_PORT_WEB:-7681}:7681"
+    environment:
+      MB_IMAGE: "maree-basse:latest"
+      MB_JOUEURS_MAX: "${MB_JOUEURS_MAX:-30}"
+      MB_CODE_ACCES: "${MB_CODE_ACCES:-}"
+      MB_MONTAGE: "${MB_MONTAGE:-non}"
+      MB_MEMOIRE: "${MB_MEMOIRE:-384m}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portail:/etat
+
+volumes:
+  portail:

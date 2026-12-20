@@ -1,7 +1,7 @@
 COMPOSE = docker compose
 MONTAGE = -f docker-compose.yml -f docker-compose.montage.yml
 
-.PHONY: construire lancer lancer-montage arreter journal test statique reinitialiser
+.PHONY: multi multi-arreter multi-joueurs multi-purger construire lancer lancer-montage arreter journal test statique reinitialiser
 
 # Construit l'image sans lancer le jeu
 construire:
@@ -38,3 +38,25 @@ test:
 # Efface tout : progression, graine, répertoires personnels
 reinitialiser:
 	$(COMPOSE) down -v
+
+# --- Mode multijoueur : un lien, un serveur par joueur ---
+MULTI = $(COMPOSE) -f docker-compose.multi.yml
+
+multi:
+	$(MULTI) up --build -d
+	@echo "Terminal web partagé : http://<adresse>:7681"
+
+# Arrête le portail et les serveurs des joueurs ; les parties sont conservées
+multi-arreter:
+	-docker stop $$(docker ps -q --filter label=maree-basse.joueur)
+	$(MULTI) down
+
+# Liste les joueurs et l'état de leur serveur
+multi-joueurs:
+	@docker ps -a --filter label=maree-basse.joueur --format '{{.Label "maree-basse.joueur"}}\t{{.Status}}'
+
+# Efface TOUTES les parties : conteneurs, volumes et codes personnels
+multi-purger:
+	-docker rm -f $$(docker ps -aq --filter label=maree-basse.joueur)
+	-docker volume rm $$(docker volume ls -q --filter label=maree-basse.joueur)
+	$(MULTI) down -v

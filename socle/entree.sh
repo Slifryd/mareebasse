@@ -16,6 +16,10 @@ for type in ed25519 rsa; do
     [ -f "$cle" ] || ssh-keygen -q -t "$type" -N '' -f "$cle"
 done
 install -d -m 755 /run/sshd /run/maree-basse
+rm -f /run/maree-basse/pret
+# Sans réseau (mode multijoueur), le nom de la machine doit rester résoluble
+# pour sudo et sshd.
+getent hosts "$(hostname)" >/dev/null 2>&1 || echo "127.0.1.1 $(hostname)" >> /etc/hosts
 
 # 2. Niveaux, mots de passe, fiches
 if ! "$LIB/generer.sh"; then
@@ -44,16 +48,20 @@ service cron start >/dev/null 2>&1 || journal "cron n'a pas démarré"
 service atd start >/dev/null 2>&1 || journal "atd n'a pas démarré"
 # Apache reste arrêté : sa remise en service est l'objet du niveau 7.3.
 
-options_ttyd="-p 7681"
-ttyd --help 2>&1 | grep -q -- '--writable' && options_ttyd="$options_ttyd -W"
-# shellcheck disable=SC2086
-ttyd $options_ttyd -t titleFixed="Marée basse — sémaphore" login >/var/log/ttyd.log 2>&1 &
+# Terminal web : inutile en mode multijoueur, où le portail s'en charge
+if [ -z "${MB_SANS_TTYD:-}" ]; then
+    options_ttyd="-p 7681"
+    ttyd --help 2>&1 | grep -q -- '--writable' && options_ttyd="$options_ttyd -W"
+    # shellcheck disable=SC2086
+    ttyd $options_ttyd -t titleFixed="Marée basse — sémaphore" login >/var/log/ttyd.log 2>&1 &
+fi
 
 # 5. Processus du décor fournis par les niveaux
 for decor in /usr/local/share/maree-basse/contenu/*/*/decor.sh; do
     [ -f "$decor" ] && bash "$decor" &
 done
 
+: > /run/maree-basse/pret
 journal "prêt. SSH : port 22 du conteneur ; terminal web : port 7681."
 journal "premier compte : stagiaire / premierquart"
 
